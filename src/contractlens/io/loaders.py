@@ -13,7 +13,7 @@ CONFIGS = ROOT / "configs"
 V0 = ["Governing Law", "Expiration Date", "Anti-Assignment"]
 V1 = ["Cap On Liability", "Termination For Convenience", "Renewal Term", "Audit Rights", "License Grant"]
 V3 = V0 + V1
-CATSETS = {"v0": V0, "v3": V3}
+CATSETS = {"v0": V0, "v1": V1, "v3": V3}   # v1 = the five extension categories only (used for their one test run)
 
 
 def jsonl(path: Path):

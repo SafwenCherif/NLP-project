@@ -6,17 +6,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts"))
 import tune_eval as T
-from contractlens.io.loaders import V0
 from contractlens.qa.decode import best_margin
 
 cfg = json.loads((ROOT / (sys.argv[1] if len(sys.argv) > 1 else "configs/final_config.json")).read_text())
+CATS = cfg["categories"]
+T.CATS[:] = CATS
 ctx = T.Ctx()
 cands = T.load_cands((sys.argv[2] if len(sys.argv) > 2 else "data/processed/cands_val_e3_epoch3.jsonl"))
 ks = cfg["retrieval"]["k_per_category"]
 cache = T.fill_cache(ctx, cands, sorted(set(ks.values())))
 sig = lambda z: 1 / (1 + math.exp(-max(-30, min(30, z))))
 out = {"note": "fitted on validation only; display-only; in-sample metrics are optimistic", "per_category": {}}
-for cat in V0:
+for cat in CATS:
     tau = cfg["decoding"]["tau_present_per_category"][cat]
     data = []
     for t in ctx.titles:

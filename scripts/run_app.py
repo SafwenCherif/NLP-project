@@ -18,10 +18,12 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from contractlens.app.pipeline import MAX_CHARS, Analyzer  # noqa: E402
 from contractlens.export.records import apply_review, to_csv  # noqa: E402
+from contractlens.vigilance.service import VigilanceService  # noqa: E402
 from contractlens.ingest.pdf import PdfError, extract_pdf_text, pages_for  # noqa: E402
 
 PAGE_FILE = ROOT / "src/contractlens/app/static/index.html"
 ANALYZER: Analyzer | None = None
+VIGILANCE = VigilanceService()
 LOCK = None
 
 
@@ -43,7 +45,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/":
             self._send(200, PAGE_FILE.read_bytes(), "text/html; charset=utf-8")  # re-read so page edits show on reload
         elif self.path == "/api/info":
-            self._send(200, json.dumps({"categories": ANALYZER.cats, "max_chars": MAX_CHARS,
+            self._send(200, json.dumps({"categories": ANALYZER.cats, "vigilance": {"clause_types": ["cap_on_liability", "termination_for_convenience"], "adapter": VIGILANCE.adapter_available()}, "max_chars": MAX_CHARS,
                                         "config_sha256": ANALYZER.cfg_hash}).encode())
         else:
             self._send(404, b'{"error":"not found"}')
@@ -58,6 +60,12 @@ class Handler(BaseHTTPRequestHandler):
                 with LOCK:
                     rec = ANALYZER.analyze(body["text"], body.get("categories"), body.get("label") or "pasted text")
                 self._send(200, json.dumps(rec).encode())
+            elif self.path == "/api/vigilance":
+                if not isinstance(body.get("spans"), list):
+                    raise ValueError("spans must be a list of evidence texts")
+                with LOCK:
+                    res = VIGILANCE.run(body.get("method", "template"), body.get("clause_type", ""), body["spans"])
+                self._send(200, json.dumps(res).encode())
             elif self.path == "/api/analyze_pdf":
                 try:
                     data = base64.b64decode(body["pdf_base64"], validate=True)

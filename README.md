@@ -31,6 +31,8 @@ Test, macro over the three clause types (95% bootstrap CI over contracts); detai
 | Reader on all chunks | 0.877 | 0.682 |
 | **BM25 + 3-seed joint reader** | **0.866** | **0.673** |
 
+**All eight categories on test (v3, `reports/test_table_v3_all_categories.md`): presence macro F1 0.907, span macro F1 0.740** (rules 0.760 / 0.440). The original three under the v3 model score 0.974 / 0.853 (v2: 0.974 / 0.834), so the joint model did not hurt them; this was a second, authorised test read for those three.
+
 Validation scores for the same five categories are higher (0.961 / 0.762): thresholds tuned on 81 contracts transfer imperfectly, with lower precision on test (see the report). The three original categories keep the v1/v2 test results above; v3 does not make them worse on validation.
 
 Limits: English only, scanned PDFs refused (no OCR); Expiration Date and multi-clause Anti-Assignment are the weak spots (`reports/gate6_error_analysis.md`).

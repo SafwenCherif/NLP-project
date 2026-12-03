@@ -99,3 +99,5 @@ Details: `progress/3_progress_gate8_hardening.md`, `reports/gate8_results.json`,
 **Vigilance points (optional, partly done).** Template baseline: 100% valid JSON and exact citations. Qwen2.5-1.5B zero-shot: 85% valid JSON, 56% of points with an exact quote; one-shot: 37% valid. LoRA fine-tuning and the blind human evaluation have not been run (they need human cards and annotators). See `reports/vigilance_design_note.md`.
 
 Not built: Docker image (no daemon on this machine).
+
+**Update: full 8-category test table.** With the student's approval the original three categories were also run once under the frozen v3 config (labelled second test read, `reports/test_results_v3_original_categories.json`). Result: presence 0.974, span 0.853 for the three (v2: 0.974 / 0.834); over all eight categories presence macro F1 0.907 and span 0.740 (`reports/test_table_v3_all_categories.md`).

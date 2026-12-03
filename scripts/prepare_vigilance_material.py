@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
+EVAL_PER_TYPE = 15
 OUTD = ROOT / "data/processed/vigilance"
 
 STYLE = """<style>body{font:15px/1.5 system-ui,sans-serif;max-width:1000px;margin:20px auto;padding:0 12px;color:#1d2330}
@@ -66,6 +67,8 @@ def eval_page(paths):
     rng = random.Random(2026)
     sheet, key = [], []
     for r in rows:
+        if int(r["id"].rsplit("-", 1)[1]) >= EVAL_PER_TYPE or r["mode"] == "fewshot":   # 15 clauses per type, 3 systems (few-shot is excluded: it is mostly invalid JSON)
+            continue
         if r["mode"] != "template" and r["seed"] != 101:     # one sample per clause and system on the sheet; other seeds feed stability
             continue
         sheet.append({"clause_type": r["clause_type"], "text": r["text"], "points": r["accepted_points"]})

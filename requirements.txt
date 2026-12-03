@@ -10,3 +10,5 @@ sentencepiece==0.2.3
 protobuf==7.36.2
 numpy==2.5.5
 pytest==9.2.0
+
+# Optional, only for the vigilance extension (approach c): peft==0.22.0, accelerate==1.16.0, bitsandbytes==0.50.2

@@ -1,0 +1,56 @@
+{
+ "template": {
+  "outputs": 40,
+  "valid_json_rate": 1.0,
+  "points_proposed": 58,
+  "points_accepted": 58,
+  "exact_citation_rate_of_points": 1.0,
+  "accepted_points_per_output": 1.45,
+  "outputs_with_at_least_one_accepted_point": 1.0,
+  "seed_stability_jaccard_of_quotes": null,
+  "rejection_reasons": {}
+ },
+ "zeroshot": {
+  "outputs": 120,
+  "valid_json_rate": 0.85,
+  "points_proposed": 300,
+  "points_accepted": 167,
+  "exact_citation_rate_of_points": 0.557,
+  "accepted_points_per_output": 1.39,
+  "outputs_with_at_least_one_accepted_point": 0.7,
+  "seed_stability_jaccard_of_quotes": 0.276,
+  "rejection_reasons": {
+   "evidence is not an exact quote of the span": 132,
+   "not a JSON object with a 'points' list": 18,
+   "unfounded legal claim wording": 1
+  }
+ },
+ "fewshot": {
+  "outputs": 120,
+  "valid_json_rate": 0.367,
+  "points_proposed": 123,
+  "points_accepted": 84,
+  "exact_citation_rate_of_points": 0.683,
+  "accepted_points_per_output": 0.7,
+  "outputs_with_at_least_one_accepted_point": 0.308,
+  "seed_stability_jaccard_of_quotes": 0.045,
+  "rejection_reasons": {
+   "not a JSON object with a 'points' list": 76,
+   "evidence is not an exact quote of the span": 39
+  }
+ },
+ "lora": {
+  "outputs": 120,
+  "valid_json_rate": 0.992,
+  "points_proposed": 132,
+  "points_accepted": 112,
+  "exact_citation_rate_of_points": 0.848,
+  "accepted_points_per_output": 0.93,
+  "outputs_with_at_least_one_accepted_point": 0.858,
+  "seed_stability_jaccard_of_quotes": 0.796,
+  "rejection_reasons": {
+   "evidence is not an exact quote of the span": 20,
+   "not a JSON object with a 'points' list": 1
+  }
+ }
+}

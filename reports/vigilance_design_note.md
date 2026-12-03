@@ -53,3 +53,14 @@ New dependencies for (c) only: `peft` (LoRA), `bitsandbytes` (4-bit), `accelerat
 ## What the agent can do alone, and what needs the student
 Alone: (a), (b) with their automatic metrics, the card templates with pre-filled drafts, the evaluation sheet and the analysis scripts.
 Needs the student: writing or correcting the cards for (c), scoring the blind sheet, and finding a second annotator.
+
+## Results so far (automatic metrics; 40 test clauses, 3 sampling seeds for the LLM modes; `reports/vigilance_auto_metrics.json`)
+| System | Valid JSON | Points with an exact quote | Accepted points per clause | Clauses with at least one accepted point | Seed stability (Jaccard of quotes) |
+|---|---:|---:|---:|---:|---:|
+| (a) template | 1.00 | 1.00 | 1.45 | 1.00 | deterministic |
+| (b) zero-shot, Qwen2.5-1.5B | 0.85 | 0.56 | 1.39 | 0.70 | 0.28 |
+| (b) one-shot | 0.37 | 0.68 | 0.70 | 0.31 | 0.05 |
+| (c) QLoRA adapter | 0.99 | 0.85 | 0.93 | 0.86 | 0.80 |
+
+QLoRA run: 4-bit NF4 base, LoRA rank 16 on q/k/v/o (4.36 M trainable parameters), 237 TRAIN clauses, 3 epochs, 90 optimiser steps, 396 s, peak 2,960 MiB on the RTX 2050 (4 GB), seed 42. The training targets are the template cards (agent-generated, not human-reviewed): the adapter therefore learns to imitate approach (a) and the evaluation measures how well a small model can do that, not whether it adds expert knowledge. Human-reviewed cards, when available, are used by `scripts/train_vigilance_lora.py --cards`.
+Quality (fidelity, relevance, actionability, no unfounded legal claims) is NOT measured yet: it needs the blind human scoring (`scripts/prepare_vigilance_material.py eval`, `scripts/vigilance_score_analysis.py`).

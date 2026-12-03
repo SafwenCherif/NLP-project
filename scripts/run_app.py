@@ -64,7 +64,7 @@ class Handler(BaseHTTPRequestHandler):
                 if not isinstance(body.get("spans"), list):
                     raise ValueError("spans must be a list of evidence texts")
                 with LOCK:
-                    res = VIGILANCE.run(body.get("method", "template"), body.get("clause_type", ""), body["spans"])
+                    res = VIGILANCE.run(body.get("method", "template"), body.get("clause_type", ""), body["spans"], ANALYZER)
                 self._send(200, json.dumps(res).encode())
             elif self.path == "/api/analyze_pdf":
                 try:

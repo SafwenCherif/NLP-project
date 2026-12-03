@@ -16,7 +16,9 @@ STATUSES = {"present", "absent", "uncertain"}
 DECISIONS = {"accepted", "corrected", "rejected", "unreviewed"}
 # spec schema: snake_case clause_type; the CUAD category name is kept as clause_label
 CLAUSE_IDS = {"Governing Law": "governing_law", "Expiration Date": "expiration_date",
-              "Anti-Assignment": "anti_assignment"}
+              "Anti-Assignment": "anti_assignment", "Cap On Liability": "cap_on_liability",
+              "Termination For Convenience": "termination_for_convenience", "Renewal Term": "renewal_term",
+              "Audit Rights": "audit_rights", "License Grant": "license_grant"}
 CLAUSE_NAMES = {v: k for k, v in CLAUSE_IDS.items()}
 
 

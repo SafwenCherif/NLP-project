@@ -19,7 +19,6 @@ sys.path.insert(0, str(ROOT / "src"))
 from contractlens.app.pipeline import MAX_CHARS, Analyzer  # noqa: E402
 from contractlens.export.records import apply_review, to_csv  # noqa: E402
 from contractlens.ingest.pdf import PdfError, extract_pdf_text, pages_for  # noqa: E402
-from contractlens.io.loaders import V0  # noqa: E402
 
 PAGE_FILE = ROOT / "src/contractlens/app/static/index.html"
 ANALYZER: Analyzer | None = None
@@ -44,7 +43,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/":
             self._send(200, PAGE_FILE.read_bytes(), "text/html; charset=utf-8")  # re-read so page edits show on reload
         elif self.path == "/api/info":
-            self._send(200, json.dumps({"categories": V0, "max_chars": MAX_CHARS,
+            self._send(200, json.dumps({"categories": ANALYZER.cats, "max_chars": MAX_CHARS,
                                         "config_sha256": ANALYZER.cfg_hash}).encode())
         else:
             self._send(404, b'{"error":"not found"}')
@@ -102,7 +101,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--cpu", action="store_true")
-    ap.add_argument("--config", default=None, help="frozen config (default: configs/final_config_v2.json)")
+    ap.add_argument("--config", default=None, help="frozen config (default: the newest frozen config, v3 when present)")
     a = ap.parse_args()
     LOCK = threading.Lock()
     print("loading model (checks the config and checkpoint hashes)...", flush=True)

@@ -16,10 +16,12 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import tune_eval as T  # noqa: E402
 from contractlens.evaluate.metrics import match_spans, token_f1  # noqa: E402
-from contractlens.io.loaders import V0  # noqa: E402
 from contractlens.qa.decode import best_margin, decide  # noqa: E402
 
 cfg = json.loads((ROOT / (sys.argv[1] if len(sys.argv) > 1 else "configs/final_config.json")).read_text())
+V0 = cfg["categories"]
+T.CATS[:] = V0
+
 ks = cfg["retrieval"]["k_per_category"]
 D = cfg["decoding"]
 band = cfg["uncertain_band"]["half_width_logits"]

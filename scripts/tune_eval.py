@@ -21,10 +21,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from contractlens.evaluate.metrics import CatCounts, prf, summarise, tally  # noqa: E402
-from contractlens.io.loaders import PROC, V0, jsonl, load_questions, load_split  # noqa: E402
+from contractlens.io.loaders import CATSETS, PROC, V0, jsonl, load_questions, load_split  # noqa: E402
 from contractlens.qa.decode import best_margin, decide, select_spans  # noqa: E402
 from contractlens.retrieve.bm25 import BM25, tokenize  # noqa: E402
 
+CATS = list(V0)  # category set; main() / run_final_test.py rebind it in place from --cats
+BASE_SUFFIX = ""
 K_GRID = [1, 3, 5, 10, 20, 40, 80, 160]
 N_GRID = [1, 2, 3]
 TAU_S_GRID = [-99.0, -4.0, -2.0, 0.0, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0]
@@ -41,7 +43,7 @@ def add(a: CatCounts, b: CatCounts):
 
 def macro(per_cat: dict[str, CatCounts]):
     pf, sf = [], []
-    for c in V0:
+    for c in CATS:
         s = summarise(per_cat[c])
         pf.append(s["presence"]["f1"])
         sf.append(s["spans"]["f1"])
@@ -63,7 +65,7 @@ class Ctx:
         self.rank = {}
         for t in self.titles:
             toks = [tokenize(self.contexts[t][c["char_start"]:c["char_end"]]) for c in self.chunks[t]]
-            for cat in V0:
+            for cat in CATS:
                 self.rank[(t, cat)] = bm.rank(tokenize(self.questions[cat]), toks, len(toks))
 
 
@@ -150,7 +152,7 @@ def fit_cat(ctx, cands, cat, k, titles, cache):
 def fill_cache(ctx, cands, ks):
     cache = {}
     for t in ctx.titles:
-        for cat in V0:
+        for cat in CATS:
             for k in ks:
                 cache[(t, cat, k)] = cands_for(ctx, cands, t, cat, k)
     return cache
@@ -162,7 +164,7 @@ def eval_system(ctx, cands, ks_per_cat, params, band, cache, titles=None):
     sub.__dict__.update(ctx.__dict__)
     if titles is not None:
         sub.titles = titles
-    for cat in V0:
+    for cat in CATS:
         p = params[cat]
         c, pt = score_cat(sub, cat, predict(sub, cands, cat, ks_per_cat[cat], p["tau"], band,
                                             p["tau_span"], p["n_per_chunk"], cache))
@@ -177,7 +179,7 @@ def tune_system(ctx, cands, ks_options, cache, titles):
     """For each category pick k (from ks_options) then params. Rule: among the k whose presence
     F1 is within PF_TOLERANCE of the best, take the best span F1; ties -> smaller k."""
     ks, params, info = {}, {}, {}
-    for cat in V0:
+    for cat in CATS:
         rows = []
         for k in ks_options:
             p, pf, sf = fit_cat(ctx, cands, cat, k, titles, cache)
@@ -200,7 +202,7 @@ def bootstrap(per_title_by_system, titles, n=1000, seed=0):
         sample = rng.choices(titles, k=len(titles))
         for nm in names:
             cats = {}
-            for cat in V0:
+            for cat in CATS:
                 tot = CatCounts()
                 for t in sample:
                     add(tot, per_title_by_system[nm][cat][t])
@@ -218,7 +220,7 @@ def bootstrap(per_title_by_system, titles, n=1000, seed=0):
 
 def load_baseline_preds(ctx, name):
     preds = defaultdict(dict)
-    for r in jsonl(PROC / f"preds_val_{name}.jsonl"):
+    for r in jsonl(PROC / f"preds_val_{name}{BASE_SUFFIX}.jsonl"):
         preds[r["category"]][r["contract_title"]] = (r["status"], r["spans"])
     return preds
 
@@ -227,7 +229,11 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cands", nargs="+", required=True, help="name=path ...")
     ap.add_argument("--out-json", default="reports/gate5_results.json")
+    ap.add_argument("--cats", choices=sorted(CATSETS), default="v0")
     args = ap.parse_args()
+    global BASE_SUFFIX
+    CATS[:] = CATSETS[args.cats]
+    BASE_SUFFIX = "" if args.cats == "v0" else "_v3"
     ctx = Ctx()
     titles = ctx.titles
     ks_full = K_GRID
@@ -260,17 +266,17 @@ def main() -> int:
     ks3, params3, info3 = tune_system(ctx, cands, ["all"], cache, titles)
     # ---- 3. full system: BM25 top-k (k per category) + reader
     ksF, paramsF, infoF = tune_system(ctx, cands, ks_full, cache, titles)
-    edge = {c: ksF[c] for c in V0 if ksF[c] == ks_full[-1]}
+    edge = {c: ksF[c] for c in CATS if ksF[c] == ks_full[-1]}
     result["k_at_grid_edge"] = edge
 
     # ---- 4. uncertain band: largest band with macro abstention <= budget (review-workload policy)
     band_table = []
     for w in BAND_GRID:
         pc, _ = eval_system(ctx, cands, ksF, paramsF, w, cache)
-        ab = sum(pc[c].abstained for c in V0) / sum(pc[c].findings for c in V0)
+        ab = sum(pc[c].abstained for c in CATS) / sum(pc[c].findings for c in CATS)
         # accuracy among decided (present vs absent) findings
         dec = corr = 0
-        for cat in V0:
+        for cat in CATS:
             for t in titles:
                 st, _ = predict(ctx, cands, cat, ksF[cat], paramsF[cat]["tau"], w, 99.0, 1, cache)[t]
                 if st == "uncertain":
@@ -293,7 +299,7 @@ def main() -> int:
     b2 = load_baseline_preds(ctx, "B2_k10")
     for name, preds in [("B1_rules", b1), ("B2_bm25_k10_rules", b2)]:
         pc, pt = {}, {}
-        for cat in V0:
+        for cat in CATS:
             pc[cat], pt[cat] = score_cat(ctx, cat, preds[cat])
         summaries[name], per_title[name] = (pc, None), pt
     pc3, pt3 = eval_system(ctx, cands, ks3, params3, 0.0, cache)
@@ -307,7 +313,7 @@ def main() -> int:
     sys_out = {}
     for name, (pc, _) in summaries.items():
         pf, sf = macro(pc)
-        sys_out[name] = {"per_category": {c: summarise(pc[c]) for c in V0},
+        sys_out[name] = {"per_category": {c: summarise(pc[c]) for c in CATS},
                          "macro_presence_f1": round(pf, 4), "macro_span_f1": round(sf, 4), **ci[name]}
     diffs = {}
     for a, b in [("Full_bm25_topk_reader", "B1_rules"), ("Full_bm25_topk_reader", "B2_bm25_k10_rules"),
@@ -321,7 +327,7 @@ def main() -> int:
     result["paired_differences"] = diffs
     # integrity
     result["integrity_substring_ok_rate"] = {
-        n: {c: sys_out[n]["per_category"][c]["integrity"]["substring_ok_rate"] for c in V0} for n in sys_out}
+        n: {c: sys_out[n]["per_category"][c]["integrity"]["substring_ok_rate"] for c in CATS} for n in sys_out}
 
     # ---- 6. 5-fold cross-validated estimate of the tuned pipeline (honest, no in-sample tuning)
     rng = random.Random(0)
@@ -329,19 +335,19 @@ def main() -> int:
     rng.shuffle(shuffled)
     folds = [shuffled[i::5] for i in range(5)]
     for label, ks_opts in [("B3_reader_all_chunks", ["all"]), ("Full_bm25_topk_reader", ks_full)]:
-        pooled = {c: CatCounts() for c in V0}
+        pooled = {c: CatCounts() for c in CATS}
         for f in range(5):
             held = set(folds[f])
             fit_titles = [t for t in titles if t not in held]
             ks, params, _ = tune_system(ctx, cands, ks_opts, cache, fit_titles)
             pc, _ = eval_system(ctx, cands, ks, params, 0.0, cache, titles=sorted(held))
-            for c in V0:
+            for c in CATS:
                 add(pooled[c], pc[c])
         pf, sf = macro(pooled)
         result.setdefault("cv5_estimate", {})[label] = {"macro_presence_f1": round(pf, 4),
                                                          "macro_span_f1": round(sf, 4),
                                                          "per_category_presence_f1": {
-                                                             c: summarise(pooled[c])["presence"]["f1"] for c in V0}}
+                                                             c: summarise(pooled[c])["presence"]["f1"] for c in CATS}}
     # ---- 7. tuning tables
     result["tuning"] = {"B3": {"k": ks3, "params": params3, "grid": info3},
                         "Full": {"k": ksF, "params": paramsF, "grid": infoF}}

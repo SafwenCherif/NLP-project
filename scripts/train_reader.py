@@ -21,7 +21,7 @@ import numpy as np  # noqa: E402
 import torch  # noqa: E402
 from transformers import AutoModelForQuestionAnswering, AutoTokenizer  # noqa: E402
 
-from contractlens.io.loaders import V0, load_questions, load_split  # noqa: E402
+from contractlens.io.loaders import CATSETS, load_questions, load_split  # noqa: E402
 from contractlens.qa.sampling import build_train_examples  # noqa: E402
 from contractlens.retrieve.bm25 import BM25, tokenize  # noqa: E402
 
@@ -43,6 +43,7 @@ def pad(feats, pad_id, dev):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="checkpoints/base_seed42")
+    ap.add_argument("--cats", choices=sorted(CATSETS), default="v0")
     ap.add_argument("--model", choices=["base", "small"], default="base")
     ap.add_argument("--epochs", type=int, default=2)
     ap.add_argument("--batch", type=int, default=2)
@@ -80,7 +81,7 @@ def main() -> int:
             cache[(t, cat)] = bm25.rank(tokenize(questions[cat]), ctoks[t], len(ctoks[t]))
         return cache[(t, cat)]
 
-    feats, stats = build_train_examples(tok, contexts, chunks, gold, questions, V0, rank,
+    feats, stats = build_train_examples(tok, contexts, chunks, gold, questions, CATSETS[args.cats], rank,
                                         max_len=384, neg_ratio=args.neg_ratio, seed=args.seed)
     stats["train_contracts"] = len(titles)
     (out / "train_feature_stats.json").write_text(json.dumps(stats, indent=2))
@@ -109,7 +110,7 @@ def main() -> int:
     run = {"hub_id": hub, "revision": rev, "gpu": gpu.name, "gpu_total_mib": round(gpu.total_memory / 2**20),
            "args": vars(args), "n_features": len(feats), "steps_per_epoch": steps_per_epoch,
            "total_optimizer_steps": total_steps, "torch": torch.__version__,
-           "freeze_word_embeddings": True, "losses": [], "epochs": []}
+           "freeze_word_embeddings": True, "categories": CATSETS[args.cats], "losses": [], "epochs": []}
     rng = random.Random(args.seed)
     model.train()
     step = 0

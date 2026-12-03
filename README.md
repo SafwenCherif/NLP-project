@@ -1,6 +1,6 @@
 # ContractLens — evidence-grounded clause finding for contract review
 
-**Decision-support prototype, not legal advice.** ContractLens reads the text of an English commercial contract and, for three clause types (Governing Law, Expiration Date, Anti-Assignment), reports **present / absent / uncertain** with **exact evidence spans** (character offsets into the contract), a confidence value and a review flag. A human reviewer accepts, corrects or rejects each finding and exports JSON or CSV. It never accepts or rejects a contract. Everything runs locally; contract text is kept in memory only.
+**Decision-support prototype, not legal advice.** ContractLens reads the text of an English commercial contract and, for eight clause types (Governing Law, Expiration Date, Anti-Assignment, Cap On Liability, Termination For Convenience, Renewal Term, Audit Rights, License Grant), reports **present / absent / uncertain** with **exact evidence spans** (character offsets into the contract), a confidence value and a review flag. A human reviewer accepts, corrects or rejects each finding and exports JSON or CSV. It never accepts or rejects a contract. Everything runs locally; contract text is kept in memory only.
 
 Module: NLP, 2026–2027. Data: CUAD v1 (Hendrycks, Burns, Chen, Ball; arXiv:2103.06268; CC BY 4.0). AI assistance (Claude Code) was used while writing the code; it is disclosed in the project report as the course requires.
 
@@ -23,7 +23,17 @@ Test, macro over the three clause types (95% bootstrap CI over contracts); detai
 | **v1: BM25 + single reader (official, run once)** | **0.971** | **0.820** |
 | v2: BM25 + 3-seed ensemble (authorised second run) | 0.974 | 0.834 |
 
-Limits: three clause types, English only, no PDF/OCR; Expiration Date and multi-clause Anti-Assignment are the weak spots (`reports/gate6_error_analysis.md`).
+**v3 (8 categories, default config `configs/final_config_v3.json`)**, test split read once for the five new categories only (details: `reports/gate_v3_validation_report.md`):
+
+| System (five new categories, test) | Presence F1 | Span F1 |
+|---|---|---|
+| Rules | 0.742 | 0.431 |
+| Reader on all chunks | 0.877 | 0.682 |
+| **BM25 + 3-seed joint reader** | **0.866** | **0.673** |
+
+Validation scores for the same five categories are higher (0.961 / 0.762): thresholds tuned on 81 contracts transfer imperfectly, with lower precision on test (see the report). The three original categories keep the v1/v2 test results above; v3 does not make them worse on validation.
+
+Limits: English only, scanned PDFs refused (no OCR); Expiration Date and multi-clause Anti-Assignment are the weak spots (`reports/gate6_error_analysis.md`).
 
 ## Install
 ```bash
@@ -38,13 +48,13 @@ GPU: tested on an NVIDIA RTX 2050 (4 GB). Training needs about 2.6 GB, the v2 en
 .venv/bin/python -I scripts/audit_cuad.py              # data audit, canonical tables, split (reports/data_audit.md)
 .venv/bin/python -I scripts/build_chunks.py            # chunks with offsets
 ```
-Model revisions are pinned in `configs/model.json` (DeBERTa-v3-base `8ccc9b6f…`, MIT licence). Checkpoints are not in the repository (about 3.5 GB): train them with `scripts/train_reader.py` (below).
+Model revisions are pinned in `configs/model.json` (DeBERTa-v3-base `8ccc9b6f…`, MIT licence). Checkpoints are not in the repository (about 700 MB each). They are kept in a private Hugging Face repository: after `hf auth login`, run `.venv/bin/python -I scripts/fetch_checkpoints.py` (pinned commit, SHA-256 verified; `--check` verifies offline), then `.venv/bin/python -I scripts/smoke_check.py`. Or train them with `scripts/train_reader.py` (below). PDF upload needs the poppler tools (`pdftotext`, `pdfinfo`; apt package `poppler-utils`).
 
 ## Run the review app
 ```bash
 .venv/bin/python -I scripts/run_app.py       # then open http://127.0.0.1:8765  (add --cpu if the GPU is busy)
 ```
-Paste a contract or choose a `.txt` file, press Analyze, click a finding to see its evidence highlighted, change the status or add/remove evidence by selecting text, then export JSON or CSV. The app refuses to start if the config or a checkpoint no longer matches its SHA-256. Use `--config configs/final_config.json` for the single-model system behind the official test result.
+Paste a contract or choose a `.txt` file, or a text-layer `.pdf` (text is extracted locally with poppler; scanned PDFs are refused; evidence shows page numbers), press Analyze, click a finding to see its evidence highlighted, change the status or add/remove evidence by selecting text, then export JSON or CSV. The app refuses to start if the config or a checkpoint no longer matches its SHA-256. Use `--config configs/final_config.json` for the single-model system behind the official test result.
 
 Batch mode without the browser:
 ```bash
@@ -53,8 +63,8 @@ Batch mode without the browser:
 
 ## Reproduce the experiments
 ```bash
-.venv/bin/python -I scripts/run_baselines.py                                               # rules + BM25 baselines (validation)
-.venv/bin/python -I scripts/train_reader.py --out checkpoints/base_seed42_e3 --epochs 3 --seed 42    # ~17 min each; seeds 43, 44 for v2
+.venv/bin/python -I scripts/run_baselines.py --cats v3                                        # rules + BM25 baselines (validation; v0 = three categories)
+.venv/bin/python -I scripts/train_reader.py --out checkpoints/base_seed42_e3 --epochs 3 --seed 42    # ~17 min each; seeds 43, 44 for v2; add `--cats v3` for the 8-category reader (`scripts/chain_v3.sh`)
 .venv/bin/python -I scripts/infer_reader.py --ckpt checkpoints/base_seed42_e3/epoch3.pt --split val --out data/processed/cands_val_e3_epoch3.jsonl
 .venv/bin/python -I scripts/tune_eval.py --cands run3ep_epoch3=data/processed/cands_val_e3_epoch3.jsonl   # tuning on validation only
 .venv/bin/python -I scripts/write_gate5_report.py                                          # reports + configs/final_config.json
@@ -63,7 +73,7 @@ The test split is read only by `scripts/run_final_test.py` (it refuses a second 
 
 ## Tests
 ```bash
-.venv/bin/python -m pytest -q tests/       # 76 tests: offsets, chunking, features, baselines, export/schema, app pipeline
+.venv/bin/python -m pytest -q tests/       # 78 tests: offsets, chunking, features, baselines, export/schema, app pipeline
 ```
 
 ## Repository map

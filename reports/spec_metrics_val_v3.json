@@ -1,0 +1,417 @@
+{
+  "split": "val",
+  "system": "frozen (configs/final_config_v3.json)",
+  "n_contracts": 81,
+  "bm25_recall_at_k": {
+    "Governing Law": {
+      "positive_contracts": 73,
+      "1": {
+        "recall_full": 0.4658,
+        "recall_overlap": 0.4932
+      },
+      "3": {
+        "recall_full": 0.7397,
+        "recall_overlap": 0.7534
+      },
+      "5": {
+        "recall_full": 0.7945,
+        "recall_overlap": 0.8082
+      },
+      "10": {
+        "recall_full": 0.8904,
+        "recall_overlap": 0.9041
+      },
+      "20": {
+        "recall_full": 0.9178,
+        "recall_overlap": 0.9452
+      },
+      "40": {
+        "recall_full": 0.9726,
+        "recall_overlap": 0.9863
+      },
+      "80": {
+        "recall_full": 0.9863,
+        "recall_overlap": 1.0
+      },
+      "160": {
+        "recall_full": 0.9863,
+        "recall_overlap": 1.0
+      }
+    },
+    "Expiration Date": {
+      "positive_contracts": 61,
+      "1": {
+        "recall_full": 0.3934,
+        "recall_overlap": 0.4426
+      },
+      "3": {
+        "recall_full": 0.6066,
+        "recall_overlap": 0.623
+      },
+      "5": {
+        "recall_full": 0.6885,
+        "recall_overlap": 0.6885
+      },
+      "10": {
+        "recall_full": 0.7705,
+        "recall_overlap": 0.7705
+      },
+      "20": {
+        "recall_full": 0.8852,
+        "recall_overlap": 0.8852
+      },
+      "40": {
+        "recall_full": 0.918,
+        "recall_overlap": 0.918
+      },
+      "80": {
+        "recall_full": 0.9836,
+        "recall_overlap": 0.9836
+      },
+      "160": {
+        "recall_full": 1.0,
+        "recall_overlap": 1.0
+      }
+    },
+    "Anti-Assignment": {
+      "positive_contracts": 58,
+      "1": {
+        "recall_full": 0.6207,
+        "recall_overlap": 0.7069
+      },
+      "3": {
+        "recall_full": 0.8103,
+        "recall_overlap": 0.8621
+      },
+      "5": {
+        "recall_full": 0.8621,
+        "recall_overlap": 0.9138
+      },
+      "10": {
+        "recall_full": 0.9655,
+        "recall_overlap": 1.0
+      },
+      "20": {
+        "recall_full": 0.9655,
+        "recall_overlap": 1.0
+      },
+      "40": {
+        "recall_full": 0.9828,
+        "recall_overlap": 1.0
+      },
+      "80": {
+        "recall_full": 0.9828,
+        "recall_overlap": 1.0
+      },
+      "160": {
+        "recall_full": 0.9828,
+        "recall_overlap": 1.0
+      }
+    },
+    "Cap On Liability": {
+      "positive_contracts": 50,
+      "1": {
+        "recall_full": 0.4,
+        "recall_overlap": 0.44
+      },
+      "3": {
+        "recall_full": 0.58,
+        "recall_overlap": 0.64
+      },
+      "5": {
+        "recall_full": 0.66,
+        "recall_overlap": 0.72
+      },
+      "10": {
+        "recall_full": 0.78,
+        "recall_overlap": 0.82
+      },
+      "20": {
+        "recall_full": 0.86,
+        "recall_overlap": 0.88
+      },
+      "40": {
+        "recall_full": 0.9,
+        "recall_overlap": 0.96
+      },
+      "80": {
+        "recall_full": 0.94,
+        "recall_overlap": 0.98
+      },
+      "160": {
+        "recall_full": 0.96,
+        "recall_overlap": 0.98
+      }
+    },
+    "Termination For Convenience": {
+      "positive_contracts": 30,
+      "1": {
+        "recall_full": 0.3667,
+        "recall_overlap": 0.4667
+      },
+      "3": {
+        "recall_full": 0.7667,
+        "recall_overlap": 0.8333
+      },
+      "5": {
+        "recall_full": 0.7667,
+        "recall_overlap": 0.8333
+      },
+      "10": {
+        "recall_full": 0.9,
+        "recall_overlap": 0.9333
+      },
+      "20": {
+        "recall_full": 0.9333,
+        "recall_overlap": 0.9667
+      },
+      "40": {
+        "recall_full": 0.9667,
+        "recall_overlap": 1.0
+      },
+      "80": {
+        "recall_full": 0.9667,
+        "recall_overlap": 1.0
+      },
+      "160": {
+        "recall_full": 0.9667,
+        "recall_overlap": 1.0
+      }
+    },
+    "Renewal Term": {
+      "positive_contracts": 26,
+      "1": {
+        "recall_full": 0.5769,
+        "recall_overlap": 0.7308
+      },
+      "3": {
+        "recall_full": 0.9231,
+        "recall_overlap": 0.9231
+      },
+      "5": {
+        "recall_full": 0.9615,
+        "recall_overlap": 0.9615
+      },
+      "10": {
+        "recall_full": 1.0,
+        "recall_overlap": 1.0
+      },
+      "20": {
+        "recall_full": 1.0,
+        "recall_overlap": 1.0
+      },
+      "40": {
+        "recall_full": 1.0,
+        "recall_overlap": 1.0
+      },
+      "80": {
+        "recall_full": 1.0,
+        "recall_overlap": 1.0
+      },
+      "160": {
+        "recall_full": 1.0,
+        "recall_overlap": 1.0
+      }
+    },
+    "Audit Rights": {
+      "positive_contracts": 42,
+      "1": {
+        "recall_full": 0.619,
+        "recall_overlap": 0.7143
+      },
+      "3": {
+        "recall_full": 0.7857,
+        "recall_overlap": 0.8095
+      },
+      "5": {
+        "recall_full": 0.8095,
+        "recall_overlap": 0.8333
+      },
+      "10": {
+        "recall_full": 0.8571,
+        "recall_overlap": 0.9048
+      },
+      "20": {
+        "recall_full": 0.9286,
+        "recall_overlap": 0.9762
+      },
+      "40": {
+        "recall_full": 0.9286,
+        "recall_overlap": 0.9762
+      },
+      "80": {
+        "recall_full": 0.9762,
+        "recall_overlap": 1.0
+      },
+      "160": {
+        "recall_full": 0.9762,
+        "recall_overlap": 1.0
+      }
+    },
+    "License Grant": {
+      "positive_contracts": 44,
+      "1": {
+        "recall_full": 0.25,
+        "recall_overlap": 0.3182
+      },
+      "3": {
+        "recall_full": 0.4091,
+        "recall_overlap": 0.5455
+      },
+      "5": {
+        "recall_full": 0.5227,
+        "recall_overlap": 0.7045
+      },
+      "10": {
+        "recall_full": 0.6818,
+        "recall_overlap": 0.8182
+      },
+      "20": {
+        "recall_full": 0.7955,
+        "recall_overlap": 0.9091
+      },
+      "40": {
+        "recall_full": 0.9091,
+        "recall_overlap": 0.9773
+      },
+      "80": {
+        "recall_full": 0.9318,
+        "recall_overlap": 1.0
+      },
+      "160": {
+        "recall_full": 0.9318,
+        "recall_overlap": 1.0
+      }
+    }
+  },
+  "bm25_recall_at_frozen_k": {
+    "Governing Law": 0.9863,
+    "Expiration Date": 0.9836,
+    "Anti-Assignment": 0.9828,
+    "Cap On Liability": 0.96,
+    "Termination For Convenience": 0.9333,
+    "Renewal Term": 1.0,
+    "Audit Rights": 0.9286,
+    "License Grant": 0.9318
+  },
+  "output_integrity": {
+    "records": 81,
+    "valid_record_rate": 1.0,
+    "validation_errors": [],
+    "evidence_substring_rate": 1.0,
+    "duplicate_span_rate": 0.0,
+    "abstention_rate": 0.0849,
+    "findings": 648
+  },
+  "risk_coverage": {
+    "pooled": {
+      "n": 648,
+      "overall_error_rate": 0.0309,
+      "risk_at_coverage": {
+        "1.0": 0.0309,
+        "0.9": 0.0309,
+        "0.8": 0.0154,
+        "0.7": 0.0088,
+        "0.5": 0.0031
+      },
+      "AURC": 0.0074
+    },
+    "Governing Law": {
+      "n": 81,
+      "overall_error_rate": 0.0,
+      "risk_at_coverage": {
+        "1.0": 0.0,
+        "0.9": 0.0,
+        "0.8": 0.0,
+        "0.7": 0.0,
+        "0.5": 0.0
+      },
+      "AURC": 0.0
+    },
+    "Expiration Date": {
+      "n": 81,
+      "overall_error_rate": 0.0617,
+      "risk_at_coverage": {
+        "1.0": 0.0617,
+        "0.9": 0.0411,
+        "0.8": 0.0308,
+        "0.7": 0.0,
+        "0.5": 0.0
+      },
+      "AURC": 0.0096
+    },
+    "Anti-Assignment": {
+      "n": 81,
+      "overall_error_rate": 0.0123,
+      "risk_at_coverage": {
+        "1.0": 0.0123,
+        "0.9": 0.0,
+        "0.8": 0.0,
+        "0.7": 0.0,
+        "0.5": 0.0
+      },
+      "AURC": 0.0009
+    },
+    "Cap On Liability": {
+      "n": 81,
+      "overall_error_rate": 0.0247,
+      "risk_at_coverage": {
+        "1.0": 0.0247,
+        "0.9": 0.0137,
+        "0.8": 0.0,
+        "0.7": 0.0,
+        "0.5": 0.0
+      },
+      "AURC": 0.0027
+    },
+    "Termination For Convenience": {
+      "n": 81,
+      "overall_error_rate": 0.0864,
+      "risk_at_coverage": {
+        "1.0": 0.0864,
+        "0.9": 0.0685,
+        "0.8": 0.0308,
+        "0.7": 0.0175,
+        "0.5": 0.025
+      },
+      "AURC": 0.0233
+    },
+    "Renewal Term": {
+      "n": 81,
+      "overall_error_rate": 0.0123,
+      "risk_at_coverage": {
+        "1.0": 0.0123,
+        "0.9": 0.0,
+        "0.8": 0.0,
+        "0.7": 0.0,
+        "0.5": 0.0
+      },
+      "AURC": 0.0011
+    },
+    "Audit Rights": {
+      "n": 81,
+      "overall_error_rate": 0.037,
+      "risk_at_coverage": {
+        "1.0": 0.037,
+        "0.9": 0.0411,
+        "0.8": 0.0154,
+        "0.7": 0.0175,
+        "0.5": 0.025
+      },
+      "AURC": 0.0138
+    },
+    "License Grant": {
+      "n": 81,
+      "overall_error_rate": 0.0123,
+      "risk_at_coverage": {
+        "1.0": 0.0123,
+        "0.9": 0.0137,
+        "0.8": 0.0,
+        "0.7": 0.0,
+        "0.5": 0.0
+      },
+      "AURC": 0.0014
+    },
+    "note": "error = hard presence decision (best margin >= tau) differs from gold; confidence = |margin - tau|; a flat AURC equal to the overall error would mean confidence carries no information"
+  }
+}

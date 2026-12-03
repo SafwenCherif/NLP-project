@@ -16,16 +16,24 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts"))
 import tune_eval as T
 from contractlens.export.records import CLAUSE_IDS, validate_record
-from contractlens.io.loaders import V0, load_questions, load_split
+from contractlens.io.loaders import load_questions, load_split
 from contractlens.qa.decode import best_margin, decide, select_spans
 from contractlens.retrieve.bm25 import BM25, tokenize
 
 split = sys.argv[1]
 assert split in ("val", "test")
-cfg = json.loads((ROOT / "configs/final_config_v2.json").read_text())
+CFG_PATH = sys.argv[2] if len(sys.argv) > 2 else "configs/final_config_v2.json"
+cfg = json.loads((ROOT / CFG_PATH).read_text())
+V0 = cfg["categories"]
+T.CATS[:] = V0
+ONLY = sys.argv[5].split(",") if len(sys.argv) > 5 else None   # restrict to some categories (test run of the new ones only)
+if ONLY:
+    V0[:] = [c for c in V0 if c in ONLY]
+    T.CATS[:] = V0
+OUT_NAME = sys.argv[4] if len(sys.argv) > 4 else f"reports/spec_metrics_{split}.json"
 cal = json.loads((ROOT / cfg["calibration_file"]).read_text())["per_category"]
 ks, D, band = cfg["retrieval"]["k_per_category"], cfg["decoding"], cfg["uncertain_band"]["half_width_logits"]
-cands_path = "data/processed/cands_val_ens3.jsonl" if split == "val" else "data/processed/cands_test_v2.jsonl"
+cands_path = sys.argv[3] if len(sys.argv) > 3 else ("data/processed/cands_val_ens3.jsonl" if split == "val" else "data/processed/cands_test_v2.jsonl")
 
 ctx = T.Ctx.__new__(T.Ctx)
 ctx.titles, ctx.contexts, ctx.chunks, g = load_split(split, allow_test=(split == "test"))
@@ -42,7 +50,7 @@ cands = T.load_cands(cands_path)
 K_GRID = [1, 3, 5, 10, 20, 40, 80, 160]
 cache = T.fill_cache(ctx, cands, sorted(set(K_GRID) | set(ks.values())))
 
-out = {"split": split, "system": "v2 frozen (configs/final_config_v2.json)", "n_contracts": len(ctx.titles)}
+out = {"split": split, "system": f"frozen ({CFG_PATH})", "n_contracts": len(ctx.titles)}
 
 # ---- Recall@k of BM25: at least one of the top-k chunks fully contains / overlaps a gold span
 rec_k = {}
@@ -124,5 +132,5 @@ def curve(rs):
 out["risk_coverage"] = {"pooled": curve(rows), **{c: curve([r for r in rows if r[0] == c]) for c in V0},
                         "note": "error = hard presence decision (best margin >= tau) differs from gold; confidence = |margin - tau|; "
                                 "a flat AURC equal to the overall error would mean confidence carries no information"}
-(ROOT / f"reports/spec_metrics_{split}.json").write_text(json.dumps(out, indent=2))
+(ROOT / OUT_NAME).write_text(json.dumps(out, indent=2))
 print(json.dumps({k: out[k] for k in ("output_integrity", "bm25_recall_at_frozen_k", "risk_coverage")}, indent=1)[:2600])

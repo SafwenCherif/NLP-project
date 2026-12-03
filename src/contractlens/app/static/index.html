@@ -12,6 +12,7 @@ textarea{width:100%;height:170px;font:13px/1.4 ui-monospace,monospace;border:1px
 button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}
 button.pri{background:var(--pri);color:#fff;border-color:var(--pri)}button:disabled{opacity:.5;cursor:default}
 #doc{white-space:pre-wrap;font:13px/1.55 ui-monospace,monospace;max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:10px;background:#fcfcfd}
+div.pg{color:#8a93a5;font-size:11px;text-align:center;border-top:1px dashed var(--line);margin:6px 0;user-select:none}
 mark{background:#ffe27a;padding:0}mark.sel{background:#ffb347;outline:2px solid #e07b00}
 .find{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px;cursor:pointer}
 .find.active{border-color:var(--pri);box-shadow:0 0 0 2px #2457c533}
@@ -27,8 +28,8 @@ mark{background:#ffe27a;padding:0}mark.sel{background:#ffb347;outline:2px solid 
 <main>
 <section>
  <div class="card">
-  <textarea id="txt" placeholder="Paste an English commercial contract here, or choose a .txt file…"></textarea>
-  <div class="row"><input type="file" id="file" accept=".txt,text/plain">
+  <textarea id="txt" placeholder="Paste an English commercial contract here, or choose a .txt or .pdf file…"></textarea>
+  <div class="row"><input type="file" id="file" accept=".txt,.pdf,text/plain,application/pdf">
    <input id="label" placeholder="label (optional)" style="padding:6px;border:1px solid var(--line);border-radius:6px">
    <button class="pri" id="run">Analyze</button><span id="status" class="mut"></span></div>
  </div>
@@ -43,15 +44,24 @@ mark{background:#ffe27a;padding:0}mark.sel{background:#ffb347;outline:2px solid 
 <script>
 let TEXT="", REC=null, REVIEW={}, ACTIVE=null, RAW=null;   // RAW = file text exactly as read (a textarea would turn CRLF into LF)
 const $=id=>document.getElementById(id);
-$("file").onchange=async e=>{const f=e.target.files[0]; if(!f)return; if(f.size>2000000){alert("File larger than 2 MB");return}
-  RAW=await f.text(); $("txt").value=RAW; $("label").value=f.name};
+let PDF=null, PAGES=null;   // PDF = base64 of the chosen PDF (text is extracted on the server); PAGES = page start offsets
+function b64(buf){let s="";const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
+$("file").onchange=async e=>{const f=e.target.files[0]; if(!f)return;
+  if(/\.pdf$/i.test(f.name)||f.type==="application/pdf"){
+    if(f.size>30000000){alert("PDF larger than 30 MB");return}
+    PDF=b64(await f.arrayBuffer()); RAW=null; $("txt").value=""; $("txt").readOnly=true;
+    $("txt").placeholder="PDF selected: "+f.name+". Its text is extracted on this computer when you press Analyze (scanned PDFs are not supported)."; $("label").value=f.name; return}
+  if(f.size>2000000){alert("File larger than 2 MB");return}
+  PDF=null; $("txt").readOnly=false; RAW=await f.text(); $("txt").value=RAW; $("label").value=f.name};
 $("run").onclick=async()=>{
   const typed=$("txt").value; const text=(RAW!==null&&typed===RAW.replace(/\r\n?/g,"\n"))?RAW:typed;   // offsets then match the file bytes
-  if(!text.trim()){$("status").textContent="Paste a contract first.";return}
+  if(!PDF&&!text.trim()){$("status").textContent="Paste a contract first.";return}
   $("run").disabled=true; $("status").textContent="Reading the contract… (can take up to a minute for long contracts)";
-  try{const r=await fetch("/api/analyze",{method:"POST",body:JSON.stringify({text,label:$("label").value})});
-    const j=await r.json(); if(!r.ok)throw new Error(j.error);
-    TEXT=text; REC=j; REVIEW={}; ACTIVE=null;
+  try{const r=PDF?await fetch("/api/analyze_pdf",{method:"POST",body:JSON.stringify({pdf_base64:PDF,label:$("label").value})})
+                  :await fetch("/api/analyze",{method:"POST",body:JSON.stringify({text,label:$("label").value})});
+    let j=await r.json(); if(!r.ok)throw new Error(j.error);
+    if(PDF){TEXT=j.text; j=j.record; PAGES=j.metadata.source.page_starts} else {TEXT=text; PAGES=null}
+    REC=j; REVIEW={}; ACTIVE=null;
     for(const f of j.findings) REVIEW[f.clause_type]={final_status:f.status,spans:f.evidence_spans.map(s=>({...s})),touched:false};
     $("status").textContent="Done in "+j.metadata.seconds+" s"; render();
   }catch(e){$("status").textContent="Error: "+e.message} $("run").disabled=false};
@@ -63,7 +73,12 @@ function renderDoc(){
   h+=seg(pos,TEXT.length); d.innerHTML=h;
   const m=d.querySelector("mark"); if(m)m.scrollIntoView({block:"center"});
 }
-function seg(a,b){return '<span data-off="'+a+'">'+esc(TEXT.slice(a,b))+'</span>'}
+function pageOf(o){if(!PAGES)return null;let p=0;while(p+1<PAGES.length&&PAGES[p+1]<=o)p++;return p+1}
+function seg(a,b){
+  let h="",pos=a;                                            // page markers carry no data-off: they never change offsets
+  if(PAGES)for(let k=0;k<PAGES.length;k++){const o=PAGES[k]; if(o>a&&o<b){h+='<span data-off="'+pos+'">'+esc(TEXT.slice(pos,o))+'</span>'; pos=o}
+    if(o>=a&&o<b)h+='<div class="pg" contenteditable="false">— page '+(k+1)+' —</div>'}
+  return h+'<span data-off="'+pos+'">'+esc(TEXT.slice(pos,b))+'</span>'}
 function offsetOf(node,off){let el=node.nodeType===3?node.parentElement:node; let base=0;
   while(el&&!(el.dataset&&el.dataset.off!==undefined)) el=el.parentElement; if(!el)return null;
   return parseInt(el.dataset.off)+off}
@@ -79,7 +94,7 @@ function render(){
     let h='<b>'+(f.clause_label||f.clause_type)+'</b> <span class="tag '+f.status+'">model: '+f.status+'</span> '
       +'<span class="mut">confidence '+f.confidence+'</span>'+(f.review_required?' <span class="rev">review flagged</span>':'')
       +'<div class="mut">Your decision: <b>'+R.final_status+'</b>'+(R.touched?' (changed)':'')+'</div>';
-    for(const s of R.spans) h+='<div class="span">['+s.start_char+'–'+s.end_char+'] '+esc(s.text.length>260?s.text.slice(0,260)+"…":s.text)+'</div>';
+    for(const s of R.spans) h+='<div class="span">['+s.start_char+'–'+s.end_char+']'+(PAGES?' (page '+pageOf(s.start_char)+')':'')+' '+esc(s.text.length>260?s.text.slice(0,260)+"…":s.text)+'</div>';
     if(!R.spans.length&&f.candidate_span) h+='<div class="mut">Weak candidate (model says absent): '+esc(f.candidate_span.text.slice(0,160))+'…</div>';
     div.innerHTML=h; div.onclick=()=>{ACTIVE=f.clause_type;render();renderDoc()};
     if(ACTIVE===f.clause_type){const c=document.createElement("div"); c.className="row";

@@ -54,7 +54,7 @@ Model revisions are pinned in `configs/model.json` (DeBERTa-v3-base `8ccc9b6f…
 ```bash
 .venv/bin/python -I scripts/run_app.py       # then open http://127.0.0.1:8765  (add --cpu if the GPU is busy)
 ```
-Paste a contract or choose a `.txt` file (PDFs with a text layer are supported on the `ext/pdf` line of work), press Analyze, click a finding to see its evidence highlighted, change the status or add/remove evidence by selecting text, then export JSON or CSV. The app refuses to start if the config or a checkpoint no longer matches its SHA-256. Use `--config configs/final_config.json` for the single-model system behind the official test result.
+Paste a contract or choose a `.txt` file, or a text-layer `.pdf` (text is extracted locally with poppler; scanned PDFs are refused; evidence shows page numbers), press Analyze, click a finding to see its evidence highlighted, change the status or add/remove evidence by selecting text, then export JSON or CSV. The app refuses to start if the config or a checkpoint no longer matches its SHA-256. Use `--config configs/final_config.json` for the single-model system behind the official test result.
 
 Batch mode without the browser:
 ```bash

@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import tune_eval as T  # noqa: E402
 from contractlens.evaluate.metrics import CatCounts, summarise  # noqa: E402
-from contractlens.io.loaders import PROC, V0, load_questions, load_split  # noqa: E402
+from contractlens.io.loaders import CATSETS, PROC, V0, load_questions, load_split  # noqa: E402
 from contractlens.retrieve.bm25 import BM25, tokenize  # noqa: E402
 
 import argparse
@@ -26,9 +26,12 @@ _ap = argparse.ArgumentParser()
 _ap.add_argument("--config", default="configs/final_config.json")
 _ap.add_argument("--out", default="reports/test_results.json")
 _ap.add_argument("--val-results", default="reports/gate5_results.json", help="validation results holding the B3 parameters")
+_ap.add_argument("--only", choices=sorted(CATSETS), default=None, help="score and run only this category set (e.g. v1 = the five extension categories)")
+_ap.add_argument("--baseline-suffix", default="", help="unused; kept for symmetry")
 _ap.add_argument("--deviation-note", default=None, help="required for any run after the first test run")
 _args = _ap.parse_args()
 OUT = ROOT / _args.out
+CATS = list(V0)  # rebound in main() from the config / --only
 IDEANOMICS = "IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement"
 
 
@@ -53,9 +56,14 @@ def main():
         assert _args.deviation_note, "a second test run must carry --deviation-note"
     assert sha256(ROOT / "configs/splits/split_v1.json") == cfg["split_file_sha256"], "split changed"
 
-    cands_path = "data/processed/cands_test_final.jsonl" if OUT.name == "test_results.json" else "data/processed/cands_test_v2.jsonl"
+    CATS[:] = CATSETS[_args.only] if _args.only else cfg["categories"]
+    T.CATS[:] = CATS
+    cands_path = {"test_results.json": "data/processed/cands_test_final.jsonl",
+                  "test_results_v2.json": "data/processed/cands_test_v2.jsonl"}.get(
+        OUT.name, f"data/processed/cands_{OUT.stem}.jsonl")
+    cats_arg = _args.only or ("v3" if len(CATS) == len(CATSETS["v3"]) else "v0")
     subprocess.run([sys.executable, "-I", "scripts/infer_reader.py", "--ckpt", ",".join(c["path"] for c in cks),
-                    "--split", "test", "--final-test", "--out", cands_path], cwd=ROOT, check=True)
+                    "--cats", cats_arg, "--split", "test", "--final-test", "--out", cands_path], cwd=ROOT, check=True)
 
     ctx = T.Ctx.__new__(T.Ctx)
     ctx.titles, ctx.contexts, ctx.chunks, g = load_split("test", allow_test=True)
@@ -67,14 +75,14 @@ def main():
     toks = {}
     for t in ctx.titles:
         toks[t] = [tokenize(ctx.contexts[t][c["char_start"]:c["char_end"]]) for c in ctx.chunks[t]]
-        for cat in V0:
+        for cat in CATS:
             ctx.rank[(t, cat)] = bm.rank(tokenize(ctx.questions[cat]), toks[t], len(toks[t]))
     cands = T.load_cands(cands_path)
 
     ks = cfg["retrieval"]["k_per_category"]
     D = cfg["decoding"]
     params = {c: {"tau": D["tau_present_per_category"][c], "tau_span": D["tau_span_per_category"][c],
-                  "n_per_chunk": D["spans_per_chunk_per_category"][c]} for c in V0}
+                  "n_per_chunk": D["spans_per_chunk_per_category"][c]} for c in CATS}
     band = cfg["uncertain_band"]["half_width_logits"]
     val = json.loads((ROOT / _args.val_results).read_text())
     p3 = val["tuning"]["B3"]["params"]
@@ -82,10 +90,10 @@ def main():
 
     # baselines B1 / B2 (rules; no tuning except B2 k=10 fixed on validation)
     from contractlens.qa.rules import rule_spans
-    b1, b2 = {c: {} for c in V0}, {c: {} for c in V0}
+    b1, b2 = {c: {} for c in CATS}, {c: {} for c in CATS}
     for t in ctx.titles:
         cx = ctx.contexts[t]
-        for cat in V0:
+        for cat in CATS:
             sp = [T.span_dict(cx, s, e) for s, e in rule_spans(cx, cat)]
             b1[cat][t] = ("present" if sp else "absent", sp)
             top = ctx.rank[(t, cat)][:10]
@@ -102,10 +110,10 @@ def main():
         systems = {}
         for name, preds in [("B1_rules", b1), ("B2_bm25_k10_rules", b2)]:
             pc, pt = {}, {}
-            for cat in V0:
+            for cat in CATS:
                 pc[cat], pt[cat] = T.score_cat(sub, cat, {t: preds[cat][t] for t in titles})
             systems[name] = (pc, pt)
-        systems["B3_reader_all_chunks"] = T.eval_system(sub, cands, {c: "all" for c in V0}, p3, 0.0, cache, titles)
+        systems["B3_reader_all_chunks"] = T.eval_system(sub, cands, {c: "all" for c in CATS}, p3, 0.0, cache, titles)
         systems["Full_bm25_topk_reader"] = T.eval_system(sub, cands, ks, params, 0.0, cache, titles)
         systems["Full_with_uncertain_band"] = T.eval_system(sub, cands, ks, params, band, cache, titles)
         return systems
@@ -117,7 +125,7 @@ def main():
         out = {}
         for n, (pc, _) in systems.items():
             pf, sf = T.macro(pc)
-            out[n] = {"per_category": {c: summarise(pc[c]) for c in V0}, "macro_presence_f1": round(pf, 4),
+            out[n] = {"per_category": {c: summarise(pc[c]) for c in CATS}, "macro_presence_f1": round(pf, 4),
                       "macro_span_f1": round(sf, 4), **ci[n]}
         diffs = {}
         for a, b in [("Full_bm25_topk_reader", "B1_rules"), ("Full_bm25_topk_reader", "B2_bm25_k10_rules"),
@@ -140,7 +148,7 @@ def main():
         print(key, res[key]["n_contracts"])
         for n, v in res[key]["systems"].items():
             print(f"  {n}: presence {v['macro_presence_f1']} {v['presence_f1_ci95']}  span {v['macro_span_f1']} {v['span_f1_ci95']}  substring",
-                  {c: v['per_category'][c]['integrity']['substring_ok_rate'] for c in V0})
+                  {c: v['per_category'][c]['integrity']['substring_ok_rate'] for c in CATS})
         print("  ", res[key]["paired_differences"])
 
 

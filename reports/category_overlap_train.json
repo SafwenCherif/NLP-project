@@ -1,0 +1,41 @@
+{
+  "split": "train",
+  "contracts": 326,
+  "positives": {
+    "Governing Law": 280,
+    "Expiration Date": 273,
+    "Anti-Assignment": 244,
+    "Cap On Liability": 181,
+    "Termination For Convenience": 123,
+    "Renewal Term": 124,
+    "Audit Rights": 134,
+    "License Grant": 161
+  },
+  "pairs": {
+    "Expiration Date | Termination For Convenience": {
+      "both_positive_contracts": 112,
+      "spans_of_first_overlapping_second": 9,
+      "spans_of_first_in_shared_contracts": 136
+    },
+    "Expiration Date | Renewal Term": {
+      "both_positive_contracts": 121,
+      "spans_of_first_overlapping_second": 33,
+      "spans_of_first_in_shared_contracts": 142
+    },
+    "Expiration Date | License Grant": {
+      "both_positive_contracts": 149,
+      "spans_of_first_overlapping_second": 1,
+      "spans_of_first_in_shared_contracts": 173
+    },
+    "Anti-Assignment | Termination For Convenience": {
+      "both_positive_contracts": 105,
+      "spans_of_first_overlapping_second": 4,
+      "spans_of_first_in_shared_contracts": 187
+    },
+    "Termination For Convenience | Renewal Term": {
+      "both_positive_contracts": 47,
+      "spans_of_first_overlapping_second": 2,
+      "spans_of_first_in_shared_contracts": 66
+    }
+  }
+}

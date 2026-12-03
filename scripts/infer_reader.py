@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import torch  # noqa: E402
 from transformers import AutoModelForQuestionAnswering, AutoTokenizer  # noqa: E402
 
-from contractlens.io.loaders import V0, load_questions, load_split  # noqa: E402
+from contractlens.io.loaders import CATSETS, load_questions, load_split  # noqa: E402
 from contractlens.qa.decode import nbest_spans  # noqa: E402
 from contractlens.qa.features import encode_pair  # noqa: E402
 
@@ -36,6 +36,7 @@ def main() -> int:
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--n-best", type=int, default=5)
     ap.add_argument("--max-tokens", type=int, default=160)
+    ap.add_argument("--cats", choices=sorted(CATSETS), default="v0")
     ap.add_argument("--final-test", action="store_true")
     args = ap.parse_args()
     if args.split == "test" and not args.final_test:
@@ -58,7 +59,7 @@ def main() -> int:
         ctx = contexts[t]
         for c in chunks[t]:
             text = ctx[c["char_start"]:c["char_end"]]
-            for cat in V0:
+            for cat in CATSETS[args.cats]:
                 enc, offs = encode_pair(tok, questions[cat], text, 384)
                 items.append((t, cat, c["chunk_index"], c["char_start"], text, enc["input_ids"], offs))
     order = sorted(range(len(items)), key=lambda i: len(items[i][5]))

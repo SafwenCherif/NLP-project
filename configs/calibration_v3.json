@@ -1,0 +1,61 @@
+{
+  "note": "fitted on validation only; display-only; in-sample metrics are optimistic",
+  "per_category": {
+    "Governing Law": {
+      "tau": -9.83605968952179,
+      "slope_a": 1.6600000000000001,
+      "logloss": 0.0,
+      "brier": 0.0,
+      "ece_5bins": 0.0
+    },
+    "Expiration Date": {
+      "tau": 1.8141275644302368,
+      "slope_a": 0.24,
+      "logloss": 0.1946,
+      "brier": 0.055,
+      "ece_5bins": 0.0206
+    },
+    "Anti-Assignment": {
+      "tau": 2.808594226837158,
+      "slope_a": 0.42,
+      "logloss": 0.049,
+      "brier": 0.0117,
+      "ece_5bins": 0.0093
+    },
+    "Cap On Liability": {
+      "tau": 3.2128703594207764,
+      "slope_a": 0.42,
+      "logloss": 0.0958,
+      "brier": 0.0275,
+      "ece_5bins": 0.0284
+    },
+    "Termination For Convenience": {
+      "tau": 6.137329816818237,
+      "slope_a": 0.28,
+      "logloss": 0.2533,
+      "brier": 0.0761,
+      "ece_5bins": 0.0394
+    },
+    "Renewal Term": {
+      "tau": 10.946452140808105,
+      "slope_a": 1.1400000000000001,
+      "logloss": 0.0506,
+      "brier": 0.0128,
+      "ece_5bins": 0.0113
+    },
+    "Audit Rights": {
+      "tau": 12.980713278055191,
+      "slope_a": 1.04,
+      "logloss": 0.2451,
+      "brier": 0.0491,
+      "ece_5bins": 0.0871
+    },
+    "License Grant": {
+      "tau": 8.228108882904053,
+      "slope_a": 0.7000000000000001,
+      "logloss": 0.0844,
+      "brier": 0.0226,
+      "ece_5bins": 0.0352
+    }
+  }
+}

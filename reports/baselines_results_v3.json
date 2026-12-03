@@ -1,0 +1,1671 @@
+{
+  "protocol": "rules fitted by reading general legal phrasing (train as DEV check); BM25 IDF from train; k chosen on validation; test never read",
+  "k_grid": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "dev_train": {
+    "B1": {
+      "summary": {
+        "Governing Law": {
+          "findings": 326,
+          "presence": {
+            "tp": 277,
+            "fp": 7,
+            "fn": 3,
+            "precision": 0.9754,
+            "recall": 0.9893,
+            "f1": 0.9823
+          },
+          "spans": {
+            "predicted": 709,
+            "gold": 299,
+            "matched": 283,
+            "precision": 0.3992,
+            "recall": 0.9465,
+            "f1": 0.5615,
+            "exact_match_among_matched": 0.6749,
+            "mean_token_f1_matched": 0.9683
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Expiration Date": {
+          "findings": 326,
+          "presence": {
+            "tp": 93,
+            "fp": 7,
+            "fn": 180,
+            "precision": 0.93,
+            "recall": 0.3407,
+            "f1": 0.4987
+          },
+          "spans": {
+            "predicted": 156,
+            "gold": 312,
+            "matched": 41,
+            "precision": 0.2628,
+            "recall": 0.1314,
+            "f1": 0.1752,
+            "exact_match_among_matched": 0.6341,
+            "mean_token_f1_matched": 0.9456
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Anti-Assignment": {
+          "findings": 326,
+          "presence": {
+            "tp": 189,
+            "fp": 8,
+            "fn": 55,
+            "precision": 0.9594,
+            "recall": 0.7746,
+            "f1": 0.8571
+          },
+          "spans": {
+            "predicted": 309,
+            "gold": 420,
+            "matched": 204,
+            "precision": 0.6602,
+            "recall": 0.4857,
+            "f1": 0.5597,
+            "exact_match_among_matched": 0.6127,
+            "mean_token_f1_matched": 0.9297
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Cap On Liability": {
+          "findings": 326,
+          "presence": {
+            "tp": 127,
+            "fp": 6,
+            "fn": 54,
+            "precision": 0.9549,
+            "recall": 0.7017,
+            "f1": 0.8089
+          },
+          "spans": {
+            "predicted": 281,
+            "gold": 441,
+            "matched": 81,
+            "precision": 0.2883,
+            "recall": 0.1837,
+            "f1": 0.2244,
+            "exact_match_among_matched": 0.4074,
+            "mean_token_f1_matched": 0.9155
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Termination For Convenience": {
+          "findings": 326,
+          "presence": {
+            "tp": 56,
+            "fp": 21,
+            "fn": 67,
+            "precision": 0.7273,
+            "recall": 0.4553,
+            "f1": 0.56
+          },
+          "spans": {
+            "predicted": 96,
+            "gold": 163,
+            "matched": 53,
+            "precision": 0.5521,
+            "recall": 0.3252,
+            "f1": 0.4093,
+            "exact_match_among_matched": 0.5472,
+            "mean_token_f1_matched": 0.9346
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Renewal Term": {
+          "findings": 326,
+          "presence": {
+            "tp": 90,
+            "fp": 17,
+            "fn": 34,
+            "precision": 0.8411,
+            "recall": 0.7258,
+            "f1": 0.7792
+          },
+          "spans": {
+            "predicted": 175,
+            "gold": 151,
+            "matched": 87,
+            "precision": 0.4971,
+            "recall": 0.5762,
+            "f1": 0.5337,
+            "exact_match_among_matched": 0.7241,
+            "mean_token_f1_matched": 0.9558
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Audit Rights": {
+          "findings": 326,
+          "presence": {
+            "tp": 91,
+            "fp": 3,
+            "fn": 43,
+            "precision": 0.9681,
+            "recall": 0.6791,
+            "f1": 0.7982
+          },
+          "spans": {
+            "predicted": 192,
+            "gold": 404,
+            "matched": 131,
+            "precision": 0.6823,
+            "recall": 0.3243,
+            "f1": 0.4396,
+            "exact_match_among_matched": 0.5573,
+            "mean_token_f1_matched": 0.9248
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "License Grant": {
+          "findings": 326,
+          "presence": {
+            "tp": 139,
+            "fp": 12,
+            "fn": 22,
+            "precision": 0.9205,
+            "recall": 0.8634,
+            "f1": 0.891
+          },
+          "spans": {
+            "predicted": 404,
+            "gold": 494,
+            "matched": 268,
+            "precision": 0.6634,
+            "recall": 0.5425,
+            "f1": 0.5969,
+            "exact_match_among_matched": 0.5075,
+            "mean_token_f1_matched": 0.9146
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        }
+      },
+      "macro": {
+        "presence_f1": 0.7719,
+        "span_f1": 0.4375
+      }
+    },
+    "retrieval_recall": {
+      "k1": {
+        "Governing Law": {
+          "positive_contracts": 280,
+          "recall_full": 0.6571,
+          "recall_overlap": 0.6893
+        },
+        "Expiration Date": {
+          "positive_contracts": 273,
+          "recall_full": 0.4103,
+          "recall_overlap": 0.4579
+        },
+        "Anti-Assignment": {
+          "positive_contracts": 244,
+          "recall_full": 0.5287,
+          "recall_overlap": 0.5861
+        },
+        "Cap On Liability": {
+          "positive_contracts": 181,
+          "recall_full": 0.4033,
+          "recall_overlap": 0.4807
+        },
+        "Termination For Convenience": {
+          "positive_contracts": 123,
+          "recall_full": 0.6504,
+          "recall_overlap": 0.7073
+        },
+        "Renewal Term": {
+          "positive_contracts": 124,
+          "recall_full": 0.4677,
+          "recall_overlap": 0.6371
+        },
+        "Audit Rights": {
+          "positive_contracts": 134,
+          "recall_full": 0.6716,
+          "recall_overlap": 0.7239
+        },
+        "License Grant": {
+          "positive_contracts": 161,
+          "recall_full": 0.2236,
+          "recall_overlap": 0.2919
+        }
+      },
+      "k3": {
+        "Governing Law": {
+          "positive_contracts": 280,
+          "recall_full": 0.825,
+          "recall_overlap": 0.85
+        },
+        "Expiration Date": {
+          "positive_contracts": 273,
+          "recall_full": 0.5861,
+          "recall_overlap": 0.6227
+        },
+        "Anti-Assignment": {
+          "positive_contracts": 244,
+          "recall_full": 0.7377,
+          "recall_overlap": 0.8033
+        },
+        "Cap On Liability": {
+          "positive_contracts": 181,
+          "recall_full": 0.5967,
+          "recall_overlap": 0.7127
+        },
+        "Termination For Convenience": {
+          "positive_contracts": 123,
+          "recall_full": 0.8211,
+          "recall_overlap": 0.8618
+        },
+        "Renewal Term": {
+          "positive_contracts": 124,
+          "recall_full": 0.7177,
+          "recall_overlap": 0.8145
+        },
+        "Audit Rights": {
+          "positive_contracts": 134,
+          "recall_full": 0.8358,
+          "recall_overlap": 0.8731
+        },
+        "License Grant": {
+          "positive_contracts": 161,
+          "recall_full": 0.4534,
+          "recall_overlap": 0.5528
+        }
+      },
+      "k5": {
+        "Governing Law": {
+          "positive_contracts": 280,
+          "recall_full": 0.8786,
+          "recall_overlap": 0.9107
+        },
+        "Expiration Date": {
+          "positive_contracts": 273,
+          "recall_full": 0.7326,
+          "recall_overlap": 0.7802
+        },
+        "Anti-Assignment": {
+          "positive_contracts": 244,
+          "recall_full": 0.8402,
+          "recall_overlap": 0.8689
+        },
+        "Cap On Liability": {
+          "positive_contracts": 181,
+          "recall_full": 0.7293,
+          "recall_overlap": 0.8564
+        },
+        "Termination For Convenience": {
+          "positive_contracts": 123,
+          "recall_full": 0.8455,
+          "recall_overlap": 0.8943
+        },
+        "Renewal Term": {
+          "positive_contracts": 124,
+          "recall_full": 0.7984,
+          "recall_overlap": 0.871
+        },
+        "Audit Rights": {
+          "positive_contracts": 134,
+          "recall_full": 0.8881,
+          "recall_overlap": 0.9179
+        },
+        "License Grant": {
+          "positive_contracts": 161,
+          "recall_full": 0.5528,
+          "recall_overlap": 0.6584
+        }
+      },
+      "k10": {
+        "Governing Law": {
+          "positive_contracts": 280,
+          "recall_full": 0.9464,
+          "recall_overlap": 0.9679
+        },
+        "Expiration Date": {
+          "positive_contracts": 273,
+          "recall_full": 0.8791,
+          "recall_overlap": 0.9011
+        },
+        "Anti-Assignment": {
+          "positive_contracts": 244,
+          "recall_full": 0.9221,
+          "recall_overlap": 0.9467
+        },
+        "Cap On Liability": {
+          "positive_contracts": 181,
+          "recall_full": 0.8398,
+          "recall_overlap": 0.9171
+        },
+        "Termination For Convenience": {
+          "positive_contracts": 123,
+          "recall_full": 0.9024,
+          "recall_overlap": 0.9431
+        },
+        "Renewal Term": {
+          "positive_contracts": 124,
+          "recall_full": 0.8548,
+          "recall_overlap": 0.9274
+        },
+        "Audit Rights": {
+          "positive_contracts": 134,
+          "recall_full": 0.9104,
+          "recall_overlap": 0.9701
+        },
+        "License Grant": {
+          "positive_contracts": 161,
+          "recall_full": 0.7391,
+          "recall_overlap": 0.8261
+        }
+      }
+    }
+  },
+  "validation": {
+    "B1": {
+      "summary": {
+        "Governing Law": {
+          "findings": 81,
+          "presence": {
+            "tp": 72,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9863,
+            "f1": 0.9931
+          },
+          "spans": {
+            "predicted": 206,
+            "gold": 74,
+            "matched": 70,
+            "precision": 0.3398,
+            "recall": 0.9459,
+            "f1": 0.5,
+            "exact_match_among_matched": 0.7571,
+            "mean_token_f1_matched": 0.98
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Expiration Date": {
+          "findings": 81,
+          "presence": {
+            "tp": 19,
+            "fp": 0,
+            "fn": 42,
+            "precision": 1.0,
+            "recall": 0.3115,
+            "f1": 0.475
+          },
+          "spans": {
+            "predicted": 37,
+            "gold": 71,
+            "matched": 10,
+            "precision": 0.2703,
+            "recall": 0.1408,
+            "f1": 0.1852,
+            "exact_match_among_matched": 0.5,
+            "mean_token_f1_matched": 0.9573
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Anti-Assignment": {
+          "findings": 81,
+          "presence": {
+            "tp": 49,
+            "fp": 1,
+            "fn": 9,
+            "precision": 0.98,
+            "recall": 0.8448,
+            "f1": 0.9074
+          },
+          "spans": {
+            "predicted": 96,
+            "gold": 97,
+            "matched": 47,
+            "precision": 0.4896,
+            "recall": 0.4845,
+            "f1": 0.487,
+            "exact_match_among_matched": 0.5319,
+            "mean_token_f1_matched": 0.8829
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Cap On Liability": {
+          "findings": 81,
+          "presence": {
+            "tp": 30,
+            "fp": 2,
+            "fn": 20,
+            "precision": 0.9375,
+            "recall": 0.6,
+            "f1": 0.7317
+          },
+          "spans": {
+            "predicted": 70,
+            "gold": 113,
+            "matched": 18,
+            "precision": 0.2571,
+            "recall": 0.1593,
+            "f1": 0.1967,
+            "exact_match_among_matched": 0.3889,
+            "mean_token_f1_matched": 0.8673
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Termination For Convenience": {
+          "findings": 81,
+          "presence": {
+            "tp": 13,
+            "fp": 7,
+            "fn": 17,
+            "precision": 0.65,
+            "recall": 0.4333,
+            "f1": 0.52
+          },
+          "spans": {
+            "predicted": 29,
+            "gold": 41,
+            "matched": 12,
+            "precision": 0.4138,
+            "recall": 0.2927,
+            "f1": 0.3429,
+            "exact_match_among_matched": 0.3333,
+            "mean_token_f1_matched": 0.9475
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Renewal Term": {
+          "findings": 81,
+          "presence": {
+            "tp": 19,
+            "fp": 10,
+            "fn": 7,
+            "precision": 0.6552,
+            "recall": 0.7308,
+            "f1": 0.6909
+          },
+          "spans": {
+            "predicted": 52,
+            "gold": 28,
+            "matched": 20,
+            "precision": 0.3846,
+            "recall": 0.7143,
+            "f1": 0.5,
+            "exact_match_among_matched": 0.75,
+            "mean_token_f1_matched": 0.9787
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Audit Rights": {
+          "findings": 81,
+          "presence": {
+            "tp": 30,
+            "fp": 2,
+            "fn": 12,
+            "precision": 0.9375,
+            "recall": 0.7143,
+            "f1": 0.8108
+          },
+          "spans": {
+            "predicted": 72,
+            "gold": 134,
+            "matched": 40,
+            "precision": 0.5556,
+            "recall": 0.2985,
+            "f1": 0.3883,
+            "exact_match_among_matched": 0.55,
+            "mean_token_f1_matched": 0.9478
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "License Grant": {
+          "findings": 81,
+          "presence": {
+            "tp": 39,
+            "fp": 1,
+            "fn": 5,
+            "precision": 0.975,
+            "recall": 0.8864,
+            "f1": 0.9286
+          },
+          "spans": {
+            "predicted": 123,
+            "gold": 148,
+            "matched": 84,
+            "precision": 0.6829,
+            "recall": 0.5676,
+            "f1": 0.6199,
+            "exact_match_among_matched": 0.381,
+            "mean_token_f1_matched": 0.9237
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        }
+      },
+      "macro": {
+        "presence_f1": 0.7572,
+        "span_f1": 0.4025
+      },
+      "presence_macro_f1_ci95": [
+        0.7052,
+        0.7991
+      ]
+    },
+    "B2_k1": {
+      "summary": {
+        "Governing Law": {
+          "findings": 81,
+          "presence": {
+            "tp": 41,
+            "fp": 0,
+            "fn": 32,
+            "precision": 1.0,
+            "recall": 0.5616,
+            "f1": 0.7193
+          },
+          "spans": {
+            "predicted": 70,
+            "gold": 74,
+            "matched": 36,
+            "precision": 0.5143,
+            "recall": 0.4865,
+            "f1": 0.5,
+            "exact_match_among_matched": 0.7222,
+            "mean_token_f1_matched": 0.9718
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Expiration Date": {
+          "findings": 81,
+          "presence": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 54,
+            "precision": 1.0,
+            "recall": 0.1148,
+            "f1": 0.2059
+          },
+          "spans": {
+            "predicted": 10,
+            "gold": 71,
+            "matched": 4,
+            "precision": 0.4,
+            "recall": 0.0563,
+            "f1": 0.0988,
+            "exact_match_among_matched": 0.5,
+            "mean_token_f1_matched": 0.9934
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Anti-Assignment": {
+          "findings": 81,
+          "presence": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 26,
+            "precision": 1.0,
+            "recall": 0.5517,
+            "f1": 0.7111
+          },
+          "spans": {
+            "predicted": 39,
+            "gold": 97,
+            "matched": 26,
+            "precision": 0.6667,
+            "recall": 0.268,
+            "f1": 0.3824,
+            "exact_match_among_matched": 0.6154,
+            "mean_token_f1_matched": 0.9189
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Cap On Liability": {
+          "findings": 81,
+          "presence": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 32,
+            "precision": 1.0,
+            "recall": 0.36,
+            "f1": 0.5294
+          },
+          "spans": {
+            "predicted": 25,
+            "gold": 113,
+            "matched": 13,
+            "precision": 0.52,
+            "recall": 0.115,
+            "f1": 0.1884,
+            "exact_match_among_matched": 0.4615,
+            "mean_token_f1_matched": 0.8867
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Termination For Convenience": {
+          "findings": 81,
+          "presence": {
+            "tp": 5,
+            "fp": 4,
+            "fn": 25,
+            "precision": 0.5556,
+            "recall": 0.1667,
+            "f1": 0.2564
+          },
+          "spans": {
+            "predicted": 11,
+            "gold": 41,
+            "matched": 5,
+            "precision": 0.4545,
+            "recall": 0.122,
+            "f1": 0.1923,
+            "exact_match_among_matched": 0.4,
+            "mean_token_f1_matched": 0.9128
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Renewal Term": {
+          "findings": 81,
+          "presence": {
+            "tp": 16,
+            "fp": 2,
+            "fn": 10,
+            "precision": 0.8889,
+            "recall": 0.6154,
+            "f1": 0.7273
+          },
+          "spans": {
+            "predicted": 25,
+            "gold": 28,
+            "matched": 15,
+            "precision": 0.6,
+            "recall": 0.5357,
+            "f1": 0.566,
+            "exact_match_among_matched": 0.5333,
+            "mean_token_f1_matched": 0.9632
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Audit Rights": {
+          "findings": 81,
+          "presence": {
+            "tp": 20,
+            "fp": 1,
+            "fn": 22,
+            "precision": 0.9524,
+            "recall": 0.4762,
+            "f1": 0.6349
+          },
+          "spans": {
+            "predicted": 26,
+            "gold": 134,
+            "matched": 18,
+            "precision": 0.6923,
+            "recall": 0.1343,
+            "f1": 0.225,
+            "exact_match_among_matched": 0.6111,
+            "mean_token_f1_matched": 0.9608
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "License Grant": {
+          "findings": 81,
+          "presence": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 33,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "spans": {
+            "predicted": 12,
+            "gold": 148,
+            "matched": 9,
+            "precision": 0.75,
+            "recall": 0.0608,
+            "f1": 0.1125,
+            "exact_match_among_matched": 0.4444,
+            "mean_token_f1_matched": 0.9037
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        }
+      },
+      "macro": {
+        "presence_f1": 0.523,
+        "span_f1": 0.2832
+      },
+      "presence_macro_f1_ci95": [
+        0.4728,
+        0.5672
+      ]
+    },
+    "B2_k3": {
+      "summary": {
+        "Governing Law": {
+          "findings": 81,
+          "presence": {
+            "tp": 55,
+            "fp": 0,
+            "fn": 18,
+            "precision": 1.0,
+            "recall": 0.7534,
+            "f1": 0.8594
+          },
+          "spans": {
+            "predicted": 109,
+            "gold": 74,
+            "matched": 54,
+            "precision": 0.4954,
+            "recall": 0.7297,
+            "f1": 0.5902,
+            "exact_match_among_matched": 0.7222,
+            "mean_token_f1_matched": 0.9782
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Expiration Date": {
+          "findings": 81,
+          "presence": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 46,
+            "precision": 1.0,
+            "recall": 0.2459,
+            "f1": 0.3947
+          },
+          "spans": {
+            "predicted": 22,
+            "gold": 71,
+            "matched": 7,
+            "precision": 0.3182,
+            "recall": 0.0986,
+            "f1": 0.1505,
+            "exact_match_among_matched": 0.4286,
+            "mean_token_f1_matched": 0.95
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Anti-Assignment": {
+          "findings": 81,
+          "presence": {
+            "tp": 41,
+            "fp": 0,
+            "fn": 17,
+            "precision": 1.0,
+            "recall": 0.7069,
+            "f1": 0.8283
+          },
+          "spans": {
+            "predicted": 62,
+            "gold": 97,
+            "matched": 38,
+            "precision": 0.6129,
+            "recall": 0.3918,
+            "f1": 0.478,
+            "exact_match_among_matched": 0.5526,
+            "mean_token_f1_matched": 0.9004
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Cap On Liability": {
+          "findings": 81,
+          "presence": {
+            "tp": 22,
+            "fp": 0,
+            "fn": 28,
+            "precision": 1.0,
+            "recall": 0.44,
+            "f1": 0.6111
+          },
+          "spans": {
+            "predicted": 35,
+            "gold": 113,
+            "matched": 16,
+            "precision": 0.4571,
+            "recall": 0.1416,
+            "f1": 0.2162,
+            "exact_match_among_matched": 0.375,
+            "mean_token_f1_matched": 0.8478
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Termination For Convenience": {
+          "findings": 81,
+          "presence": {
+            "tp": 11,
+            "fp": 5,
+            "fn": 19,
+            "precision": 0.6875,
+            "recall": 0.3667,
+            "f1": 0.4783
+          },
+          "spans": {
+            "predicted": 23,
+            "gold": 41,
+            "matched": 11,
+            "precision": 0.4783,
+            "recall": 0.2683,
+            "f1": 0.3438,
+            "exact_match_among_matched": 0.2727,
+            "mean_token_f1_matched": 0.9427
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Renewal Term": {
+          "findings": 81,
+          "presence": {
+            "tp": 17,
+            "fp": 2,
+            "fn": 9,
+            "precision": 0.8947,
+            "recall": 0.6538,
+            "f1": 0.7556
+          },
+          "spans": {
+            "predicted": 40,
+            "gold": 28,
+            "matched": 18,
+            "precision": 0.45,
+            "recall": 0.6429,
+            "f1": 0.5294,
+            "exact_match_among_matched": 0.7222,
+            "mean_token_f1_matched": 0.9764
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Audit Rights": {
+          "findings": 81,
+          "presence": {
+            "tp": 24,
+            "fp": 1,
+            "fn": 18,
+            "precision": 0.96,
+            "recall": 0.5714,
+            "f1": 0.7164
+          },
+          "spans": {
+            "predicted": 42,
+            "gold": 134,
+            "matched": 24,
+            "precision": 0.5714,
+            "recall": 0.1791,
+            "f1": 0.2727,
+            "exact_match_among_matched": 0.5417,
+            "mean_token_f1_matched": 0.9582
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "License Grant": {
+          "findings": 81,
+          "presence": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 26,
+            "precision": 1.0,
+            "recall": 0.4091,
+            "f1": 0.5806
+          },
+          "spans": {
+            "predicted": 28,
+            "gold": 148,
+            "matched": 18,
+            "precision": 0.6429,
+            "recall": 0.1216,
+            "f1": 0.2045,
+            "exact_match_among_matched": 0.4444,
+            "mean_token_f1_matched": 0.9021
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        }
+      },
+      "macro": {
+        "presence_f1": 0.6531,
+        "span_f1": 0.3482
+      },
+      "presence_macro_f1_ci95": [
+        0.6003,
+        0.6977
+      ]
+    },
+    "B2_k5": {
+      "summary": {
+        "Governing Law": {
+          "findings": 81,
+          "presence": {
+            "tp": 61,
+            "fp": 0,
+            "fn": 12,
+            "precision": 1.0,
+            "recall": 0.8356,
+            "f1": 0.9104
+          },
+          "spans": {
+            "predicted": 121,
+            "gold": 74,
+            "matched": 59,
+            "precision": 0.4876,
+            "recall": 0.7973,
+            "f1": 0.6051,
+            "exact_match_among_matched": 0.7288,
+            "mean_token_f1_matched": 0.9767
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Expiration Date": {
+          "findings": 81,
+          "presence": {
+            "tp": 17,
+            "fp": 0,
+            "fn": 44,
+            "precision": 1.0,
+            "recall": 0.2787,
+            "f1": 0.4359
+          },
+          "spans": {
+            "predicted": 26,
+            "gold": 71,
+            "matched": 8,
+            "precision": 0.3077,
+            "recall": 0.1127,
+            "f1": 0.1649,
+            "exact_match_among_matched": 0.5,
+            "mean_token_f1_matched": 0.9563
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Anti-Assignment": {
+          "findings": 81,
+          "presence": {
+            "tp": 43,
+            "fp": 1,
+            "fn": 15,
+            "precision": 0.9773,
+            "recall": 0.7414,
+            "f1": 0.8431
+          },
+          "spans": {
+            "predicted": 67,
+            "gold": 97,
+            "matched": 40,
+            "precision": 0.597,
+            "recall": 0.4124,
+            "f1": 0.4878,
+            "exact_match_among_matched": 0.525,
+            "mean_token_f1_matched": 0.8843
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Cap On Liability": {
+          "findings": 81,
+          "presence": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667
+          },
+          "spans": {
+            "predicted": 46,
+            "gold": 113,
+            "matched": 18,
+            "precision": 0.3913,
+            "recall": 0.1593,
+            "f1": 0.2264,
+            "exact_match_among_matched": 0.3333,
+            "mean_token_f1_matched": 0.8453
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Termination For Convenience": {
+          "findings": 81,
+          "presence": {
+            "tp": 12,
+            "fp": 6,
+            "fn": 18,
+            "precision": 0.6667,
+            "recall": 0.4,
+            "f1": 0.5
+          },
+          "spans": {
+            "predicted": 25,
+            "gold": 41,
+            "matched": 11,
+            "precision": 0.44,
+            "recall": 0.2683,
+            "f1": 0.3333,
+            "exact_match_among_matched": 0.2727,
+            "mean_token_f1_matched": 0.9427
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Renewal Term": {
+          "findings": 81,
+          "presence": {
+            "tp": 18,
+            "fp": 4,
+            "fn": 8,
+            "precision": 0.8182,
+            "recall": 0.6923,
+            "f1": 0.75
+          },
+          "spans": {
+            "predicted": 49,
+            "gold": 28,
+            "matched": 19,
+            "precision": 0.3878,
+            "recall": 0.6786,
+            "f1": 0.4935,
+            "exact_match_among_matched": 0.7368,
+            "mean_token_f1_matched": 0.9776
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Audit Rights": {
+          "findings": 81,
+          "presence": {
+            "tp": 25,
+            "fp": 1,
+            "fn": 17,
+            "precision": 0.9615,
+            "recall": 0.5952,
+            "f1": 0.7353
+          },
+          "spans": {
+            "predicted": 49,
+            "gold": 134,
+            "matched": 29,
+            "precision": 0.5918,
+            "recall": 0.2164,
+            "f1": 0.3169,
+            "exact_match_among_matched": 0.5172,
+            "mean_token_f1_matched": 0.9398
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "License Grant": {
+          "findings": 81,
+          "presence": {
+            "tp": 24,
+            "fp": 1,
+            "fn": 20,
+            "precision": 0.96,
+            "recall": 0.5455,
+            "f1": 0.6957
+          },
+          "spans": {
+            "predicted": 41,
+            "gold": 148,
+            "matched": 24,
+            "precision": 0.5854,
+            "recall": 0.1622,
+            "f1": 0.254,
+            "exact_match_among_matched": 0.5,
+            "mean_token_f1_matched": 0.9269
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        }
+      },
+      "macro": {
+        "presence_f1": 0.6921,
+        "span_f1": 0.3602
+      },
+      "presence_macro_f1_ci95": [
+        0.6315,
+        0.7387
+      ]
+    },
+    "B2_k10": {
+      "summary": {
+        "Governing Law": {
+          "findings": 81,
+          "presence": {
+            "tp": 65,
+            "fp": 0,
+            "fn": 8,
+            "precision": 1.0,
+            "recall": 0.8904,
+            "f1": 0.942
+          },
+          "spans": {
+            "predicted": 145,
+            "gold": 74,
+            "matched": 63,
+            "precision": 0.4345,
+            "recall": 0.8514,
+            "f1": 0.5753,
+            "exact_match_among_matched": 0.746,
+            "mean_token_f1_matched": 0.9784
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Expiration Date": {
+          "findings": 81,
+          "presence": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 43,
+            "precision": 1.0,
+            "recall": 0.2951,
+            "f1": 0.4557
+          },
+          "spans": {
+            "predicted": 30,
+            "gold": 71,
+            "matched": 9,
+            "precision": 0.3,
+            "recall": 0.1268,
+            "f1": 0.1782,
+            "exact_match_among_matched": 0.5556,
+            "mean_token_f1_matched": 0.9611
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Anti-Assignment": {
+          "findings": 81,
+          "presence": {
+            "tp": 48,
+            "fp": 1,
+            "fn": 10,
+            "precision": 0.9796,
+            "recall": 0.8276,
+            "f1": 0.8972
+          },
+          "spans": {
+            "predicted": 82,
+            "gold": 97,
+            "matched": 46,
+            "precision": 0.561,
+            "recall": 0.4742,
+            "f1": 0.514,
+            "exact_match_among_matched": 0.5217,
+            "mean_token_f1_matched": 0.8803
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Cap On Liability": {
+          "findings": 81,
+          "presence": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667
+          },
+          "spans": {
+            "predicted": 50,
+            "gold": 113,
+            "matched": 18,
+            "precision": 0.36,
+            "recall": 0.1593,
+            "f1": 0.2209,
+            "exact_match_among_matched": 0.3333,
+            "mean_token_f1_matched": 0.8453
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Termination For Convenience": {
+          "findings": 81,
+          "presence": {
+            "tp": 13,
+            "fp": 7,
+            "fn": 17,
+            "precision": 0.65,
+            "recall": 0.4333,
+            "f1": 0.52
+          },
+          "spans": {
+            "predicted": 28,
+            "gold": 41,
+            "matched": 12,
+            "precision": 0.4286,
+            "recall": 0.2927,
+            "f1": 0.3478,
+            "exact_match_among_matched": 0.3333,
+            "mean_token_f1_matched": 0.9475
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Renewal Term": {
+          "findings": 81,
+          "presence": {
+            "tp": 19,
+            "fp": 5,
+            "fn": 7,
+            "precision": 0.7917,
+            "recall": 0.7308,
+            "f1": 0.76
+          },
+          "spans": {
+            "predicted": 52,
+            "gold": 28,
+            "matched": 20,
+            "precision": 0.3846,
+            "recall": 0.7143,
+            "f1": 0.5,
+            "exact_match_among_matched": 0.75,
+            "mean_token_f1_matched": 0.9787
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Audit Rights": {
+          "findings": 81,
+          "presence": {
+            "tp": 29,
+            "fp": 1,
+            "fn": 13,
+            "precision": 0.9667,
+            "recall": 0.6905,
+            "f1": 0.8056
+          },
+          "spans": {
+            "predicted": 61,
+            "gold": 134,
+            "matched": 35,
+            "precision": 0.5738,
+            "recall": 0.2612,
+            "f1": 0.359,
+            "exact_match_among_matched": 0.5143,
+            "mean_token_f1_matched": 0.9319
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "License Grant": {
+          "findings": 81,
+          "presence": {
+            "tp": 31,
+            "fp": 1,
+            "fn": 13,
+            "precision": 0.9688,
+            "recall": 0.7045,
+            "f1": 0.8158
+          },
+          "spans": {
+            "predicted": 63,
+            "gold": 148,
+            "matched": 34,
+            "precision": 0.5397,
+            "recall": 0.2297,
+            "f1": 0.3223,
+            "exact_match_among_matched": 0.5294,
+            "mean_token_f1_matched": 0.9354
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        }
+      },
+      "macro": {
+        "presence_f1": 0.7329,
+        "span_f1": 0.3772
+      },
+      "presence_macro_f1_ci95": [
+        0.685,
+        0.775
+      ]
+    },
+    "chosen_k": 10,
+    "chosen_k_rule": "max macro presence F1 over CATS on validation; ties -> smaller k",
+    "retrieval_recall": {
+      "k1": {
+        "Governing Law": {
+          "positive_contracts": 73,
+          "recall_full": 0.4658,
+          "recall_overlap": 0.4932
+        },
+        "Expiration Date": {
+          "positive_contracts": 61,
+          "recall_full": 0.3934,
+          "recall_overlap": 0.4426
+        },
+        "Anti-Assignment": {
+          "positive_contracts": 58,
+          "recall_full": 0.6207,
+          "recall_overlap": 0.7069
+        },
+        "Cap On Liability": {
+          "positive_contracts": 50,
+          "recall_full": 0.4,
+          "recall_overlap": 0.44
+        },
+        "Termination For Convenience": {
+          "positive_contracts": 30,
+          "recall_full": 0.3667,
+          "recall_overlap": 0.4667
+        },
+        "Renewal Term": {
+          "positive_contracts": 26,
+          "recall_full": 0.5769,
+          "recall_overlap": 0.7308
+        },
+        "Audit Rights": {
+          "positive_contracts": 42,
+          "recall_full": 0.619,
+          "recall_overlap": 0.7143
+        },
+        "License Grant": {
+          "positive_contracts": 44,
+          "recall_full": 0.25,
+          "recall_overlap": 0.3182
+        }
+      },
+      "k3": {
+        "Governing Law": {
+          "positive_contracts": 73,
+          "recall_full": 0.7397,
+          "recall_overlap": 0.7534
+        },
+        "Expiration Date": {
+          "positive_contracts": 61,
+          "recall_full": 0.6066,
+          "recall_overlap": 0.623
+        },
+        "Anti-Assignment": {
+          "positive_contracts": 58,
+          "recall_full": 0.8103,
+          "recall_overlap": 0.8621
+        },
+        "Cap On Liability": {
+          "positive_contracts": 50,
+          "recall_full": 0.58,
+          "recall_overlap": 0.64
+        },
+        "Termination For Convenience": {
+          "positive_contracts": 30,
+          "recall_full": 0.7667,
+          "recall_overlap": 0.8333
+        },
+        "Renewal Term": {
+          "positive_contracts": 26,
+          "recall_full": 0.9231,
+          "recall_overlap": 0.9231
+        },
+        "Audit Rights": {
+          "positive_contracts": 42,
+          "recall_full": 0.7857,
+          "recall_overlap": 0.8095
+        },
+        "License Grant": {
+          "positive_contracts": 44,
+          "recall_full": 0.4091,
+          "recall_overlap": 0.5455
+        }
+      },
+      "k5": {
+        "Governing Law": {
+          "positive_contracts": 73,
+          "recall_full": 0.7945,
+          "recall_overlap": 0.8082
+        },
+        "Expiration Date": {
+          "positive_contracts": 61,
+          "recall_full": 0.6885,
+          "recall_overlap": 0.6885
+        },
+        "Anti-Assignment": {
+          "positive_contracts": 58,
+          "recall_full": 0.8621,
+          "recall_overlap": 0.9138
+        },
+        "Cap On Liability": {
+          "positive_contracts": 50,
+          "recall_full": 0.66,
+          "recall_overlap": 0.72
+        },
+        "Termination For Convenience": {
+          "positive_contracts": 30,
+          "recall_full": 0.7667,
+          "recall_overlap": 0.8333
+        },
+        "Renewal Term": {
+          "positive_contracts": 26,
+          "recall_full": 0.9615,
+          "recall_overlap": 0.9615
+        },
+        "Audit Rights": {
+          "positive_contracts": 42,
+          "recall_full": 0.8095,
+          "recall_overlap": 0.8333
+        },
+        "License Grant": {
+          "positive_contracts": 44,
+          "recall_full": 0.5227,
+          "recall_overlap": 0.7045
+        }
+      },
+      "k10": {
+        "Governing Law": {
+          "positive_contracts": 73,
+          "recall_full": 0.8904,
+          "recall_overlap": 0.9041
+        },
+        "Expiration Date": {
+          "positive_contracts": 61,
+          "recall_full": 0.7705,
+          "recall_overlap": 0.7705
+        },
+        "Anti-Assignment": {
+          "positive_contracts": 58,
+          "recall_full": 0.9655,
+          "recall_overlap": 1.0
+        },
+        "Cap On Liability": {
+          "positive_contracts": 50,
+          "recall_full": 0.78,
+          "recall_overlap": 0.82
+        },
+        "Termination For Convenience": {
+          "positive_contracts": 30,
+          "recall_full": 0.9,
+          "recall_overlap": 0.9333
+        },
+        "Renewal Term": {
+          "positive_contracts": 26,
+          "recall_full": 1.0,
+          "recall_overlap": 1.0
+        },
+        "Audit Rights": {
+          "positive_contracts": 42,
+          "recall_full": 0.8571,
+          "recall_overlap": 0.9048
+        },
+        "License Grant": {
+          "positive_contracts": 44,
+          "recall_full": 0.6818,
+          "recall_overlap": 0.8182
+        }
+      }
+    }
+  }
+}

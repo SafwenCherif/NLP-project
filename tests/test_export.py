@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from contractlens.export.records import apply_review, to_csv, validate_record
+from contractlens.export.records import CLAUSE_IDS, apply_review, to_csv, validate_record
 
 TEXT = "Intro. This Agreement is governed by the laws of Delaware. End."
 S = "This Agreement is governed by the laws of Delaware."
@@ -66,7 +66,7 @@ def test_reject_is_recorded_and_schema_file_matches_validator():
     f = schema["$defs"]["finding"]
     assert set(f["required"]) == {"clause_type", "status", "evidence_spans", "confidence", "review_required"}
     assert set(f["properties"]["reviewer_decision"]["enum"]) == {"accepted", "corrected", "rejected", "unreviewed"}
-    assert set(f["properties"]["clause_type"]["enum"]) == {"governing_law", "expiration_date", "anti_assignment"}
+    assert set(f["properties"]["clause_type"]["enum"]) == set(CLAUSE_IDS.values())
     # a valid record has every key the schema requires
     for key in f["required"]:
         assert key in r["findings"][0]

@@ -24,7 +24,7 @@ from transformers.utils import logging as hf_logging
 hf_logging.set_verbosity_error()  # the loader's UNEXPECTED/MISSING report is expected
 
 from contractlens.export.records import CLAUSE_IDS, CLAUSE_NAMES, validate_record
-from contractlens.io.loaders import PROC, V0, jsonl, load_questions, load_split
+from contractlens.io.loaders import PROC, jsonl, load_questions, load_split
 from contractlens.preprocess.chunking import make_windows, paragraph_break_chars, token_offsets
 from contractlens.qa.decode import best_margin, decide, nbest_spans, select_spans
 from contractlens.qa.features import encode_pair
@@ -38,15 +38,16 @@ STOP = {"the", "and", "of", "to", "in", "shall", "this", "agreement", "party", "
 class Analyzer:
     def __init__(self, device: str | None = None, verify_checkpoint: bool = True,
                  config_path: str | None = None):
-        if config_path is None:  # default: the hardened v2 config when present, else the first frozen config
-            config_path = "configs/final_config_v2.json" if (ROOT / "configs/final_config_v2.json").exists() \
-                else "configs/final_config.json"
+        if config_path is None:  # default: the newest frozen config present (v3, else v2, else v1)
+            config_path = next(c for c in ("configs/final_config_v3.json", "configs/final_config_v2.json",
+                                           "configs/final_config.json") if (ROOT / c).exists())
         self.config_path = config_path
         raw = json.loads((ROOT / config_path).read_text())
         claimed = raw.pop("config_sha256")
         if hashlib.sha256(json.dumps(raw, sort_keys=True, separators=(",", ":")).encode()).hexdigest() != claimed:
             raise RuntimeError(f"{config_path} does not match its hash")
         self.cfg, self.cfg_hash = raw, claimed
+        self.cats = list(raw["categories"])
         r = raw["reader"]
         cks = r.get("checkpoints") or [{"path": r["checkpoint"], "sha256": r["checkpoint_sha256"]}]
         if verify_checkpoint:
@@ -102,8 +103,8 @@ class Analyzer:
             raise ValueError("empty text")
         if len(text) > MAX_CHARS:
             raise ValueError(f"text longer than {MAX_CHARS} characters")
-        cats = [CLAUSE_NAMES.get(c, c) for c in (categories or V0)]   # accept snake_case ids or CUAD names
-        bad = [c for c in cats if c not in V0]
+        cats = [CLAUSE_NAMES.get(c, c) for c in (categories or self.cats)]   # accept snake_case ids or CUAD names
+        bad = [c for c in cats if c not in self.cats]
         if bad:
             raise ValueError(f"unsupported categories: {bad}")
         t0 = time.time()

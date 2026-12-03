@@ -20,10 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from contractlens.io.loaders import load_split  # noqa: E402
 from contractlens.vigilance.points import parse_json_output, template_points, validate_points  # noqa: E402
 
-CFG = json.loads((ROOT / "configs/vigilance.json").read_text())
-SHOTS = json.loads((ROOT / "configs/vigilance_fewshot.json").read_text())
-SYSTEM = ("You help a human reviewer read contract clauses. You never give legal advice and never say what the law requires. "
-          "You only point at what the clause text says or leaves open. Answer with JSON only.")
+from contractlens.vigilance.prompts import CFG, SHOTS, SYSTEM, messages, user_prompt  # noqa: E402,F401
 
 
 def pick_clauses(split: str):
@@ -46,22 +43,6 @@ def pick_clauses(split: str):
             if k == n:
                 break
     return out
-
-
-def user_prompt(label: str, text: str) -> str:
-    return (f"Clause type: {label}\nClause text:\n\"\"\"\n{text}\n\"\"\"\n"
-            "List up to 3 vigilance points a reviewer should check. Return JSON exactly like "
-            '{"points": [{"point": "...(max 25 words)", "evidence": "...exact words copied from the clause", "hint": "...(max 25 words)"}]}')
-
-
-def messages(ct: str, text: str, shots: int):
-    label = CFG["clause_types"][ct]
-    msgs = [{"role": "system", "content": SYSTEM}]
-    for ex in SHOTS[ct][:shots]:
-        msgs += [{"role": "user", "content": user_prompt(label, ex["clause"])},
-                 {"role": "assistant", "content": json.dumps({"points": ex["points"]})}]
-    msgs.append({"role": "user", "content": user_prompt(label, text)})
-    return msgs
 
 
 def main() -> int:

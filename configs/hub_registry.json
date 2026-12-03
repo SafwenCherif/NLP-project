@@ -56,6 +56,24 @@
       "used_by": [
         "final_config_v3"
       ]
+    },
+    {
+      "local": "checkpoints/vigilance_lora/adapter_model.safetensors",
+      "remote": "llm/vigilance_lora/adapter_model.safetensors",
+      "revision": "ae12efab0805200d311d5e8aa101f8845fd04b71",
+      "sha256": "f83fc57425cf02769fef28371944fe9065981fe85cb2f53742a43dac759ef0e2",
+      "used_by": [
+        "vigilance"
+      ]
+    },
+    {
+      "local": "checkpoints/vigilance_lora/adapter_config.json",
+      "remote": "llm/vigilance_lora/adapter_config.json",
+      "revision": "ae12efab0805200d311d5e8aa101f8845fd04b71",
+      "sha256": "c0b72247863b4dbb6d693fa8e7d6d4022005e3743210525c37270a8a82070d7a",
+      "used_by": [
+        "vigilance"
+      ]
     }
   ]
 }

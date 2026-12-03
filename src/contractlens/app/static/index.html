@@ -13,6 +13,7 @@ button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:6
 button.pri{background:var(--pri);color:#fff;border-color:var(--pri)}button:disabled{opacity:.5;cursor:default}
 #doc{white-space:pre-wrap;font:13px/1.55 ui-monospace,monospace;max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:10px;background:#fcfcfd}
 div.pg{color:#8a93a5;font-size:11px;text-align:center;border-top:1px dashed var(--line);margin:6px 0;user-select:none}
+div.vig{border-top:1px dashed var(--line);margin-top:8px;padding-top:6px}.hint{background:#eef3ff;border-radius:6px;padding:5px 8px;margin:5px 0;font-size:13px}.vres{margin-top:6px}
 mark{background:#ffe27a;padding:0}mark.sel{background:#ffb347;outline:2px solid #e07b00}
 .find{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px;cursor:pointer}
 .find.active{border-color:var(--pri);box-shadow:0 0 0 2px #2457c533}
@@ -44,7 +45,8 @@ mark{background:#ffe27a;padding:0}mark.sel{background:#ffb347;outline:2px solid 
 <script>
 let TEXT="", REC=null, REVIEW={}, ACTIVE=null, RAW=null;   // RAW = file text exactly as read (a textarea would turn CRLF into LF)
 const $=id=>document.getElementById(id);
-let PDF=null, PAGES=null;   // PDF = base64 of the chosen PDF (text is extracted on the server); PAGES = page start offsets
+let PDF=null, PAGES=null, VIG={}, VIG_TYPES=[], VIG_ADAPTER=false;
+fetch("/api/info").then(r=>r.json()).then(j=>{if(j.vigilance){VIG_TYPES=j.vigilance.clause_types;VIG_ADAPTER=j.vigilance.adapter}});   // PDF = base64 of the chosen PDF (text is extracted on the server); PAGES = page start offsets
 function b64(buf){let s="";const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
 $("file").onchange=async e=>{const f=e.target.files[0]; if(!f)return;
   if(/\.pdf$/i.test(f.name)||f.type==="application/pdf"){
@@ -61,7 +63,7 @@ $("run").onclick=async()=>{
                   :await fetch("/api/analyze",{method:"POST",body:JSON.stringify({text,label:$("label").value})});
     let j=await r.json(); if(!r.ok)throw new Error(j.error);
     if(PDF){TEXT=j.text; j=j.record; PAGES=j.metadata.source.page_starts} else {TEXT=text; PAGES=null}
-    REC=j; REVIEW={}; ACTIVE=null;
+    REC=j; REVIEW={}; ACTIVE=null; VIG={};
     for(const f of j.findings) REVIEW[f.clause_type]={final_status:f.status,spans:f.evidence_spans.map(s=>({...s})),touched:false};
     $("status").textContent="Done in "+j.metadata.seconds+" s"; render();
   }catch(e){$("status").textContent="Error: "+e.message} $("run").disabled=false};
@@ -116,9 +118,30 @@ function render(){
         R.spans.push({start_char:a,end_char:b,text:TEXT.slice(a,b)}); R.spans.sort((x,y)=>x.start_char-y.start_char);
         if(R.final_status!=="present")R.final_status="present"; R.touched=true; render(); renderDoc()};
       c.appendChild(add);
+      if(VIG_TYPES.includes(f.clause_type)&&R.spans.length){const v=document.createElement("div"); v.className="vig";
+        v.innerHTML='<b>Vigilance hints</b> <span class="mut">(decision support, not legal advice; each hint quotes the evidence exactly)</span>';
+        const row=document.createElement("div"); row.className="row";
+        for(const [m,lab] of [["template","Template hints (instant)"],["adapter","AI adapter hints (slow, up to ~1 min on CPU)"]]){
+          if(m==="adapter"&&!VIG_ADAPTER)continue;
+          const b=document.createElement("button"); b.textContent=lab; b.onclick=async e=>{e.stopPropagation(); b.disabled=true; b.textContent="Working…";
+            try{const r=await fetch("/api/vigilance",{method:"POST",body:JSON.stringify({clause_type:f.clause_type,method:m,spans:R.spans.map(s=>s.text)})});
+              const j=await r.json(); if(!r.ok)throw new Error(j.error); (VIG[f.clause_type]=VIG[f.clause_type]||{})[m]=j;}
+            catch(err){(VIG[f.clause_type]=VIG[f.clause_type]||{})[m]={error:err.message}}
+            render();renderDoc()}; row.appendChild(b)}
+        v.appendChild(row);
+        for(const m of ["template","adapter"]){const res=(VIG[f.clause_type]||{})[m]; if(!res)continue;
+          const w=document.createElement("div"); w.className="vres";
+          if(res.error){w.innerHTML='<span class="err">'+esc(res.error)+'</span>'}
+          else{let h='<div class="mut">'+(m==="template"?"Template method":"AI adapter (Qwen2.5-1.5B + LoRA)")+' · '+res.points.length+' hint(s)'
+              +(res.rejected?' · '+res.rejected+' rejected automatically (no exact quote, too long or legal-claim wording)':'')+(res.seconds?' · '+res.seconds+' s':'')+'</div>';
+            if(!res.points.length)h+='<div class="mut">No valid hint was produced.</div>';
+            for(const p of res.points)h+='<div class="hint"><b>'+esc(p.point)+'</b><div class="mut">Quote: “'+esc(p.evidence.length>160?p.evidence.slice(0,160)+"…":p.evidence)+'”</div>'+(p.hint?'<div>→ '+esc(p.hint)+'</div>':'')+'</div>';
+            w.innerHTML=h}
+          v.appendChild(w)}
+        window._v=v}
       if(R.spans.length){const rm=document.createElement("button"); rm.textContent="Remove last evidence";
         rm.onclick=e=>{e.stopPropagation();R.spans.pop();R.touched=true;if(!R.spans.length&&R.final_status==="present")R.final_status="uncertain";render();renderDoc()}; c.appendChild(rm)}
-      div.appendChild(c)}
+      div.appendChild(c); if(window._v){div.appendChild(window._v);window._v=null}}
     box.appendChild(div)}
   $("exp").style.display="flex";
   $("meta").textContent="config "+REC.metadata.config_sha256.slice(0,12)+" · "+REC.metadata.n_chunks+" chunks · contract text not stored";

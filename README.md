@@ -40,6 +40,8 @@ Limits: English only, scanned PDFs refused (no OCR); Expiration Date and multi-c
 ## Optional extension: vigilance points
 For Cap On Liability and Termination For Convenience, `scripts/vigilance_generate.py` writes short reviewer hints that must each quote the clause exactly (points without an exact quote are rejected automatically). Three approaches are compared on 40 test clauses (`reports/vigilance_auto_metrics.json`, design in `reports/vigilance_design_note.md`): templates (100% valid JSON and quotes), Qwen2.5-1.5B zero-shot (85% valid, 56% quoted) and a QLoRA adapter trained on template cards (99% valid, 85% quoted). Quality was scored once by an AI judge on 90 blind items (fidelity / relevance / actionability: template 3.9 / 3.2 / 2.8, zero-shot 3.3 / 2.1 / 1.8, adapter 3.9 / 2.8 / 2.3); this is a stand-in with a single scorer, not the two-human evaluation the proposal asks for (`reports/vigilance_ai_judge_report.md`). Needs `peft`, `accelerate`, `bitsandbytes` (see `requirements.txt`).
 
+**In the app:** select a Cap On Liability or Termination For Convenience finding that has evidence, then press "Template hints" (instant) or "AI adapter hints" (the QLoRA adapter, runs on the CPU, about 15-60 s; first use loads the model). Every hint shows its exact quote; invalid hints are rejected automatically and counted. Fetch the adapter with `scripts/fetch_checkpoints.py --config vigilance`.
+
 ## Install
 ```bash
 python3 -m venv .venv

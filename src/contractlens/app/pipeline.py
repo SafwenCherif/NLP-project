@@ -74,6 +74,19 @@ class Analyzer:
         self.band = raw["uncertain_band"]["half_width_logits"]
         self.ks = raw["retrieval"]["k_per_category"]
 
+    # ------------------------------------------------ temporary GPU hand-over (used by the vigilance adapter)
+    def park(self):
+        """Move the reader models to the CPU to free the GPU. Callers must hold the app lock; analysis must not run meanwhile."""
+        if self.dev.type == "cuda":
+            for m in self.models:
+                m.to("cpu")
+            torch.cuda.empty_cache()
+
+    def unpark(self):
+        if self.dev.type == "cuda":
+            for m in self.models:
+                m.to(self.dev)
+
     # ---------------------------------------------------------------- helpers
     def _chunks(self, text: str):
         starts, ends = token_offsets(self.tok, text)

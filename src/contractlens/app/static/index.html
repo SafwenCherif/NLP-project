@@ -121,7 +121,7 @@ function render(){
       if(VIG_TYPES.includes(f.clause_type)&&R.spans.length){const v=document.createElement("div"); v.className="vig";
         v.innerHTML='<b>Vigilance hints</b> <span class="mut">(decision support, not legal advice; each hint quotes the evidence exactly)</span>';
         const row=document.createElement("div"); row.className="row";
-        for(const [m,lab] of [["template","Template hints (instant)"],["adapter","AI adapter hints (slow, up to ~1 min on CPU)"]]){
+        for(const [m,lab] of [["template","Template hints (instant)"],["adapter","AI adapter hints (a few seconds to ~1 min)"]]){
           if(m==="adapter"&&!VIG_ADAPTER)continue;
           const b=document.createElement("button"); b.textContent=lab; b.onclick=async e=>{e.stopPropagation(); b.disabled=true; b.textContent="Working…";
             try{const r=await fetch("/api/vigilance",{method:"POST",body:JSON.stringify({clause_type:f.clause_type,method:m,spans:R.spans.map(s=>s.text)})});
@@ -133,7 +133,7 @@ function render(){
           const w=document.createElement("div"); w.className="vres";
           if(res.error){w.innerHTML='<span class="err">'+esc(res.error)+'</span>'}
           else{let h='<div class="mut">'+(m==="template"?"Template method":"AI adapter (Qwen2.5-1.5B + LoRA)")+' · '+res.points.length+' hint(s)'
-              +(res.rejected?' · '+res.rejected+' rejected automatically (no exact quote, too long or legal-claim wording)':'')+(res.seconds?' · '+res.seconds+' s':'')+'</div>';
+              +(res.rejected?' · '+res.rejected+' rejected automatically (no exact quote, too long or legal-claim wording)':'')+(res.seconds?' · '+(res.device?res.device.toUpperCase()+' · ':'')+res.seconds+' s':'')+'</div>';
             if(!res.points.length)h+='<div class="mut">No valid hint was produced.</div>';
             for(const p of res.points)h+='<div class="hint"><b>'+esc(p.point)+'</b><div class="mut">Quote: “'+esc(p.evidence.length>160?p.evidence.slice(0,160)+"…":p.evidence)+'”</div>'+(p.hint?'<div>→ '+esc(p.hint)+'</div>':'')+'</div>';
             w.innerHTML=h}

@@ -1,0 +1,17 @@
+{
+  "note": "Few-shot demonstrations written by hand (with AI assistance, disclosed). Clause texts are INVENTED, not taken from any CUAD contract, so no test or train text is used.",
+  "cap_on_liability": [
+    {"clause": "Except for breach of Section 9 (Confidentiality), neither party's total liability arising out of this Agreement shall exceed the amounts paid by Customer to Supplier in the six (6) months preceding the event giving rise to the claim. Supplier shall not be liable for loss of profits.",
+     "points": [
+       {"point": "The cap is tied to fees paid over a short look-back period.", "evidence": "the amounts paid by Customer to Supplier in the six (6) months preceding the event", "hint": "Check whether six months of fees reflects the real exposure, especially early in the contract."},
+       {"point": "Confidentiality breaches are excluded from the cap.", "evidence": "Except for breach of Section 9 (Confidentiality)", "hint": "Check whether other serious losses (IP infringement, data loss) should also stay uncapped."},
+       {"point": "Loss of profits is excluded, in favour of Supplier only.", "evidence": "Supplier shall not be liable for loss of profits", "hint": "Check whether the exclusion should apply to both parties."}]}
+  ],
+  "termination_for_convenience": [
+    {"clause": "After the first anniversary of the Effective Date, Licensee may terminate this Agreement for any reason upon ninety (90) days' prior written notice to Licensor. Licensor may terminate only for material breach. Upon termination Licensee shall pay all fees accrued until the termination date.",
+     "points": [
+       {"point": "Only the Licensee can end the contract without cause.", "evidence": "Licensor may terminate only for material breach", "hint": "Check whether this one-sided right is intended and what the Licensor gets in exchange."},
+       {"point": "The right starts only after a lock-in period and needs long notice.", "evidence": "After the first anniversary of the Effective Date", "hint": "Check the lock-in length and whether ninety days of notice is acceptable."},
+       {"point": "Fees accrued until the end date remain payable.", "evidence": "pay all fees accrued until the termination date", "hint": "Check whether prepaid fees are refunded and whether other charges apply."}]}
+  ]
+}

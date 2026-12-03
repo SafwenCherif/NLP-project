@@ -35,6 +35,9 @@ Validation scores for the same five categories are higher (0.961 / 0.762): thres
 
 Limits: English only, scanned PDFs refused (no OCR); Expiration Date and multi-clause Anti-Assignment are the weak spots (`reports/gate6_error_analysis.md`).
 
+## Optional extension: vigilance points
+For Cap On Liability and Termination For Convenience, `scripts/vigilance_generate.py` writes short reviewer hints that must each quote the clause exactly (points without an exact quote are rejected automatically). Three approaches are compared on 40 test clauses (`reports/vigilance_auto_metrics.json`, design in `reports/vigilance_design_note.md`): templates (100% valid JSON and quotes), Qwen2.5-1.5B zero-shot (85% valid, 56% quoted) and a QLoRA adapter trained on template cards (99% valid, 85% quoted). Quality for human readers is not yet measured (blind scoring pending). Needs `peft`, `accelerate`, `bitsandbytes` (see `requirements.txt`).
+
 ## Install
 ```bash
 python3 -m venv .venv

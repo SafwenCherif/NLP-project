@@ -1,0 +1,12 @@
+{
+  "note": "Optional extension: vigilance points. Local models only; Hub downloads pinned by revision.",
+  "clause_types": {"cap_on_liability": "Cap On Liability", "termination_for_convenience": "Termination For Convenience"},
+  "llm": {"hub_id": "Qwen/Qwen2.5-1.5B-Instruct", "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306", "licence": "Apache-2.0 (Hub metadata, checked 2026-12-03)", "params": "1.54B"},
+  "max_clause_words": 300,
+  "max_new_tokens": 220,
+  "train_cards_per_type": 40,
+  "eval_clauses_per_type": 20,
+  "seeds": [101, 102, 103],
+  "sampling": {"temperature": 0.3, "top_p": 0.9},
+  "split_seed": 7
+}

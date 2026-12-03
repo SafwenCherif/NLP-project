@@ -85,6 +85,12 @@ FEATURES: dict[str, list[tuple[str, str, str, str]]] = {
 }
 
 
+def _first_words(text: str, n: int) -> str:
+    """First n words, copied from the original text (internal blanks preserved so the quote stays exact)."""
+    ms = list(re.finditer(r"\S+", text))
+    return text[ms[0].start():ms[min(n, len(ms)) - 1].end()] if ms else ""
+
+
 def template_points(clause_type: str, spans: list[str], max_points: int = 4) -> dict:
     """Approach (a): hand-written features -> points. Every point quotes the text that triggered it."""
     out = []
@@ -96,5 +102,5 @@ def template_points(clause_type: str, spans: list[str], max_points: int = 4) -> 
                 break
     if not out and spans:
         out.append({"point": "No standard negotiation feature was recognised in this clause.",
-                    "evidence": " ".join(spans[0].split()[:25]), "hint": "Read the clause fully; consider asking a lawyer."})
+                    "evidence": _first_words(spans[0], 25), "hint": "Read the clause fully; consider asking a lawyer."})
     return {"clause_type": clause_type, "points": out[:max_points]}

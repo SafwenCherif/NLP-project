@@ -86,3 +86,16 @@ Details: `progress/3_progress_gate8_hardening.md`, `reports/gate8_results.json`,
 
 ## 10. Specification conformance and extra metrics
 `reports/spec_conformance.md` (line-by-line check against the proposal and the specification) and `reports/spec_metrics_val.json`, `reports/spec_metrics_test.json` (Recall@k, valid-record / substring / duplicate / abstention rates, risk-coverage, AURC). Valid-record rate 1.000, substring rate 1.000, duplicate-span rate 0.000 on validation and test.
+
+
+## 10. Extensions (branch `extensions`, tags `ext-categories-v1`, `ext-pdf-v1`)
+**Eight categories (v3, `configs/final_config_v3.json`).** Cap On Liability, Termination For Convenience, Renewal Term, Audit Rights, License Grant were added (at least 123 train and 26 test positive contracts each). One joint DeBERTa-v3-base reader, 3-seed ensemble, same recipe, 2,655 MiB peak on the 4 GB GPU.
+- Validation (81 contracts, tuned here): presence macro F1 0.970, span 0.804 over 8 categories; the old three do not get worse than v2.
+- Test, five new categories only, read once: presence macro F1 0.866 [0.826, 0.905], span 0.673 [0.627, 0.718]; rules 0.742 / 0.431; reader on all chunks 0.877 / 0.682. Validation for the same five was 0.961 / 0.762: thresholds fitted on 26-50 positives per category do not transfer fully; recall on test stays 0.84-0.98, precision falls (`reports/gate_v3_validation_report.md`). The old three categories keep their v1/v2 test results; they were not re-run.
+- Expiration Date and Renewal Term share a sentence in 23% of train cases and are kept as independent questions.
+
+**PDF input.** `pdftotext -layout` text matches the labelled JSON text almost word for word (median 100%, 461 of 506 PDFs at 99% or more; 96-97% of gold spans map reliably; `reports/pdf_alignment.md`). On 80 validation PDFs the frozen v3 system gets presence 0.960 / span 0.799 (JSON text: 0.970 / 0.804; `reports/pdf_end_to_end_val.json`). The app accepts text-layer PDFs with page numbers; scanned PDFs are refused (no OCR).
+
+**Vigilance points (optional, partly done).** Template baseline: 100% valid JSON and exact citations. Qwen2.5-1.5B zero-shot: 85% valid JSON, 56% of points with an exact quote; one-shot: 37% valid. LoRA fine-tuning and the blind human evaluation have not been run (they need human cards and annotators). See `reports/vigilance_design_note.md`.
+
+Not built: Docker image (no daemon on this machine).

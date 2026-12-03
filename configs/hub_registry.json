@@ -2,11 +2,60 @@
   "repo_id": "Safwen-Cherif/contractlens-core",
   "note": "Private Hugging Face model repository holding the checkpoints. scripts/fetch_checkpoints.py reads this file; every download is pinned to a commit and verified with SHA-256.",
   "files": [
-    {"local": "checkpoints/base_seed42_e3/epoch3.pt", "remote": "seed42/epoch3.pt", "revision": "2fbed1a1c0822658c9c89b0d138fb09e5de2ee45",
-     "sha256": "4bcb57a8fe8191be6d14d3d24e769cf6515c57d945799dd7b7bf36750176bbd3", "used_by": ["final_config", "final_config_v2"]},
-    {"local": "checkpoints/base_seed43_e3/epoch3.pt", "remote": "seed43/epoch3.pt", "revision": "2fbed1a1c0822658c9c89b0d138fb09e5de2ee45",
-     "sha256": "de57efbb389d428635dc49c28fb12dad78bf1e79bf3d43c3cfd7b13b492672a1", "used_by": ["final_config_v2"]},
-    {"local": "checkpoints/base_seed44_e3/epoch3.pt", "remote": "seed44/epoch3.pt", "revision": "2fbed1a1c0822658c9c89b0d138fb09e5de2ee45",
-     "sha256": "66dd4de44028f90383971dbb3ac2b73b43da92cfb2f867fcdc73cccfa0ae76a1", "used_by": ["final_config_v2"]}
+    {
+      "local": "checkpoints/base_seed42_e3/epoch3.pt",
+      "remote": "seed42/epoch3.pt",
+      "revision": "2fbed1a1c0822658c9c89b0d138fb09e5de2ee45",
+      "sha256": "4bcb57a8fe8191be6d14d3d24e769cf6515c57d945799dd7b7bf36750176bbd3",
+      "used_by": [
+        "final_config",
+        "final_config_v2"
+      ]
+    },
+    {
+      "local": "checkpoints/base_seed43_e3/epoch3.pt",
+      "remote": "seed43/epoch3.pt",
+      "revision": "2fbed1a1c0822658c9c89b0d138fb09e5de2ee45",
+      "sha256": "de57efbb389d428635dc49c28fb12dad78bf1e79bf3d43c3cfd7b13b492672a1",
+      "used_by": [
+        "final_config_v2"
+      ]
+    },
+    {
+      "local": "checkpoints/base_seed44_e3/epoch3.pt",
+      "remote": "seed44/epoch3.pt",
+      "revision": "2fbed1a1c0822658c9c89b0d138fb09e5de2ee45",
+      "sha256": "66dd4de44028f90383971dbb3ac2b73b43da92cfb2f867fcdc73cccfa0ae76a1",
+      "used_by": [
+        "final_config_v2"
+      ]
+    },
+    {
+      "local": "checkpoints/v3_seed42/epoch3.pt",
+      "remote": "categories-v3/seed42/epoch3.pt",
+      "revision": "2b693a9300d74b7bc3154e7684130fde12068a63",
+      "sha256": "5a108bb2d42aabedc3b8716edd2824eaa0e39e4049be87317d8112f114146195",
+      "used_by": [
+        "final_config_v3"
+      ]
+    },
+    {
+      "local": "checkpoints/v3_seed43/epoch3.pt",
+      "remote": "categories-v3/seed43/epoch3.pt",
+      "revision": "2b693a9300d74b7bc3154e7684130fde12068a63",
+      "sha256": "3b14b7fecff04032cc7ed9e56d239fa4ad1e59580646f91e27042cede335e715",
+      "used_by": [
+        "final_config_v3"
+      ]
+    },
+    {
+      "local": "checkpoints/v3_seed44/epoch3.pt",
+      "remote": "categories-v3/seed44/epoch3.pt",
+      "revision": "2b693a9300d74b7bc3154e7684130fde12068a63",
+      "sha256": "9be2e889accb8249e57cbe76d22060949f64bb804af8e7e58dd1b1098e60c7a1",
+      "used_by": [
+        "final_config_v3"
+      ]
+    }
   ]
 }

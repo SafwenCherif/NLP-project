@@ -1,0 +1,169 @@
+{
+  "status": "v3 FROZEN on validation (8 categories); the test split was not read before this file was written",
+  "extends": {
+    "config": "configs/final_config_v2.json",
+    "config_sha256": "33540f1f2ded01c3f3dffcad0d20f2fdfa1c7f7f28238ea0a70bb540e48453ce",
+    "note": "v1/v2 test results for the first three categories stay valid and are not re-run"
+  },
+  "system": "BM25 top-k chunk retrieval per category, then extractive reader on each chunk, global span merge, present / absent / uncertain decision (logit-averaging ensemble of 3 seeds)",
+  "categories": [
+    "Governing Law",
+    "Expiration Date",
+    "Anti-Assignment",
+    "Cap On Liability",
+    "Termination For Convenience",
+    "Renewal Term",
+    "Audit Rights",
+    "License Grant"
+  ],
+  "reader": {
+    "hub_id": "microsoft/deberta-v3-base",
+    "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+    "checkpoints": [
+      {
+        "path": "checkpoints/v3_seed42/epoch3.pt",
+        "sha256": "5a108bb2d42aabedc3b8716edd2824eaa0e39e4049be87317d8112f114146195",
+        "seed": 42,
+        "huggingface": {
+          "repo_id": "Safwen-Cherif/contractlens-core",
+          "file": "categories-v3/seed42/epoch3.pt",
+          "revision": "2b693a9300d74b7bc3154e7684130fde12068a63"
+        }
+      },
+      {
+        "path": "checkpoints/v3_seed43/epoch3.pt",
+        "sha256": "3b14b7fecff04032cc7ed9e56d239fa4ad1e59580646f91e27042cede335e715",
+        "seed": 43,
+        "huggingface": {
+          "repo_id": "Safwen-Cherif/contractlens-core",
+          "file": "categories-v3/seed43/epoch3.pt",
+          "revision": "2b693a9300d74b7bc3154e7684130fde12068a63"
+        }
+      },
+      {
+        "path": "checkpoints/v3_seed44/epoch3.pt",
+        "sha256": "9be2e889accb8249e57cbe76d22060949f64bb804af8e7e58dd1b1098e60c7a1",
+        "seed": 44,
+        "huggingface": {
+          "repo_id": "Safwen-Cherif/contractlens-core",
+          "file": "categories-v3/seed44/epoch3.pt",
+          "revision": "2b693a9300d74b7bc3154e7684130fde12068a63"
+        }
+      }
+    ],
+    "ensemble": "average of start and end logits over the checkpoints",
+    "freeze_word_embeddings": true,
+    "max_seq_len": 384,
+    "precision": "fp16 autocast, fp32 master weights",
+    "joint_training_categories": [
+      "Governing Law",
+      "Expiration Date",
+      "Anti-Assignment",
+      "Cap On Liability",
+      "Termination For Convenience",
+      "Renewal Term",
+      "Audit Rights",
+      "License Grant"
+    ]
+  },
+  "training": {
+    "epochs": 3,
+    "batch": 2,
+    "accum": 8,
+    "lr": 3e-05,
+    "wd": 0.01,
+    "warmup": 0.1,
+    "neg_ratio": 3,
+    "seed": 42,
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "training_gpu": {
+    "name": "NVIDIA GeForce RTX 2050",
+    "peak_allocated_mib_per_run": 2658,
+    "seconds_per_run": [
+      2502,
+      2483,
+      2481
+    ]
+  },
+  "chunking": 256,
+  "chunk_overlap": 64,
+  "retrieval": {
+    "method": "BM25 (k1=1.5, b=0.75), IDF from train chunks, query = exact CUAD question",
+    "k_per_category": {
+      "Governing Law": 80,
+      "Expiration Date": 80,
+      "Anti-Assignment": 160,
+      "Cap On Liability": 160,
+      "Termination For Convenience": 20,
+      "Renewal Term": 10,
+      "Audit Rights": 40,
+      "License Grant": 160
+    }
+  },
+  "decoding": {
+    "n_best_per_chunk_cached": 5,
+    "max_answer_tokens": 160,
+    "merge_overlap_fraction_of_shorter": 0.5,
+    "tau_present_per_category": {
+      "Governing Law": -9.83605968952179,
+      "Expiration Date": 1.8141275644302368,
+      "Anti-Assignment": 2.808594226837158,
+      "Cap On Liability": 3.2128703594207764,
+      "Termination For Convenience": 6.137329816818237,
+      "Renewal Term": 10.946452140808105,
+      "Audit Rights": 12.980713278055191,
+      "License Grant": 8.228108882904053
+    },
+    "tau_span_per_category": {
+      "Governing Law": 16.0,
+      "Expiration Date": 6.0,
+      "Anti-Assignment": 10.0,
+      "Cap On Liability": 10.0,
+      "Termination For Convenience": 10.0,
+      "Renewal Term": 14.0,
+      "Audit Rights": 12.0,
+      "License Grant": 12.0
+    },
+    "spans_per_chunk_per_category": {
+      "Governing Law": 1,
+      "Expiration Date": 1,
+      "Anti-Assignment": 1,
+      "Cap On Liability": 2,
+      "Termination For Convenience": 3,
+      "Renewal Term": 1,
+      "Audit Rights": 3,
+      "License Grant": 3
+    },
+    "score": "span margin = (start logit + end logit) - null (CLS) score of the same chunk"
+  },
+  "uncertain_band": {
+    "half_width_logits": 2.0,
+    "rule": "largest band with macro abstention <= 0.1 (review budget)",
+    "present_if": "best margin >= tau + band",
+    "absent_if": "best margin <= tau - band",
+    "else": "uncertain"
+  },
+  "calibration_file": "configs/calibration_v3.json",
+  "split_file_sha256": "bbf287935c3d1aff9eecf7b125e9951b4b89f7f381519181ed3afe5cf9cb2780",
+  "tuned_on": "validation only (81 contracts)",
+  "validation_cv5_estimate_of_the_tuning_procedure": {
+    "macro_presence_f1": 0.9493,
+    "macro_span_f1": 0.7688,
+    "per_category_presence_f1": {
+      "Governing Law": 0.9931,
+      "Expiration Date": 0.9449,
+      "Anti-Assignment": 0.9915,
+      "Cap On Liability": 0.9495,
+      "Termination For Convenience": 0.8571,
+      "Renewal Term": 0.9412,
+      "Audit Rights": 0.9286,
+      "License Grant": 0.9885
+    }
+  },
+  "config_sha256": "260c880dd3cd44bb65be258ecb1c4c4eb1a9874ed224bad70602486b20cd2dd4"
+}

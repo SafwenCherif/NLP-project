@@ -1,0 +1,1578 @@
+{
+  "split": "test",
+  "config_sha256": "260c880dd3cd44bb65be258ecb1c4c4eb1a9874ed224bad70602486b20cd2dd4",
+  "checkpoints": [
+    {
+      "path": "checkpoints/v3_seed42/epoch3.pt",
+      "sha256": "5a108bb2d42aabedc3b8716edd2824eaa0e39e4049be87317d8112f114146195",
+      "seed": 42,
+      "huggingface": {
+        "repo_id": "Safwen-Cherif/contractlens-core",
+        "file": "categories-v3/seed42/epoch3.pt",
+        "revision": "2b693a9300d74b7bc3154e7684130fde12068a63"
+      }
+    },
+    {
+      "path": "checkpoints/v3_seed43/epoch3.pt",
+      "sha256": "3b14b7fecff04032cc7ed9e56d239fa4ad1e59580646f91e27042cede335e715",
+      "seed": 43,
+      "huggingface": {
+        "repo_id": "Safwen-Cherif/contractlens-core",
+        "file": "categories-v3/seed43/epoch3.pt",
+        "revision": "2b693a9300d74b7bc3154e7684130fde12068a63"
+      }
+    },
+    {
+      "path": "checkpoints/v3_seed44/epoch3.pt",
+      "sha256": "9be2e889accb8249e57cbe76d22060949f64bb804af8e7e58dd1b1098e60c7a1",
+      "seed": 44,
+      "huggingface": {
+        "repo_id": "Safwen-Cherif/contractlens-core",
+        "file": "categories-v3/seed44/epoch3.pt",
+        "revision": "2b693a9300d74b7bc3154e7684130fde12068a63"
+      }
+    }
+  ],
+  "deviation_note": "First and only test evaluation of the five extension categories under the frozen v3 config; the three original categories are neither run nor reported here",
+  "config_file": "configs/final_config_v3.json",
+  "note": "single final run; no setting changed after seeing these numbers",
+  "all_test_contracts": {
+    "n_contracts": 102,
+    "systems": {
+      "B1_rules": {
+        "per_category": {
+          "Cap On Liability": {
+            "findings": 102,
+            "presence": {
+              "tp": 27,
+              "fp": 3,
+              "fn": 17,
+              "precision": 0.9,
+              "recall": 0.6136,
+              "f1": 0.7297
+            },
+            "spans": {
+              "predicted": 49,
+              "gold": 118,
+              "matched": 16,
+              "precision": 0.3265,
+              "recall": 0.1356,
+              "f1": 0.1916,
+              "exact_match_among_matched": 0.5,
+              "mean_token_f1_matched": 0.9162
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Termination For Convenience": {
+            "findings": 102,
+            "presence": {
+              "tp": 13,
+              "fp": 6,
+              "fn": 16,
+              "precision": 0.6842,
+              "recall": 0.4483,
+              "f1": 0.5417
+            },
+            "spans": {
+              "predicted": 26,
+              "gold": 41,
+              "matched": 13,
+              "precision": 0.5,
+              "recall": 0.3171,
+              "f1": 0.3881,
+              "exact_match_among_matched": 0.4615,
+              "mean_token_f1_matched": 0.9345
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Renewal Term": {
+            "findings": 102,
+            "presence": {
+              "tp": 20,
+              "fp": 6,
+              "fn": 6,
+              "precision": 0.7692,
+              "recall": 0.7692,
+              "f1": 0.7692
+            },
+            "spans": {
+              "predicted": 50,
+              "gold": 31,
+              "matched": 22,
+              "precision": 0.44,
+              "recall": 0.7097,
+              "f1": 0.5432,
+              "exact_match_among_matched": 0.5909,
+              "mean_token_f1_matched": 0.9562
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Audit Rights": {
+            "findings": 102,
+            "presence": {
+              "tp": 26,
+              "fp": 1,
+              "fn": 12,
+              "precision": 0.963,
+              "recall": 0.6842,
+              "f1": 0.8
+            },
+            "spans": {
+              "predicted": 45,
+              "gold": 105,
+              "matched": 34,
+              "precision": 0.7556,
+              "recall": 0.3238,
+              "f1": 0.4533,
+              "exact_match_among_matched": 0.7353,
+              "mean_token_f1_matched": 0.957
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "License Grant": {
+            "findings": 102,
+            "presence": {
+              "tp": 39,
+              "fp": 1,
+              "fn": 11,
+              "precision": 0.975,
+              "recall": 0.78,
+              "f1": 0.8667
+            },
+            "spans": {
+              "predicted": 104,
+              "gold": 135,
+              "matched": 69,
+              "precision": 0.6635,
+              "recall": 0.5111,
+              "f1": 0.5774,
+              "exact_match_among_matched": 0.3768,
+              "mean_token_f1_matched": 0.9057
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          }
+        },
+        "macro_presence_f1": 0.7415,
+        "macro_span_f1": 0.4307,
+        "presence_f1_ci95": [
+          0.6757,
+          0.8003
+        ],
+        "span_f1_ci95": [
+          0.3745,
+          0.4857
+        ]
+      },
+      "B2_bm25_k10_rules": {
+        "per_category": {
+          "Cap On Liability": {
+            "findings": 102,
+            "presence": {
+              "tp": 21,
+              "fp": 2,
+              "fn": 23,
+              "precision": 0.913,
+              "recall": 0.4773,
+              "f1": 0.6269
+            },
+            "spans": {
+              "predicted": 39,
+              "gold": 118,
+              "matched": 15,
+              "precision": 0.3846,
+              "recall": 0.1271,
+              "f1": 0.1911,
+              "exact_match_among_matched": 0.4667,
+              "mean_token_f1_matched": 0.9106
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Termination For Convenience": {
+            "findings": 102,
+            "presence": {
+              "tp": 13,
+              "fp": 6,
+              "fn": 16,
+              "precision": 0.6842,
+              "recall": 0.4483,
+              "f1": 0.5417
+            },
+            "spans": {
+              "predicted": 29,
+              "gold": 41,
+              "matched": 13,
+              "precision": 0.4483,
+              "recall": 0.3171,
+              "f1": 0.3714,
+              "exact_match_among_matched": 0.4615,
+              "mean_token_f1_matched": 0.9333
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Renewal Term": {
+            "findings": 102,
+            "presence": {
+              "tp": 20,
+              "fp": 2,
+              "fn": 6,
+              "precision": 0.9091,
+              "recall": 0.7692,
+              "f1": 0.8333
+            },
+            "spans": {
+              "predicted": 45,
+              "gold": 31,
+              "matched": 22,
+              "precision": 0.4889,
+              "recall": 0.7097,
+              "f1": 0.5789,
+              "exact_match_among_matched": 0.5909,
+              "mean_token_f1_matched": 0.9558
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Audit Rights": {
+            "findings": 102,
+            "presence": {
+              "tp": 23,
+              "fp": 1,
+              "fn": 15,
+              "precision": 0.9583,
+              "recall": 0.6053,
+              "f1": 0.7419
+            },
+            "spans": {
+              "predicted": 41,
+              "gold": 105,
+              "matched": 27,
+              "precision": 0.6585,
+              "recall": 0.2571,
+              "f1": 0.3699,
+              "exact_match_among_matched": 0.7407,
+              "mean_token_f1_matched": 0.9608
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "License Grant": {
+            "findings": 102,
+            "presence": {
+              "tp": 32,
+              "fp": 0,
+              "fn": 18,
+              "precision": 1.0,
+              "recall": 0.64,
+              "f1": 0.7805
+            },
+            "spans": {
+              "predicted": 61,
+              "gold": 135,
+              "matched": 41,
+              "precision": 0.6721,
+              "recall": 0.3037,
+              "f1": 0.4184,
+              "exact_match_among_matched": 0.2683,
+              "mean_token_f1_matched": 0.9037
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          }
+        },
+        "macro_presence_f1": 0.7049,
+        "macro_span_f1": 0.3859,
+        "presence_f1_ci95": [
+          0.6385,
+          0.7616
+        ],
+        "span_f1_ci95": [
+          0.3276,
+          0.4419
+        ]
+      },
+      "B3_reader_all_chunks": {
+        "per_category": {
+          "Cap On Liability": {
+            "findings": 102,
+            "presence": {
+              "tp": 43,
+              "fp": 9,
+              "fn": 1,
+              "precision": 0.8269,
+              "recall": 0.9773,
+              "f1": 0.8958
+            },
+            "spans": {
+              "predicted": 90,
+              "gold": 118,
+              "matched": 72,
+              "precision": 0.8,
+              "recall": 0.6102,
+              "f1": 0.6923,
+              "exact_match_among_matched": 0.7917,
+              "mean_token_f1_matched": 0.9503
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Termination For Convenience": {
+            "findings": 102,
+            "presence": {
+              "tp": 27,
+              "fp": 13,
+              "fn": 2,
+              "precision": 0.675,
+              "recall": 0.931,
+              "f1": 0.7826
+            },
+            "spans": {
+              "predicted": 43,
+              "gold": 41,
+              "matched": 28,
+              "precision": 0.6512,
+              "recall": 0.6829,
+              "f1": 0.6667,
+              "exact_match_among_matched": 0.9286,
+              "mean_token_f1_matched": 0.9756
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Renewal Term": {
+            "findings": 102,
+            "presence": {
+              "tp": 24,
+              "fp": 6,
+              "fn": 2,
+              "precision": 0.8,
+              "recall": 0.9231,
+              "f1": 0.8571
+            },
+            "spans": {
+              "predicted": 30,
+              "gold": 31,
+              "matched": 23,
+              "precision": 0.7667,
+              "recall": 0.7419,
+              "f1": 0.7541,
+              "exact_match_among_matched": 0.9565,
+              "mean_token_f1_matched": 0.9892
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Audit Rights": {
+            "findings": 102,
+            "presence": {
+              "tp": 33,
+              "fp": 0,
+              "fn": 5,
+              "precision": 1.0,
+              "recall": 0.8684,
+              "f1": 0.9296
+            },
+            "spans": {
+              "predicted": 78,
+              "gold": 105,
+              "matched": 59,
+              "precision": 0.7564,
+              "recall": 0.5619,
+              "f1": 0.6448,
+              "exact_match_among_matched": 0.8136,
+              "mean_token_f1_matched": 0.9606
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "License Grant": {
+            "findings": 102,
+            "presence": {
+              "tp": 45,
+              "fp": 3,
+              "fn": 5,
+              "precision": 0.9375,
+              "recall": 0.9,
+              "f1": 0.9184
+            },
+            "spans": {
+              "predicted": 79,
+              "gold": 135,
+              "matched": 70,
+              "precision": 0.8861,
+              "recall": 0.5185,
+              "f1": 0.6542,
+              "exact_match_among_matched": 0.7857,
+              "mean_token_f1_matched": 0.9611
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          }
+        },
+        "macro_presence_f1": 0.8767,
+        "macro_span_f1": 0.6824,
+        "presence_f1_ci95": [
+          0.8376,
+          0.9122
+        ],
+        "span_f1_ci95": [
+          0.6319,
+          0.7292
+        ]
+      },
+      "Full_bm25_topk_reader": {
+        "per_category": {
+          "Cap On Liability": {
+            "findings": 102,
+            "presence": {
+              "tp": 43,
+              "fp": 9,
+              "fn": 1,
+              "precision": 0.8269,
+              "recall": 0.9773,
+              "f1": 0.8958
+            },
+            "spans": {
+              "predicted": 89,
+              "gold": 118,
+              "matched": 72,
+              "precision": 0.809,
+              "recall": 0.6102,
+              "f1": 0.6957,
+              "exact_match_among_matched": 0.7917,
+              "mean_token_f1_matched": 0.9503
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Termination For Convenience": {
+            "findings": 102,
+            "presence": {
+              "tp": 26,
+              "fp": 12,
+              "fn": 3,
+              "precision": 0.6842,
+              "recall": 0.8966,
+              "f1": 0.7761
+            },
+            "spans": {
+              "predicted": 43,
+              "gold": 41,
+              "matched": 28,
+              "precision": 0.6512,
+              "recall": 0.6829,
+              "f1": 0.6667,
+              "exact_match_among_matched": 0.9643,
+              "mean_token_f1_matched": 0.9862
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Renewal Term": {
+            "findings": 102,
+            "presence": {
+              "tp": 24,
+              "fp": 8,
+              "fn": 2,
+              "precision": 0.75,
+              "recall": 0.9231,
+              "f1": 0.8276
+            },
+            "spans": {
+              "predicted": 32,
+              "gold": 31,
+              "matched": 23,
+              "precision": 0.7188,
+              "recall": 0.7419,
+              "f1": 0.7302,
+              "exact_match_among_matched": 0.9565,
+              "mean_token_f1_matched": 0.9892
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Audit Rights": {
+            "findings": 102,
+            "presence": {
+              "tp": 32,
+              "fp": 0,
+              "fn": 6,
+              "precision": 1.0,
+              "recall": 0.8421,
+              "f1": 0.9143
+            },
+            "spans": {
+              "predicted": 65,
+              "gold": 105,
+              "matched": 53,
+              "precision": 0.8154,
+              "recall": 0.5048,
+              "f1": 0.6235,
+              "exact_match_among_matched": 0.7736,
+              "mean_token_f1_matched": 0.952
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "License Grant": {
+            "findings": 102,
+            "presence": {
+              "tp": 45,
+              "fp": 3,
+              "fn": 5,
+              "precision": 0.9375,
+              "recall": 0.9,
+              "f1": 0.9184
+            },
+            "spans": {
+              "predicted": 78,
+              "gold": 135,
+              "matched": 69,
+              "precision": 0.8846,
+              "recall": 0.5111,
+              "f1": 0.6479,
+              "exact_match_among_matched": 0.7826,
+              "mean_token_f1_matched": 0.9605
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          }
+        },
+        "macro_presence_f1": 0.8664,
+        "macro_span_f1": 0.6728,
+        "presence_f1_ci95": [
+          0.8261,
+          0.9052
+        ],
+        "span_f1_ci95": [
+          0.6267,
+          0.7176
+        ]
+      },
+      "Full_with_uncertain_band": {
+        "per_category": {
+          "Cap On Liability": {
+            "findings": 102,
+            "presence": {
+              "tp": 43,
+              "fp": 7,
+              "fn": 1,
+              "precision": 0.86,
+              "recall": 0.9773,
+              "f1": 0.9149
+            },
+            "spans": {
+              "predicted": 87,
+              "gold": 118,
+              "matched": 72,
+              "precision": 0.8276,
+              "recall": 0.6102,
+              "f1": 0.7024,
+              "exact_match_among_matched": 0.7917,
+              "mean_token_f1_matched": 0.9503
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0588
+            }
+          },
+          "Termination For Convenience": {
+            "findings": 102,
+            "presence": {
+              "tp": 25,
+              "fp": 6,
+              "fn": 4,
+              "precision": 0.8065,
+              "recall": 0.8621,
+              "f1": 0.8333
+            },
+            "spans": {
+              "predicted": 36,
+              "gold": 41,
+              "matched": 28,
+              "precision": 0.7778,
+              "recall": 0.6829,
+              "f1": 0.7273,
+              "exact_match_among_matched": 0.9643,
+              "mean_token_f1_matched": 0.9862
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.1471
+            }
+          },
+          "Renewal Term": {
+            "findings": 102,
+            "presence": {
+              "tp": 23,
+              "fp": 5,
+              "fn": 3,
+              "precision": 0.8214,
+              "recall": 0.8846,
+              "f1": 0.8519
+            },
+            "spans": {
+              "predicted": 28,
+              "gold": 31,
+              "matched": 22,
+              "precision": 0.7857,
+              "recall": 0.7097,
+              "f1": 0.7458,
+              "exact_match_among_matched": 0.9545,
+              "mean_token_f1_matched": 0.9888
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0686
+            }
+          },
+          "Audit Rights": {
+            "findings": 102,
+            "presence": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 27,
+              "precision": 1.0,
+              "recall": 0.2895,
+              "f1": 0.449
+            },
+            "spans": {
+              "predicted": 24,
+              "gold": 105,
+              "matched": 21,
+              "precision": 0.875,
+              "recall": 0.2,
+              "f1": 0.3256,
+              "exact_match_among_matched": 0.7619,
+              "mean_token_f1_matched": 0.9439
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.2451
+            }
+          },
+          "License Grant": {
+            "findings": 102,
+            "presence": {
+              "tp": 45,
+              "fp": 0,
+              "fn": 5,
+              "precision": 1.0,
+              "recall": 0.9,
+              "f1": 0.9474
+            },
+            "spans": {
+              "predicted": 75,
+              "gold": 135,
+              "matched": 69,
+              "precision": 0.92,
+              "recall": 0.5111,
+              "f1": 0.6571,
+              "exact_match_among_matched": 0.7826,
+              "mean_token_f1_matched": 0.9605
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.049
+            }
+          }
+        },
+        "macro_presence_f1": 0.7993,
+        "macro_span_f1": 0.6316,
+        "presence_f1_ci95": [
+          0.7502,
+          0.8411
+        ],
+        "span_f1_ci95": [
+          0.5771,
+          0.6798
+        ]
+      }
+    },
+    "paired_differences": {
+      "Full_bm25_topk_reader - B1_rules [presence macro F1]": {
+        "mean": 0.1265,
+        "ci95": [
+          0.0607,
+          0.1914
+        ]
+      },
+      "Full_bm25_topk_reader - B1_rules [span macro F1]": {
+        "mean": 0.2434,
+        "ci95": [
+          0.1915,
+          0.3015
+        ]
+      },
+      "Full_bm25_topk_reader - B2_bm25_k10_rules [presence macro F1]": {
+        "mean": 0.1632,
+        "ci95": [
+          0.0932,
+          0.2323
+        ]
+      },
+      "Full_bm25_topk_reader - B2_bm25_k10_rules [span macro F1]": {
+        "mean": 0.2875,
+        "ci95": [
+          0.2355,
+          0.3481
+        ]
+      },
+      "Full_bm25_topk_reader - B3_reader_all_chunks [presence macro F1]": {
+        "mean": -0.0101,
+        "ci95": [
+          -0.0308,
+          0.0057
+        ]
+      },
+      "Full_bm25_topk_reader - B3_reader_all_chunks [span macro F1]": {
+        "mean": -0.0096,
+        "ci95": [
+          -0.0337,
+          0.0117
+        ]
+      }
+    }
+  },
+  "sensitivity_without_ideanomics_D1": {
+    "excluded": "IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement",
+    "n_contracts": 101,
+    "systems": {
+      "B1_rules": {
+        "per_category": {
+          "Cap On Liability": {
+            "findings": 101,
+            "presence": {
+              "tp": 26,
+              "fp": 3,
+              "fn": 17,
+              "precision": 0.8966,
+              "recall": 0.6047,
+              "f1": 0.7222
+            },
+            "spans": {
+              "predicted": 48,
+              "gold": 117,
+              "matched": 16,
+              "precision": 0.3333,
+              "recall": 0.1368,
+              "f1": 0.1939,
+              "exact_match_among_matched": 0.5,
+              "mean_token_f1_matched": 0.9162
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Termination For Convenience": {
+            "findings": 101,
+            "presence": {
+              "tp": 13,
+              "fp": 6,
+              "fn": 16,
+              "precision": 0.6842,
+              "recall": 0.4483,
+              "f1": 0.5417
+            },
+            "spans": {
+              "predicted": 26,
+              "gold": 41,
+              "matched": 13,
+              "precision": 0.5,
+              "recall": 0.3171,
+              "f1": 0.3881,
+              "exact_match_among_matched": 0.4615,
+              "mean_token_f1_matched": 0.9345
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Renewal Term": {
+            "findings": 101,
+            "presence": {
+              "tp": 20,
+              "fp": 6,
+              "fn": 6,
+              "precision": 0.7692,
+              "recall": 0.7692,
+              "f1": 0.7692
+            },
+            "spans": {
+              "predicted": 50,
+              "gold": 31,
+              "matched": 22,
+              "precision": 0.44,
+              "recall": 0.7097,
+              "f1": 0.5432,
+              "exact_match_among_matched": 0.5909,
+              "mean_token_f1_matched": 0.9562
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Audit Rights": {
+            "findings": 101,
+            "presence": {
+              "tp": 26,
+              "fp": 1,
+              "fn": 12,
+              "precision": 0.963,
+              "recall": 0.6842,
+              "f1": 0.8
+            },
+            "spans": {
+              "predicted": 45,
+              "gold": 105,
+              "matched": 34,
+              "precision": 0.7556,
+              "recall": 0.3238,
+              "f1": 0.4533,
+              "exact_match_among_matched": 0.7353,
+              "mean_token_f1_matched": 0.957
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "License Grant": {
+            "findings": 101,
+            "presence": {
+              "tp": 38,
+              "fp": 1,
+              "fn": 11,
+              "precision": 0.9744,
+              "recall": 0.7755,
+              "f1": 0.8636
+            },
+            "spans": {
+              "predicted": 102,
+              "gold": 133,
+              "matched": 68,
+              "precision": 0.6667,
+              "recall": 0.5113,
+              "f1": 0.5787,
+              "exact_match_among_matched": 0.3824,
+              "mean_token_f1_matched": 0.9045
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          }
+        },
+        "macro_presence_f1": 0.7393,
+        "macro_span_f1": 0.4314,
+        "presence_f1_ci95": [
+          0.673,
+          0.7965
+        ],
+        "span_f1_ci95": [
+          0.3757,
+          0.4845
+        ]
+      },
+      "B2_bm25_k10_rules": {
+        "per_category": {
+          "Cap On Liability": {
+            "findings": 101,
+            "presence": {
+              "tp": 20,
+              "fp": 2,
+              "fn": 23,
+              "precision": 0.9091,
+              "recall": 0.4651,
+              "f1": 0.6154
+            },
+            "spans": {
+              "predicted": 38,
+              "gold": 117,
+              "matched": 15,
+              "precision": 0.3947,
+              "recall": 0.1282,
+              "f1": 0.1935,
+              "exact_match_among_matched": 0.4667,
+              "mean_token_f1_matched": 0.9106
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Termination For Convenience": {
+            "findings": 101,
+            "presence": {
+              "tp": 13,
+              "fp": 6,
+              "fn": 16,
+              "precision": 0.6842,
+              "recall": 0.4483,
+              "f1": 0.5417
+            },
+            "spans": {
+              "predicted": 29,
+              "gold": 41,
+              "matched": 13,
+              "precision": 0.4483,
+              "recall": 0.3171,
+              "f1": 0.3714,
+              "exact_match_among_matched": 0.4615,
+              "mean_token_f1_matched": 0.9333
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Renewal Term": {
+            "findings": 101,
+            "presence": {
+              "tp": 20,
+              "fp": 2,
+              "fn": 6,
+              "precision": 0.9091,
+              "recall": 0.7692,
+              "f1": 0.8333
+            },
+            "spans": {
+              "predicted": 45,
+              "gold": 31,
+              "matched": 22,
+              "precision": 0.4889,
+              "recall": 0.7097,
+              "f1": 0.5789,
+              "exact_match_among_matched": 0.5909,
+              "mean_token_f1_matched": 0.9558
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Audit Rights": {
+            "findings": 101,
+            "presence": {
+              "tp": 23,
+              "fp": 1,
+              "fn": 15,
+              "precision": 0.9583,
+              "recall": 0.6053,
+              "f1": 0.7419
+            },
+            "spans": {
+              "predicted": 41,
+              "gold": 105,
+              "matched": 27,
+              "precision": 0.6585,
+              "recall": 0.2571,
+              "f1": 0.3699,
+              "exact_match_among_matched": 0.7407,
+              "mean_token_f1_matched": 0.9608
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "License Grant": {
+            "findings": 101,
+            "presence": {
+              "tp": 31,
+              "fp": 0,
+              "fn": 18,
+              "precision": 1.0,
+              "recall": 0.6327,
+              "f1": 0.775
+            },
+            "spans": {
+              "predicted": 59,
+              "gold": 133,
+              "matched": 40,
+              "precision": 0.678,
+              "recall": 0.3008,
+              "f1": 0.4167,
+              "exact_match_among_matched": 0.275,
+              "mean_token_f1_matched": 0.9016
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          }
+        },
+        "macro_presence_f1": 0.7015,
+        "macro_span_f1": 0.3861,
+        "presence_f1_ci95": [
+          0.6354,
+          0.7609
+        ],
+        "span_f1_ci95": [
+          0.3272,
+          0.4469
+        ]
+      },
+      "B3_reader_all_chunks": {
+        "per_category": {
+          "Cap On Liability": {
+            "findings": 101,
+            "presence": {
+              "tp": 42,
+              "fp": 9,
+              "fn": 1,
+              "precision": 0.8235,
+              "recall": 0.9767,
+              "f1": 0.8936
+            },
+            "spans": {
+              "predicted": 89,
+              "gold": 117,
+              "matched": 71,
+              "precision": 0.7978,
+              "recall": 0.6068,
+              "f1": 0.6893,
+              "exact_match_among_matched": 0.7887,
+              "mean_token_f1_matched": 0.9496
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Termination For Convenience": {
+            "findings": 101,
+            "presence": {
+              "tp": 27,
+              "fp": 13,
+              "fn": 2,
+              "precision": 0.675,
+              "recall": 0.931,
+              "f1": 0.7826
+            },
+            "spans": {
+              "predicted": 43,
+              "gold": 41,
+              "matched": 28,
+              "precision": 0.6512,
+              "recall": 0.6829,
+              "f1": 0.6667,
+              "exact_match_among_matched": 0.9286,
+              "mean_token_f1_matched": 0.9756
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Renewal Term": {
+            "findings": 101,
+            "presence": {
+              "tp": 24,
+              "fp": 6,
+              "fn": 2,
+              "precision": 0.8,
+              "recall": 0.9231,
+              "f1": 0.8571
+            },
+            "spans": {
+              "predicted": 30,
+              "gold": 31,
+              "matched": 23,
+              "precision": 0.7667,
+              "recall": 0.7419,
+              "f1": 0.7541,
+              "exact_match_among_matched": 0.9565,
+              "mean_token_f1_matched": 0.9892
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Audit Rights": {
+            "findings": 101,
+            "presence": {
+              "tp": 33,
+              "fp": 0,
+              "fn": 5,
+              "precision": 1.0,
+              "recall": 0.8684,
+              "f1": 0.9296
+            },
+            "spans": {
+              "predicted": 78,
+              "gold": 105,
+              "matched": 59,
+              "precision": 0.7564,
+              "recall": 0.5619,
+              "f1": 0.6448,
+              "exact_match_among_matched": 0.8136,
+              "mean_token_f1_matched": 0.9606
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "License Grant": {
+            "findings": 101,
+            "presence": {
+              "tp": 44,
+              "fp": 3,
+              "fn": 5,
+              "precision": 0.9362,
+              "recall": 0.898,
+              "f1": 0.9167
+            },
+            "spans": {
+              "predicted": 78,
+              "gold": 133,
+              "matched": 69,
+              "precision": 0.8846,
+              "recall": 0.5188,
+              "f1": 0.654,
+              "exact_match_among_matched": 0.7971,
+              "mean_token_f1_matched": 0.9607
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          }
+        },
+        "macro_presence_f1": 0.8759,
+        "macro_span_f1": 0.6818,
+        "presence_f1_ci95": [
+          0.8345,
+          0.9094
+        ],
+        "span_f1_ci95": [
+          0.6313,
+          0.73
+        ]
+      },
+      "Full_bm25_topk_reader": {
+        "per_category": {
+          "Cap On Liability": {
+            "findings": 101,
+            "presence": {
+              "tp": 42,
+              "fp": 9,
+              "fn": 1,
+              "precision": 0.8235,
+              "recall": 0.9767,
+              "f1": 0.8936
+            },
+            "spans": {
+              "predicted": 88,
+              "gold": 117,
+              "matched": 71,
+              "precision": 0.8068,
+              "recall": 0.6068,
+              "f1": 0.6927,
+              "exact_match_among_matched": 0.7887,
+              "mean_token_f1_matched": 0.9496
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Termination For Convenience": {
+            "findings": 101,
+            "presence": {
+              "tp": 26,
+              "fp": 12,
+              "fn": 3,
+              "precision": 0.6842,
+              "recall": 0.8966,
+              "f1": 0.7761
+            },
+            "spans": {
+              "predicted": 43,
+              "gold": 41,
+              "matched": 28,
+              "precision": 0.6512,
+              "recall": 0.6829,
+              "f1": 0.6667,
+              "exact_match_among_matched": 0.9643,
+              "mean_token_f1_matched": 0.9862
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Renewal Term": {
+            "findings": 101,
+            "presence": {
+              "tp": 24,
+              "fp": 8,
+              "fn": 2,
+              "precision": 0.75,
+              "recall": 0.9231,
+              "f1": 0.8276
+            },
+            "spans": {
+              "predicted": 32,
+              "gold": 31,
+              "matched": 23,
+              "precision": 0.7188,
+              "recall": 0.7419,
+              "f1": 0.7302,
+              "exact_match_among_matched": 0.9565,
+              "mean_token_f1_matched": 0.9892
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "Audit Rights": {
+            "findings": 101,
+            "presence": {
+              "tp": 32,
+              "fp": 0,
+              "fn": 6,
+              "precision": 1.0,
+              "recall": 0.8421,
+              "f1": 0.9143
+            },
+            "spans": {
+              "predicted": 65,
+              "gold": 105,
+              "matched": 53,
+              "precision": 0.8154,
+              "recall": 0.5048,
+              "f1": 0.6235,
+              "exact_match_among_matched": 0.7736,
+              "mean_token_f1_matched": 0.952
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          },
+          "License Grant": {
+            "findings": 101,
+            "presence": {
+              "tp": 44,
+              "fp": 3,
+              "fn": 5,
+              "precision": 0.9362,
+              "recall": 0.898,
+              "f1": 0.9167
+            },
+            "spans": {
+              "predicted": 77,
+              "gold": 133,
+              "matched": 68,
+              "precision": 0.8831,
+              "recall": 0.5113,
+              "f1": 0.6476,
+              "exact_match_among_matched": 0.7941,
+              "mean_token_f1_matched": 0.9601
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0
+            }
+          }
+        },
+        "macro_presence_f1": 0.8657,
+        "macro_span_f1": 0.6721,
+        "presence_f1_ci95": [
+          0.8218,
+          0.9031
+        ],
+        "span_f1_ci95": [
+          0.6218,
+          0.7221
+        ]
+      },
+      "Full_with_uncertain_band": {
+        "per_category": {
+          "Cap On Liability": {
+            "findings": 101,
+            "presence": {
+              "tp": 42,
+              "fp": 7,
+              "fn": 1,
+              "precision": 0.8571,
+              "recall": 0.9767,
+              "f1": 0.913
+            },
+            "spans": {
+              "predicted": 86,
+              "gold": 117,
+              "matched": 71,
+              "precision": 0.8256,
+              "recall": 0.6068,
+              "f1": 0.6995,
+              "exact_match_among_matched": 0.7887,
+              "mean_token_f1_matched": 0.9496
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0594
+            }
+          },
+          "Termination For Convenience": {
+            "findings": 101,
+            "presence": {
+              "tp": 25,
+              "fp": 6,
+              "fn": 4,
+              "precision": 0.8065,
+              "recall": 0.8621,
+              "f1": 0.8333
+            },
+            "spans": {
+              "predicted": 36,
+              "gold": 41,
+              "matched": 28,
+              "precision": 0.7778,
+              "recall": 0.6829,
+              "f1": 0.7273,
+              "exact_match_among_matched": 0.9643,
+              "mean_token_f1_matched": 0.9862
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.1485
+            }
+          },
+          "Renewal Term": {
+            "findings": 101,
+            "presence": {
+              "tp": 23,
+              "fp": 5,
+              "fn": 3,
+              "precision": 0.8214,
+              "recall": 0.8846,
+              "f1": 0.8519
+            },
+            "spans": {
+              "predicted": 28,
+              "gold": 31,
+              "matched": 22,
+              "precision": 0.7857,
+              "recall": 0.7097,
+              "f1": 0.7458,
+              "exact_match_among_matched": 0.9545,
+              "mean_token_f1_matched": 0.9888
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0693
+            }
+          },
+          "Audit Rights": {
+            "findings": 101,
+            "presence": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 27,
+              "precision": 1.0,
+              "recall": 0.2895,
+              "f1": 0.449
+            },
+            "spans": {
+              "predicted": 24,
+              "gold": 105,
+              "matched": 21,
+              "precision": 0.875,
+              "recall": 0.2,
+              "f1": 0.3256,
+              "exact_match_among_matched": 0.7619,
+              "mean_token_f1_matched": 0.9439
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.2475
+            }
+          },
+          "License Grant": {
+            "findings": 101,
+            "presence": {
+              "tp": 44,
+              "fp": 0,
+              "fn": 5,
+              "precision": 1.0,
+              "recall": 0.898,
+              "f1": 0.9462
+            },
+            "spans": {
+              "predicted": 74,
+              "gold": 133,
+              "matched": 68,
+              "precision": 0.9189,
+              "recall": 0.5113,
+              "f1": 0.657,
+              "exact_match_among_matched": 0.7941,
+              "mean_token_f1_matched": 0.9601
+            },
+            "integrity": {
+              "substring_ok_rate": 1.0,
+              "duplicate_span_rate": 0.0,
+              "abstention_rate": 0.0495
+            }
+          }
+        },
+        "macro_presence_f1": 0.7987,
+        "macro_span_f1": 0.631,
+        "presence_f1_ci95": [
+          0.7527,
+          0.8422
+        ],
+        "span_f1_ci95": [
+          0.5743,
+          0.6851
+        ]
+      }
+    },
+    "paired_differences": {
+      "Full_bm25_topk_reader - B1_rules [presence macro F1]": {
+        "mean": 0.1273,
+        "ci95": [
+          0.0633,
+          0.1908
+        ]
+      },
+      "Full_bm25_topk_reader - B1_rules [span macro F1]": {
+        "mean": 0.2416,
+        "ci95": [
+          0.1895,
+          0.3003
+        ]
+      },
+      "Full_bm25_topk_reader - B2_bm25_k10_rules [presence macro F1]": {
+        "mean": 0.1648,
+        "ci95": [
+          0.0986,
+          0.2302
+        ]
+      },
+      "Full_bm25_topk_reader - B2_bm25_k10_rules [span macro F1]": {
+        "mean": 0.2854,
+        "ci95": [
+          0.2298,
+          0.343
+        ]
+      },
+      "Full_bm25_topk_reader - B3_reader_all_chunks [presence macro F1]": {
+        "mean": -0.0101,
+        "ci95": [
+          -0.0305,
+          0.0066
+        ]
+      },
+      "Full_bm25_topk_reader - B3_reader_all_chunks [span macro F1]": {
+        "mean": -0.0094,
+        "ci95": [
+          -0.0319,
+          0.0111
+        ]
+      }
+    }
+  }
+}

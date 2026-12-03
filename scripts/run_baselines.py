@@ -31,9 +31,11 @@ from contractlens.retrieve.bm25 import BM25, tokenize  # noqa: E402
 PROC = ROOT / "data/processed"
 CONFIGS = ROOT / "configs"
 REPORTS = ROOT / "reports"
-V0 = ["Governing Law", "Expiration Date", "Anti-Assignment"]
-V1 = ["Cap On Liability", "Termination For Convenience", "Renewal Term", "Audit Rights",
-      "License Grant"]
+sys.path.insert(0, str(ROOT / "src"))
+from contractlens.io.loaders import CATSETS, V0, V1  # noqa: E402
+
+CATS = list(V0)  # set from --cats in main()
+SUFFIX = ""
 K_GRID = [1, 3, 5, 10]
 
 
@@ -48,6 +50,14 @@ def span_dict(ctx: str, s: int, e: int) -> dict:
 
 
 def main() -> int:
+    global SUFFIX
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cats", choices=sorted(CATSETS), default="v0")
+    a = ap.parse_args()
+    CATS[:] = CATSETS[a.cats]
+    SUFFIX = "" if a.cats == "v0" else "_v3"
+    CATS_RECALL = CATS + [c for c in V1 if c not in CATS]
     split = json.loads((CONFIGS / "splits/split_v1.json").read_text())
     train_titles = set(split["train_titles"])
     val_titles = set(split["val_titles"])
@@ -90,7 +100,7 @@ def main() -> int:
         preds = {}
         for t in titles:
             ctx = contexts[t]
-            for cat in V0:
+            for cat in CATS:
                 sp = [span_dict(ctx, s, e) for s, e in rule_spans(ctx, cat)]
                 preds[(t, cat)] = ("present" if sp else "absent", sp)
         return preds
@@ -100,7 +110,7 @@ def main() -> int:
         for t in titles:
             ctx = contexts[t]
             cs_list = chunks[t]
-            for cat in V0:
+            for cat in CATS:
                 q = tokenize(questions[cat])
                 top = bm25.rank(q, cache_tokens[t], k)
                 spans = []
@@ -165,58 +175,58 @@ def main() -> int:
 
     # ---- DEV (train): sanity check only
     b1_tr = run_b1(train_titles)
-    s_tr, m_tr, _ = evaluate(b1_tr, train_titles, V0)
+    s_tr, m_tr, _ = evaluate(b1_tr, train_titles, CATS)
     results["dev_train"]["B1"] = {"summary": s_tr, "macro": m_tr}
 
     # ---- VALIDATION
     b1_v = run_b1(val_titles)
-    s_v, m_v, pt_v = evaluate(b1_v, val_titles, V0)
-    ci_b1 = bootstrap_macro_presence_f1(pt_v, V0)
+    s_v, m_v, pt_v = evaluate(b1_v, val_titles, CATS)
+    ci_b1 = bootstrap_macro_presence_f1(pt_v, CATS)
     results["validation"]["B1"] = {"summary": s_v, "macro": m_v, "presence_macro_f1_ci95": ci_b1}
 
     b2_val = {}
     for k in K_GRID:
         preds = run_b2(val_titles, k)
-        s, m, pt = evaluate(preds, val_titles, V0)
+        s, m, pt = evaluate(preds, val_titles, CATS)
         b2_val[k] = (preds, s, m, pt)
         results["validation"][f"B2_k{k}"] = {
             "summary": s, "macro": m,
-            "presence_macro_f1_ci95": bootstrap_macro_presence_f1(pt, V0),
+            "presence_macro_f1_ci95": bootstrap_macro_presence_f1(pt, CATS),
         }
     best_k = max(K_GRID, key=lambda k: (b2_val[k][2]["presence_f1"], -k))
     results["validation"]["chosen_k"] = best_k
-    results["validation"]["chosen_k_rule"] = "max macro presence F1 over V0 on validation; ties -> smaller k"
+    results["validation"]["chosen_k_rule"] = "max macro presence F1 over CATS on validation; ties -> smaller k"
 
     results["validation"]["retrieval_recall"] = {
-        f"k{k}": recall_at_k(val_titles, V0 + V1, k) for k in K_GRID}
+        f"k{k}": recall_at_k(val_titles, CATS_RECALL, k) for k in K_GRID}
     results["dev_train"]["retrieval_recall"] = {
-        f"k{k}": recall_at_k(train_titles, V0 + V1, k) for k in K_GRID}
+        f"k{k}": recall_at_k(train_titles, CATS_RECALL, k) for k in K_GRID}
 
     # ---- write predictions (validation) for the chosen k and B1
-    for name, preds in [("B1", b1_v), (f"B2_k{best_k}", b2_val[best_k][0])]:
-        with (PROC / f"preds_val_{name}.jsonl").open("w", encoding="utf-8") as f:
+    for name, preds in [("B1", b1_v), (f"B2_k{best_k}", b2_val[best_k][0]), ("B2_k10", b2_val[10][0])]:
+        with (PROC / f"preds_val_{name}{SUFFIX}.jsonl").open("w", encoding="utf-8") as f:
             for (t, cat), (status, sp) in sorted(preds.items()):
                 f.write(json.dumps({"contract_title": t, "category": cat, "status": status,
                                     "spans": sp}, ensure_ascii=False) + "\n")
 
-    (REPORTS / "baselines_results.json").write_text(
+    (REPORTS / f"baselines_results{SUFFIX}.json").write_text(
         json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
 
     # ---- report
     L = ["# Gate 3 — baselines (rules B1, BM25 + rules B2)", "",
-         "Scope: the three V0 categories for the span and presence metrics. Retrieval recall is also "
+         "Scope: the three CATS categories for the span and presence metrics. Retrieval recall is also "
          "reported for the five proposed V1 categories (retrieval needs no rules).",
          "Protocol: rules were written from legal phrasing before viewing validation labels; train "
          "is a development check only; BM25 IDF from train chunks; k chosen on validation; "
          "test never read.", "",
          f"**Chosen k for B2 (validation): {best_k}.**", "",
-         "## Validation: presence and spans (V0, contract-level)", "",
+         "## Validation: presence and spans (CATS, contract-level)", "",
          "| System | Category | Presence P | Presence R | Presence F1 | Span P | Span R | Span F1 | "
          "Exact match (matched) | Substring OK | Abstain |",
          "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
 
     def rows(name, summary):
-        for c in V0:
+        for c in CATS:
             p = summary[c]["presence"]
             s = summary[c]["spans"]
             i = summary[c]["integrity"]
@@ -227,13 +237,13 @@ def main() -> int:
 
     rows("B1 rules", s_v)
     rows(f"B2 BM25 k={best_k}", b2_val[best_k][1])
-    L += ["", "Macro over V0:", ""]
+    L += ["", "Macro over CATS:", ""]
     L.append(f"- B1 presence macro F1 {m_v['presence_f1']} (95% CI by contract {ci_b1}); "
              f"span macro F1 {m_v['span_f1']}")
     ci_b2 = results["validation"][f"B2_k{best_k}"]["presence_macro_f1_ci95"]
     L.append(f"- B2 (k={best_k}) presence macro F1 {b2_val[best_k][2]['presence_f1']} "
              f"(95% CI {ci_b2}); span macro F1 {b2_val[best_k][2]['span_f1']}")
-    L += ["", "## Validation: choice of k (V0 macro)", "",
+    L += ["", "## Validation: choice of k (CATS macro)", "",
           "| k | Presence macro F1 | Span macro F1 | Presence CI 95% |",
           "|---:|---:|---:|---|"]
     for k in K_GRID:
@@ -243,7 +253,7 @@ def main() -> int:
     L += ["", "## Validation: retrieval recall (any retrieved chunk fully contains a gold span)", "",
           "| Category | Positive contracts | " + " | ".join(f"k={k}" for k in K_GRID) + " |",
           "|---|---:|" + "---:|" * len(K_GRID)]
-    for cat in V0 + V1:
+    for cat in CATS_RECALL:
         pos = results["validation"]["retrieval_recall"][f"k{K_GRID[0]}"][cat]["positive_contracts"]
         vals = " | ".join(
             str(results["validation"]["retrieval_recall"][f"k{k}"][cat]["recall_full"])
@@ -258,7 +268,7 @@ def main() -> int:
           "- Abstention is zero by construction: baselines return present or absent only. "
           "Uncertainty is a Gate 4 output.",
           "- Substring OK must be 1.0. Any lower value is a bug."]
-    (REPORTS / "baselines_report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (REPORTS / f"baselines_report{SUFFIX}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
     print(json.dumps({"best_k": best_k, "B1_val_macro": m_v,
                       "B2_val_macro": {k: b2_val[k][2] for k in K_GRID},

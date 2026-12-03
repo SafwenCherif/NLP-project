@@ -11,6 +11,9 @@ ROOT = Path(__file__).resolve().parents[3]
 PROC = ROOT / "data/processed"
 CONFIGS = ROOT / "configs"
 V0 = ["Governing Law", "Expiration Date", "Anti-Assignment"]
+V1 = ["Cap On Liability", "Termination For Convenience", "Renewal Term", "Audit Rights", "License Grant"]
+V3 = V0 + V1
+CATSETS = {"v0": V0, "v3": V3}
 
 
 def jsonl(path: Path):

@@ -32,6 +32,34 @@ RULES: dict[str, list[str]] = {
         r"(?:written\s+)?consent\b",
         r"\bassign(?:able|ment)?\b[^.;\n]{0,80}\bconsent\b",
     ],
+    # --- extension categories (written from general legal phrasing; checked on TRAIN only) ---
+    "Cap On Liability": [
+        r"\b(?:total|aggregate|maximum|entire)\s+(?:cumulative\s+)?liability\b",
+        r"\bliability\b[^.;\n]{0,160}?\b(?:shall|will|may)\s+not\s+exceed\b",
+        r"\bin\s+no\s+event\b[^.;\n]{0,200}?\b(?:exceed|in\s+excess\s+of)\b",
+        r"\blimit(?:ed|ation)?\s+of\s+liability\b",
+    ],
+    "Termination For Convenience": [
+        r"\bterminate\b[^.;\n]{0,120}?\b(?:for\s+convenience|without\s+cause|for\s+any\s+reason|for\s+no\s+reason)\b",
+        r"\bterminate\b[^.;\n]{0,120}?\bupon\s+(?:\w+\s+){0,3}(?:\(?\d+\)?\s+)?(?:days?|months?)\W{0,3}\s*(?:prior\s+)?(?:written\s+)?notice\b",
+        r"\bat\s+any\s+time\b[^.;\n]{0,80}?\bterminate\b",
+    ],
+    "Renewal Term": [
+        r"\bautomatically\s+(?:renew|extend)\w*\b",
+        r"\b(?:renew|extend)(?:ed|al)?\b[^.;\n]{0,120}?\b(?:successive|additional|further)\b",
+        r"\brenewal\s+terms?\b",
+        r"\bsuccessive\s+(?:\w+\s+){0,2}(?:terms?|periods?)\b",
+    ],
+    "Audit Rights": [
+        r"\baudit(?:s|ed|ing)?\b[^.;\n]{0,160}?\b(?:books|records|accounts|facilit\w+|premises)\b",
+        r"\b(?:books|records|accounts)\b[^.;\n]{0,160}?\b(?:audit|inspect|examin)\w*\b",
+        r"\bright\s+to\s+(?:audit|inspect)\b",
+    ],
+    "License Grant": [
+        r"\bhereby\s+grants?\b",
+        r"\bgrants?\s+(?:to\s+)?(?:\w+\s+){0,4}(?:a|an)\s+(?:\w+[\s,-]+){0,6}license\b",
+        r"\blicen[sc]e\s+to\s+(?:use|make|sell|distribute|reproduce)\b",
+    ],
 }
 
 COMPILED = {c: [re.compile(p, re.IGNORECASE) for p in pats] for c, pats in RULES.items()}

@@ -1,3 +1,4 @@
+# System package for PDF upload: poppler-utils (pdftotext, pdfinfo). No extra Python package is needed.
 # Versions used for every reported result (Python 3.14.4, Linux, NVIDIA RTX 2050 4 GB).
 # torch: installed from the default PyPI index (2.15.0 + CUDA 13.2 libraries).
 torch==2.15.0

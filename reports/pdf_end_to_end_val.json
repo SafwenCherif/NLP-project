@@ -1,0 +1,219 @@
+{
+ "config": "configs/final_config_v3.json",
+ "contracts": 80,
+ "spans_mapped_to_json": 587,
+ "spans_unmappable": 1,
+ "per_category": {
+  "Governing Law": {
+   "findings": 80,
+   "presence": {
+    "tp": 72,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "spans": {
+    "predicted": 73,
+    "gold": 73,
+    "matched": 72,
+    "precision": 0.9863,
+    "recall": 0.9863,
+    "f1": 0.9863,
+    "exact_match_among_matched": 0.9583,
+    "mean_token_f1_matched": 0.988
+   },
+   "integrity": {
+    "substring_ok_rate": 1.0,
+    "duplicate_span_rate": 0.0,
+    "abstention_rate": 0.0
+   }
+  },
+  "Expiration Date": {
+   "findings": 80,
+   "presence": {
+    "tp": 61,
+    "fp": 5,
+    "fn": 0,
+    "precision": 0.9242,
+    "recall": 1.0,
+    "f1": 0.9606
+   },
+   "spans": {
+    "predicted": 77,
+    "gold": 71,
+    "matched": 63,
+    "precision": 0.8182,
+    "recall": 0.8873,
+    "f1": 0.8514,
+    "exact_match_among_matched": 0.9365,
+    "mean_token_f1_matched": 0.9852
+   },
+   "integrity": {
+    "substring_ok_rate": 1.0,
+    "duplicate_span_rate": 0.0,
+    "abstention_rate": 0.0
+   }
+  },
+  "Anti-Assignment": {
+   "findings": 80,
+   "presence": {
+    "tp": 57,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.9828,
+    "recall": 1.0,
+    "f1": 0.9913
+   },
+   "spans": {
+    "predicted": 85,
+    "gold": 96,
+    "matched": 73,
+    "precision": 0.8588,
+    "recall": 0.7604,
+    "f1": 0.8066,
+    "exact_match_among_matched": 0.8904,
+    "mean_token_f1_matched": 0.9668
+   },
+   "integrity": {
+    "substring_ok_rate": 1.0,
+    "duplicate_span_rate": 0.0,
+    "abstention_rate": 0.0
+   }
+  },
+  "Cap On Liability": {
+   "findings": 80,
+   "presence": {
+    "tp": 49,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.9608,
+    "recall": 0.98,
+    "f1": 0.9703
+   },
+   "spans": {
+    "predicted": 99,
+    "gold": 113,
+    "matched": 81,
+    "precision": 0.8182,
+    "recall": 0.7168,
+    "f1": 0.7642,
+    "exact_match_among_matched": 0.8765,
+    "mean_token_f1_matched": 0.9686
+   },
+   "integrity": {
+    "substring_ok_rate": 1.0,
+    "duplicate_span_rate": 0.0,
+    "abstention_rate": 0.0
+   }
+  },
+  "Termination For Convenience": {
+   "findings": 80,
+   "presence": {
+    "tp": 27,
+    "fp": 8,
+    "fn": 2,
+    "precision": 0.7714,
+    "recall": 0.931,
+    "f1": 0.8438
+   },
+   "spans": {
+    "predicted": 43,
+    "gold": 40,
+    "matched": 31,
+    "precision": 0.7209,
+    "recall": 0.775,
+    "f1": 0.747,
+    "exact_match_among_matched": 0.9032,
+    "mean_token_f1_matched": 0.9897
+   },
+   "integrity": {
+    "substring_ok_rate": 1.0,
+    "duplicate_span_rate": 0.0,
+    "abstention_rate": 0.0
+   }
+  },
+  "Renewal Term": {
+   "findings": 80,
+   "presence": {
+    "tp": 25,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.9615,
+    "recall": 0.9615,
+    "f1": 0.9615
+   },
+   "spans": {
+    "predicted": 26,
+    "gold": 28,
+    "matched": 25,
+    "precision": 0.9615,
+    "recall": 0.8929,
+    "f1": 0.9259,
+    "exact_match_among_matched": 0.96,
+    "mean_token_f1_matched": 0.9987
+   },
+   "integrity": {
+    "substring_ok_rate": 1.0,
+    "duplicate_span_rate": 0.0,
+    "abstention_rate": 0.0
+   }
+  },
+  "Audit Rights": {
+   "findings": 80,
+   "presence": {
+    "tp": 40,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.9756,
+    "recall": 0.9524,
+    "f1": 0.9639
+   },
+   "spans": {
+    "predicted": 99,
+    "gold": 134,
+    "matched": 73,
+    "precision": 0.7374,
+    "recall": 0.5448,
+    "f1": 0.6266,
+    "exact_match_among_matched": 0.8082,
+    "mean_token_f1_matched": 0.9624
+   },
+   "integrity": {
+    "substring_ok_rate": 1.0,
+    "duplicate_span_rate": 0.0,
+    "abstention_rate": 0.0
+   }
+  },
+  "License Grant": {
+   "findings": 80,
+   "presence": {
+    "tp": 43,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9773,
+    "f1": 0.9885
+   },
+   "spans": {
+    "predicted": 85,
+    "gold": 148,
+    "matched": 80,
+    "precision": 0.9412,
+    "recall": 0.5405,
+    "f1": 0.6867,
+    "exact_match_among_matched": 0.875,
+    "mean_token_f1_matched": 0.9794
+   },
+   "integrity": {
+    "substring_ok_rate": 1.0,
+    "duplicate_span_rate": 0.0,
+    "abstention_rate": 0.0
+   }
+  }
+ },
+ "macro_presence_f1": 0.96,
+ "macro_span_f1": 0.7993,
+ "note": "validation contracts, text from PDF, frozen settings, hard decision; span scores are computed after mapping the PDF offsets to the JSON text (display/measurement only)"
+}

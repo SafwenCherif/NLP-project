@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ContractLens</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mut:#5b6475;--line:#d9dde5;--pri:#2457c5;--ok:#1b7f4b;--bad:#b3261e;--warn:#9a6700}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 20px}header b{font-size:18px}
+.banner{background:#fff4d6;border-bottom:1px solid #e8d49a;color:#5c4400;padding:8px 20px;font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;padding:16px;max-width:1500px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+textarea{width:100%;height:170px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;padding:8px}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}
+button.pri{background:var(--pri);color:#fff;border-color:var(--pri)}button:disabled{opacity:.5;cursor:default}
+#doc{white-space:pre-wrap;font:13px/1.55 ui-monospace,monospace;max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:10px;background:#fcfcfd}
+mark{background:#ffe27a;padding:0}mark.sel{background:#ffb347;outline:2px solid #e07b00}
+.find{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px;cursor:pointer}
+.find.active{border-color:var(--pri);box-shadow:0 0 0 2px #2457c533}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;color:#fff}
+.present{background:var(--ok)}.absent{background:#6b7280}.uncertain{background:var(--warn)}
+.mut{color:var(--mut);font-size:13px}.span{font-size:12.5px;background:#f2f4f8;border-radius:4px;padding:4px 6px;margin:4px 0;word-break:break-word}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.err{color:var(--bad);font-weight:600}.rev{color:var(--warn);font-weight:600}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+</style></head><body>
+<header><b>ContractLens</b> &nbsp; local clause review</header>
+<div class="banner"><b>Decision-support prototype, not legal advice.</b> It never accepts or rejects a contract. A human must review every finding. Everything runs on this computer; the contract text is kept in memory only and is not saved.</div>
+<main>
+<section>
+ <div class="card">
+  <textarea id="txt" placeholder="Paste an English commercial contract here, or choose a .txt file…"></textarea>
+  <div class="row"><input type="file" id="file" accept=".txt,text/plain">
+   <input id="label" placeholder="label (optional)" style="padding:6px;border:1px solid var(--line);border-radius:6px">
+   <button class="pri" id="run">Analyze</button><span id="status" class="mut"></span></div>
+ </div>
+ <div class="card" style="margin-top:12px"><div class="mut" id="hint">Contract text (the selected finding's evidence is highlighted). To add evidence, select text here, then press “Add selection as evidence” on a finding.</div>
+  <div id="doc"></div></div>
+</section>
+<aside>
+ <div class="card"><b>Findings</b><div id="warn" class="err"></div><div id="finds" class="mut">Nothing analysed yet.</div>
+  <div class="row" id="exp" style="display:none"><button class="pri" id="ej">Export JSON</button><button id="ec">Export CSV</button></div>
+  <div class="mut" style="margin-top:6px" id="meta"></div></div>
+</aside></main>
+<script>
+let TEXT="", REC=null, REVIEW={}, ACTIVE=null, RAW=null;   // RAW = file text exactly as read (a textarea would turn CRLF into LF)
+const $=id=>document.getElementById(id);
+$("file").onchange=async e=>{const f=e.target.files[0]; if(!f)return; if(f.size>2000000){alert("File larger than 2 MB");return}
+  RAW=await f.text(); $("txt").value=RAW; $("label").value=f.name};
+$("run").onclick=async()=>{
+  const typed=$("txt").value; const text=(RAW!==null&&typed===RAW.replace(/\r\n?/g,"\n"))?RAW:typed;   // offsets then match the file bytes
+  if(!text.trim()){$("status").textContent="Paste a contract first.";return}
+  $("run").disabled=true; $("status").textContent="Reading the contract… (can take up to a minute for long contracts)";
+  try{const r=await fetch("/api/analyze",{method:"POST",body:JSON.stringify({text,label:$("label").value})});
+    const j=await r.json(); if(!r.ok)throw new Error(j.error);
+    TEXT=text; REC=j; REVIEW={}; ACTIVE=null;
+    for(const f of j.findings) REVIEW[f.clause_type]={final_status:f.status,spans:f.evidence_spans.map(s=>({...s})),touched:false};
+    $("status").textContent="Done in "+j.metadata.seconds+" s"; render();
+  }catch(e){$("status").textContent="Error: "+e.message} $("run").disabled=false};
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function renderDoc(){
+  const d=$("doc"), sp=ACTIVE?REVIEW[ACTIVE].spans.slice().sort((a,b)=>a.start_char-b.start_char):[];
+  let pos=0,h="";
+  for(const s of sp){ if(s.start_char<pos)continue; h+=seg(pos,s.start_char)+'<mark class="sel" data-off="'+s.start_char+'">'+esc(TEXT.slice(s.start_char,s.end_char))+'</mark>'; pos=s.end_char}
+  h+=seg(pos,TEXT.length); d.innerHTML=h;
+  const m=d.querySelector("mark"); if(m)m.scrollIntoView({block:"center"});
+}
+function seg(a,b){return '<span data-off="'+a+'">'+esc(TEXT.slice(a,b))+'</span>'}
+function offsetOf(node,off){let el=node.nodeType===3?node.parentElement:node; let base=0;
+  while(el&&!(el.dataset&&el.dataset.off!==undefined)) el=el.parentElement; if(!el)return null;
+  return parseInt(el.dataset.off)+off}
+function selection(){const s=getSelection(); if(!s.rangeCount||s.isCollapsed)return null;
+  const r=s.getRangeAt(0); if(!$("doc").contains(r.startContainer)||!$("doc").contains(r.endContainer))return null;
+  const a=offsetOf(r.startContainer,r.startOffset), b=offsetOf(r.endContainer,r.endOffset); if(a==null||b==null||b<=a)return null;
+  return [a,b]}
+function render(){
+  $("warn").textContent=(REC.warnings||[]).join(" ");
+  const box=$("finds"); box.innerHTML="";
+  for(const f of REC.findings){const R=REVIEW[f.clause_type];
+    const div=document.createElement("div"); div.className="find"+(ACTIVE===f.clause_type?" active":"");
+    let h='<b>'+(f.clause_label||f.clause_type)+'</b> <span class="tag '+f.status+'">model: '+f.status+'</span> '
+      +'<span class="mut">confidence '+f.confidence+'</span>'+(f.review_required?' <span class="rev">review flagged</span>':'')
+      +'<div class="mut">Your decision: <b>'+R.final_status+'</b>'+(R.touched?' (changed)':'')+'</div>';
+    for(const s of R.spans) h+='<div class="span">['+s.start_char+'–'+s.end_char+'] '+esc(s.text.length>260?s.text.slice(0,260)+"…":s.text)+'</div>';
+    if(!R.spans.length&&f.candidate_span) h+='<div class="mut">Weak candidate (model says absent): '+esc(f.candidate_span.text.slice(0,160))+'…</div>';
+    div.innerHTML=h; div.onclick=()=>{ACTIVE=f.clause_type;render();renderDoc()};
+    if(ACTIVE===f.clause_type){const c=document.createElement("div"); c.className="row";
+      for(const st of ["present","absent","uncertain"]){const b=document.createElement("button"); b.textContent="Mark "+st;
+        if(R.final_status===st)b.className="pri"; b.onclick=e=>{e.stopPropagation();
+          if(st==="absent"){ if(R.spans.length)R.stash=R.spans; R.spans=[]; }                 // "absent" means no evidence
+          else if(!R.spans.length&&R.stash){ R.spans=R.stash; R.stash=null; }                // switching back restores it
+          if(st==="present"&&!R.spans.length){alert("Select the evidence text in the contract first, then press 'Add selection as evidence'.");return}
+          R.final_status=st;R.touched=true;render();renderDoc()}; c.appendChild(b)}
+      const add=document.createElement("button"); add.textContent="Add selection as evidence";
+      add.onclick=e=>{e.stopPropagation(); const sel=selection(); if(!sel){alert("Select text inside the contract first");return}
+        let [a,b]=sel;
+        while(a<b&&/\s/.test(TEXT[a]))a++; while(b>a&&/\s/.test(TEXT[b-1]))b--;   // trim blanks at both ends
+        if(b<=a){alert("The selection contains only blanks");return}
+        if(R.spans.some(s=>s.start_char<=a&&b<=s.end_char)){alert("Already covered by existing evidence");return}
+        const over=R.spans.filter(s=>a<s.end_char&&s.start_char<b);                 // partial overlaps are merged
+        for(const s of over){a=Math.min(a,s.start_char);b=Math.max(b,s.end_char)}
+        R.spans=R.spans.filter(s=>!over.includes(s));
+        R.spans.push({start_char:a,end_char:b,text:TEXT.slice(a,b)}); R.spans.sort((x,y)=>x.start_char-y.start_char);
+        if(R.final_status!=="present")R.final_status="present"; R.touched=true; render(); renderDoc()};
+      c.appendChild(add);
+      if(R.spans.length){const rm=document.createElement("button"); rm.textContent="Remove last evidence";
+        rm.onclick=e=>{e.stopPropagation();R.spans.pop();R.touched=true;if(!R.spans.length&&R.final_status==="present")R.final_status="uncertain";render();renderDoc()}; c.appendChild(rm)}
+      div.appendChild(c)}
+    box.appendChild(div)}
+  $("exp").style.display="flex";
+  $("meta").textContent="config "+REC.metadata.config_sha256.slice(0,12)+" · "+REC.metadata.n_chunks+" chunks · contract text not stored";
+}
+async function exp(fmt){
+  const review={}; for(const k in REVIEW) review[k]={final_status:REVIEW[k].final_status,spans:REVIEW[k].spans};
+  const r=await fetch("/api/export",{method:"POST",body:JSON.stringify({record:REC,review,text:TEXT,format:fmt})});
+  if(!r.ok){alert((await r.json()).error);return}
+  const b=await r.blob(),a=document.createElement("a"); a.href=URL.createObjectURL(b);
+  a.download="contractlens_review."+fmt; a.click()}
+$("ej").onclick=()=>exp("json"); $("ec").onclick=()=>exp("csv");
+</script></body></html>

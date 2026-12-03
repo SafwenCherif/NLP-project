@@ -1,0 +1,40 @@
+{
+  "errors_total": 65,
+  "totals": {
+    "Governing Law": 81,
+    "Governing Law_pos": 73,
+    "Governing Law_gold_spans": 74,
+    "Governing Law_pred_spans": 75,
+    "Expiration Date": 81,
+    "Expiration Date_pos": 61,
+    "Expiration Date_gold_spans": 71,
+    "Expiration Date_pred_spans": 71,
+    "Anti-Assignment": 81,
+    "Anti-Assignment_pos": 58,
+    "Anti-Assignment_gold_spans": 97,
+    "Anti-Assignment_pred_spans": 72
+  },
+  "counts": {
+    "Anti-Assignment | false_positive_presence": 1,
+    "Anti-Assignment | gold_span_outside_retrieved_chunks": 3,
+    "Anti-Assignment | gold_span_unmatched": 31,
+    "Anti-Assignment | gold_span_unmatched:gold_over_1000_chars": 1,
+    "Anti-Assignment | gold_span_unmatched:outside_retrieved_chunks": 3,
+    "Anti-Assignment | partial_span_overlap": 6,
+    "Anti-Assignment | partial_span_overlap:pred_longer": 1,
+    "Anti-Assignment | partial_span_overlap:pred_shorter": 5,
+    "Expiration Date | false_positive_presence": 6,
+    "Expiration Date | gold_span_outside_retrieved_chunks": 3,
+    "Expiration Date | gold_span_unmatched": 9,
+    "Expiration Date | gold_span_unmatched:gold_over_1000_chars": 1,
+    "Expiration Date | gold_span_unmatched:outside_retrieved_chunks": 2,
+    "Expiration Date | partial_span_overlap": 9,
+    "Expiration Date | partial_span_overlap:pred_longer": 5,
+    "Expiration Date | partial_span_overlap:pred_shorter": 4,
+    "Governing Law | gold_span_outside_retrieved_chunks": 1,
+    "Governing Law | gold_span_unmatched": 1,
+    "Governing Law | partial_span_overlap": 2,
+    "Governing Law | partial_span_overlap:pred_longer": 1,
+    "Governing Law | partial_span_overlap:pred_shorter": 1
+  }
+}

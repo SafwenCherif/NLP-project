@@ -1,0 +1,59 @@
+{
+  "_note": "Pinned models and training settings (PLAN section 13). 'start' values are not tuned: tune on validation only. Smoke tests: reports/smoke_test_*.json.",
+  "decision_gate4": "Reader = microsoft/deberta-v3-base (proposal target). It passed the 4 GB smoke test with frozen word embeddings at batch 2 (2,204 MiB reserved) and batch 4 (2,788 MiB). Fallback = microsoft/deberta-v3-small (1,154 MiB at batch 2). Unfrozen base embeddings ran out of memory at batch 2.",
+  "reader": {
+    "primary": {
+      "hub_id": "microsoft/deberta-v3-base",
+      "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+      "params_total": 183833090,
+      "params_word_embeddings": 98380800,
+      "params_trainable_frozen_embeddings": 85452290
+    },
+    "fallback": {
+      "hub_id": "microsoft/deberta-v3-small",
+      "revision": "a36c739020e01763fe789b4b85e2df55d6180012"
+    }
+  },
+  "tokenizer": {
+    "hub_id": "microsoft/deberta-v3-small",
+    "revision": "a36c739020e01763fe789b4b85e2df55d6180012",
+    "note": "Verified 2026-12-02: deberta-v3-base (rev 8ccc9b6) and deberta-v3-small (rev a36c739) give identical token ids on 40 of 40 sampled contracts, vocab 128,000 each. Features and chunks built with the small tokenizer are valid for the base reader."
+  },
+  "licence_note": "Checked on the Hub model metadata 2026-12-03: deberta-v3-base @ 8ccc9b6f and deberta-v3-small @ a36c7390 are MIT.",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 2050",
+    "total_mib_reported_by_torch": 3771,
+    "torch": "2.15.0+cu132",
+    "transformers": "5.25.1"
+  },
+  "start_hyperparameters": {
+    "max_seq_len": 384,
+    "chunk_wordpieces": 256,
+    "overlap_wordpieces": 64,
+    "max_question_len": 102,
+    "learning_rate": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "per_device_batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "effective_batch": 16,
+    "epochs": 2,
+    "precision": "fp16 autocast with fp32 master weights",
+    "seed": 42,
+    "negative_to_positive_chunk_ratio": 3,
+    "freeze_word_embeddings": true,
+    "grad_clip_norm": 1.0
+  },
+  "retrieval_k_grid": [1, 3, 5, 10],
+  "smoke_test": {
+    "status": "done 2026-12-02",
+    "reports": [
+      "reports/smoke_test_small_b2_seq384_freeze1_ckpt0_fp161.json",
+      "reports/smoke_test_small_b2_seq384_freeze0_ckpt0_fp161.json",
+      "reports/smoke_test_small_b4_seq384_freeze1_ckpt0_fp161.json",
+      "reports/smoke_test_base_b2_seq384_freeze1_ckpt0_fp161.json",
+      "reports/smoke_test_base_b4_seq384_freeze1_ckpt0_fp161.json",
+      "reports/smoke_test_base_b2_seq384_freeze0_ckpt0_fp161.json"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+# --- Raw CUAD payloads: never commit (licence + size; re-download with scripts/download_cuad.py) ---
+data/raw/**
+!data/raw/SOURCE.md
+!data/raw/MANIFEST.sha256
+
+# --- Processed data derived from CUAD (regenerable) ---
+data/processed/
+
+# --- Model checkpoints and weights ---
+checkpoints/
+models/
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- Hugging Face / tool caches ---
+.cache/
+.hf_cache/
+
+# --- Local secrets and environment ---
+.env
+.env.*
+HF_TOKEN
+*.token
+
+# --- Editor / OS ---
+.DS_Store
+.vscode/
+.idea/

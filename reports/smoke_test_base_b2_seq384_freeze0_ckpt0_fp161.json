@@ -1,0 +1,48 @@
+{
+  "config": "base_b2_seq384_freeze0_ckpt0_fp161",
+  "hub_id": "microsoft/deberta-v3-base",
+  "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "gpu_total_mib": 3771,
+  "batch": 2,
+  "seq_len_padded": 384,
+  "steps_requested": 3,
+  "lr": 3e-05,
+  "freeze_word_embeddings": false,
+  "gradient_checkpointing": false,
+  "fp16_autocast": true,
+  "seed": 42,
+  "torch": "2.15.0+cu132",
+  "transformers": "5.25.1",
+  "status": "OOM",
+  "loaded_param_dtype": "torch.float32",
+  "params_total": 183833090,
+  "params_word_embeddings": 98380800,
+  "params_trainable": 183833090,
+  "weights_fp32_mib": 701,
+  "alignment_on_train_V0_examples": {
+    "positive_spans": 1010,
+    "aligned_exact": 5,
+    "aligned_loose": 1001,
+    "misaligned": 4,
+    "chunks_dropped_all_misaligned": 3,
+    "gold_not_in_any_chunk": 21
+  },
+  "examples_in_batches": {
+    "positive": 3,
+    "no_answer": 3
+  },
+  "error": "CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 3.68 GiB of which 5.06 MiB is free. Including non-PyTorch memory, this process has 3.66 GiB memory in use. Of the allocat",
+  "losses": [
+    6.4794921875,
+    6.40625
+  ],
+  "all_losses_finite": true,
+  "step_seconds": [
+    0.66,
+    0.227
+  ],
+  "peak_allocated_mib": 3492,
+  "peak_reserved_mib": 3642,
+  "headroom_vs_4096_mib": 129
+}

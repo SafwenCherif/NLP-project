@@ -1,0 +1,919 @@
+{
+  "split": "validation",
+  "n_contracts": 81,
+  "k_grid": [
+    1,
+    3,
+    5,
+    10,
+    20,
+    40,
+    80,
+    160
+  ],
+  "checkpoint_selection": {
+    "ens3": {
+      "B3_presence_macro_f1": 0.9815,
+      "B3_span_macro_f1": 0.8559,
+      "cands": "data/processed/cands_val_ens3.jsonl"
+    }
+  },
+  "chosen_checkpoint": "ens3",
+  "checkpoint_rule": "max B3 macro presence F1 on validation, then macro span F1",
+  "k_at_grid_edge": {
+    "Anti-Assignment": 160
+  },
+  "band_table": [
+    {
+      "band": 0.0,
+      "abstention_rate": 0.0,
+      "accuracy_on_decided": 0.9712,
+      "decided": 243
+    },
+    {
+      "band": 0.5,
+      "abstention_rate": 0.0,
+      "accuracy_on_decided": 0.9712,
+      "decided": 243
+    },
+    {
+      "band": 1.0,
+      "abstention_rate": 0.0,
+      "accuracy_on_decided": 0.9712,
+      "decided": 243
+    },
+    {
+      "band": 1.5,
+      "abstention_rate": 0.0,
+      "accuracy_on_decided": 0.9712,
+      "decided": 243
+    },
+    {
+      "band": 2.0,
+      "abstention_rate": 0.0,
+      "accuracy_on_decided": 0.9712,
+      "decided": 243
+    },
+    {
+      "band": 3.0,
+      "abstention_rate": 0.0206,
+      "accuracy_on_decided": 0.9706,
+      "decided": 238
+    },
+    {
+      "band": 4.0,
+      "abstention_rate": 0.0329,
+      "accuracy_on_decided": 0.9702,
+      "decided": 235
+    },
+    {
+      "band": 5.0,
+      "abstention_rate": 0.0453,
+      "accuracy_on_decided": 0.9741,
+      "decided": 232
+    },
+    {
+      "band": 6.0,
+      "abstention_rate": 0.0453,
+      "accuracy_on_decided": 0.9741,
+      "decided": 232
+    },
+    {
+      "band": 8.0,
+      "abstention_rate": 0.1687,
+      "accuracy_on_decided": 0.9752,
+      "decided": 202
+    }
+  ],
+  "chosen_band": 6.0,
+  "band_rule": "largest band with macro abstention <= 0.1 (review budget)",
+  "systems": {
+    "B1_rules": {
+      "per_category": {
+        "Governing Law": {
+          "findings": 81,
+          "presence": {
+            "tp": 72,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9863,
+            "f1": 0.9931
+          },
+          "spans": {
+            "predicted": 206,
+            "gold": 74,
+            "matched": 70,
+            "precision": 0.3398,
+            "recall": 0.9459,
+            "f1": 0.5,
+            "exact_match_among_matched": 0.7571,
+            "mean_token_f1_matched": 0.98
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Expiration Date": {
+          "findings": 81,
+          "presence": {
+            "tp": 19,
+            "fp": 0,
+            "fn": 42,
+            "precision": 1.0,
+            "recall": 0.3115,
+            "f1": 0.475
+          },
+          "spans": {
+            "predicted": 37,
+            "gold": 71,
+            "matched": 10,
+            "precision": 0.2703,
+            "recall": 0.1408,
+            "f1": 0.1852,
+            "exact_match_among_matched": 0.5,
+            "mean_token_f1_matched": 0.9573
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Anti-Assignment": {
+          "findings": 81,
+          "presence": {
+            "tp": 49,
+            "fp": 1,
+            "fn": 9,
+            "precision": 0.98,
+            "recall": 0.8448,
+            "f1": 0.9074
+          },
+          "spans": {
+            "predicted": 96,
+            "gold": 97,
+            "matched": 47,
+            "precision": 0.4896,
+            "recall": 0.4845,
+            "f1": 0.487,
+            "exact_match_among_matched": 0.5319,
+            "mean_token_f1_matched": 0.8829
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        }
+      },
+      "macro_presence_f1": 0.7918,
+      "macro_span_f1": 0.3907,
+      "presence_f1_ci95": [
+        0.7381,
+        0.836
+      ],
+      "span_f1_ci95": [
+        0.3403,
+        0.4476
+      ]
+    },
+    "B2_bm25_k10_rules": {
+      "per_category": {
+        "Governing Law": {
+          "findings": 81,
+          "presence": {
+            "tp": 65,
+            "fp": 0,
+            "fn": 8,
+            "precision": 1.0,
+            "recall": 0.8904,
+            "f1": 0.942
+          },
+          "spans": {
+            "predicted": 145,
+            "gold": 74,
+            "matched": 63,
+            "precision": 0.4345,
+            "recall": 0.8514,
+            "f1": 0.5753,
+            "exact_match_among_matched": 0.746,
+            "mean_token_f1_matched": 0.9784
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Expiration Date": {
+          "findings": 81,
+          "presence": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 43,
+            "precision": 1.0,
+            "recall": 0.2951,
+            "f1": 0.4557
+          },
+          "spans": {
+            "predicted": 30,
+            "gold": 71,
+            "matched": 9,
+            "precision": 0.3,
+            "recall": 0.1268,
+            "f1": 0.1782,
+            "exact_match_among_matched": 0.5556,
+            "mean_token_f1_matched": 0.9611
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Anti-Assignment": {
+          "findings": 81,
+          "presence": {
+            "tp": 48,
+            "fp": 1,
+            "fn": 10,
+            "precision": 0.9796,
+            "recall": 0.8276,
+            "f1": 0.8972
+          },
+          "spans": {
+            "predicted": 82,
+            "gold": 97,
+            "matched": 46,
+            "precision": 0.561,
+            "recall": 0.4742,
+            "f1": 0.514,
+            "exact_match_among_matched": 0.5217,
+            "mean_token_f1_matched": 0.8803
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        }
+      },
+      "macro_presence_f1": 0.765,
+      "macro_span_f1": 0.4225,
+      "presence_f1_ci95": [
+        0.7075,
+        0.8118
+      ],
+      "span_f1_ci95": [
+        0.376,
+        0.4779
+      ]
+    },
+    "B3_reader_all_chunks": {
+      "per_category": {
+        "Governing Law": {
+          "findings": 81,
+          "presence": {
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "spans": {
+            "predicted": 75,
+            "gold": 74,
+            "matched": 73,
+            "precision": 0.9733,
+            "recall": 0.9865,
+            "f1": 0.9799,
+            "exact_match_among_matched": 0.9452,
+            "mean_token_f1_matched": 0.9853
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Expiration Date": {
+          "findings": 81,
+          "presence": {
+            "tp": 61,
+            "fp": 6,
+            "fn": 0,
+            "precision": 0.9104,
+            "recall": 1.0,
+            "f1": 0.9531
+          },
+          "spans": {
+            "predicted": 68,
+            "gold": 71,
+            "matched": 57,
+            "precision": 0.8382,
+            "recall": 0.8028,
+            "f1": 0.8201,
+            "exact_match_among_matched": 0.9123,
+            "mean_token_f1_matched": 0.9796
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Anti-Assignment": {
+          "findings": 81,
+          "presence": {
+            "tp": 58,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9831,
+            "recall": 1.0,
+            "f1": 0.9915
+          },
+          "spans": {
+            "predicted": 88,
+            "gold": 97,
+            "matched": 71,
+            "precision": 0.8068,
+            "recall": 0.732,
+            "f1": 0.7676,
+            "exact_match_among_matched": 0.9296,
+            "mean_token_f1_matched": 0.9762
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        }
+      },
+      "macro_presence_f1": 0.9815,
+      "macro_span_f1": 0.8559,
+      "presence_f1_ci95": [
+        0.9659,
+        0.9944
+      ],
+      "span_f1_ci95": [
+        0.8203,
+        0.8933
+      ]
+    },
+    "Full_bm25_topk_reader": {
+      "per_category": {
+        "Governing Law": {
+          "findings": 81,
+          "presence": {
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "spans": {
+            "predicted": 75,
+            "gold": 74,
+            "matched": 73,
+            "precision": 0.9733,
+            "recall": 0.9865,
+            "f1": 0.9799,
+            "exact_match_among_matched": 0.9452,
+            "mean_token_f1_matched": 0.9853
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Expiration Date": {
+          "findings": 81,
+          "presence": {
+            "tp": 61,
+            "fp": 6,
+            "fn": 0,
+            "precision": 0.9104,
+            "recall": 1.0,
+            "f1": 0.9531
+          },
+          "spans": {
+            "predicted": 78,
+            "gold": 71,
+            "matched": 63,
+            "precision": 0.8077,
+            "recall": 0.8873,
+            "f1": 0.8456,
+            "exact_match_among_matched": 0.8889,
+            "mean_token_f1_matched": 0.9747
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Anti-Assignment": {
+          "findings": 81,
+          "presence": {
+            "tp": 58,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9831,
+            "recall": 1.0,
+            "f1": 0.9915
+          },
+          "spans": {
+            "predicted": 88,
+            "gold": 97,
+            "matched": 71,
+            "precision": 0.8068,
+            "recall": 0.732,
+            "f1": 0.7676,
+            "exact_match_among_matched": 0.9296,
+            "mean_token_f1_matched": 0.9762
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        }
+      },
+      "macro_presence_f1": 0.9815,
+      "macro_span_f1": 0.8644,
+      "presence_f1_ci95": [
+        0.9659,
+        0.9944
+      ],
+      "span_f1_ci95": [
+        0.833,
+        0.8968
+      ]
+    },
+    "Full_with_uncertain_band": {
+      "per_category": {
+        "Governing Law": {
+          "findings": 81,
+          "presence": {
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "spans": {
+            "predicted": 75,
+            "gold": 74,
+            "matched": 73,
+            "precision": 0.9733,
+            "recall": 0.9865,
+            "f1": 0.9799,
+            "exact_match_among_matched": 0.9452,
+            "mean_token_f1_matched": 0.9853
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        "Expiration Date": {
+          "findings": 81,
+          "presence": {
+            "tp": 60,
+            "fp": 6,
+            "fn": 1,
+            "precision": 0.9091,
+            "recall": 0.9836,
+            "f1": 0.9449
+          },
+          "spans": {
+            "predicted": 77,
+            "gold": 71,
+            "matched": 62,
+            "precision": 0.8052,
+            "recall": 0.8732,
+            "f1": 0.8378,
+            "exact_match_among_matched": 0.8871,
+            "mean_token_f1_matched": 0.9742
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0494
+          }
+        },
+        "Anti-Assignment": {
+          "findings": 81,
+          "presence": {
+            "tp": 56,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.9655,
+            "f1": 0.9825
+          },
+          "spans": {
+            "predicted": 85,
+            "gold": 97,
+            "matched": 71,
+            "precision": 0.8353,
+            "recall": 0.732,
+            "f1": 0.7802,
+            "exact_match_among_matched": 0.9296,
+            "mean_token_f1_matched": 0.9762
+          },
+          "integrity": {
+            "substring_ok_rate": 1.0,
+            "duplicate_span_rate": 0.0,
+            "abstention_rate": 0.0864
+          }
+        }
+      },
+      "macro_presence_f1": 0.9758,
+      "macro_span_f1": 0.866,
+      "presence_f1_ci95": [
+        0.9574,
+        0.9903
+      ],
+      "span_f1_ci95": [
+        0.8337,
+        0.8989
+      ]
+    }
+  },
+  "paired_differences": {
+    "Full_bm25_topk_reader - B1_rules [presence macro F1]": {
+      "mean": 0.1908,
+      "ci95": [
+        0.145,
+        0.2433
+      ]
+    },
+    "Full_bm25_topk_reader - B1_rules [span macro F1]": {
+      "mean": 0.4718,
+      "ci95": [
+        0.4166,
+        0.5242
+      ]
+    },
+    "Full_bm25_topk_reader - B2_bm25_k10_rules [presence macro F1]": {
+      "mean": 0.218,
+      "ci95": [
+        0.1697,
+        0.2729
+      ]
+    },
+    "Full_bm25_topk_reader - B2_bm25_k10_rules [span macro F1]": {
+      "mean": 0.4406,
+      "ci95": [
+        0.3873,
+        0.4912
+      ]
+    },
+    "Full_bm25_topk_reader - B3_reader_all_chunks [presence macro F1]": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "Full_bm25_topk_reader - B3_reader_all_chunks [span macro F1]": {
+      "mean": 0.0082,
+      "ci95": [
+        -0.0058,
+        0.023
+      ]
+    },
+    "B3_reader_all_chunks - B1_rules [presence macro F1]": {
+      "mean": 0.1908,
+      "ci95": [
+        0.145,
+        0.2433
+      ]
+    },
+    "B3_reader_all_chunks - B1_rules [span macro F1]": {
+      "mean": 0.4636,
+      "ci95": [
+        0.4075,
+        0.5203
+      ]
+    }
+  },
+  "integrity_substring_ok_rate": {
+    "B1_rules": {
+      "Governing Law": 1.0,
+      "Expiration Date": 1.0,
+      "Anti-Assignment": 1.0
+    },
+    "B2_bm25_k10_rules": {
+      "Governing Law": 1.0,
+      "Expiration Date": 1.0,
+      "Anti-Assignment": 1.0
+    },
+    "B3_reader_all_chunks": {
+      "Governing Law": 1.0,
+      "Expiration Date": 1.0,
+      "Anti-Assignment": 1.0
+    },
+    "Full_bm25_topk_reader": {
+      "Governing Law": 1.0,
+      "Expiration Date": 1.0,
+      "Anti-Assignment": 1.0
+    },
+    "Full_with_uncertain_band": {
+      "Governing Law": 1.0,
+      "Expiration Date": 1.0,
+      "Anti-Assignment": 1.0
+    }
+  },
+  "cv5_estimate": {
+    "B3_reader_all_chunks": {
+      "macro_presence_f1": 0.9731,
+      "macro_span_f1": 0.8382,
+      "per_category_presence_f1": {
+        "Governing Law": 1.0,
+        "Expiration Date": 0.9365,
+        "Anti-Assignment": 0.9828
+      }
+    },
+    "Full_bm25_topk_reader": {
+      "macro_presence_f1": 0.968,
+      "macro_span_f1": 0.8401,
+      "per_category_presence_f1": {
+        "Governing Law": 0.9931,
+        "Expiration Date": 0.928,
+        "Anti-Assignment": 0.9828
+      }
+    }
+  },
+  "tuning": {
+    "B3": {
+      "k": {
+        "Governing Law": "all",
+        "Expiration Date": "all",
+        "Anti-Assignment": "all"
+      },
+      "params": {
+        "Governing Law": {
+          "tau": -2.553359881043434,
+          "tau_span": 14.0,
+          "n_per_chunk": 1
+        },
+        "Expiration Date": {
+          "tau": -0.20353186130523682,
+          "tau_span": 14.0,
+          "n_per_chunk": 1
+        },
+        "Anti-Assignment": {
+          "tau": 6.2900389432907104,
+          "tau_span": 12.0,
+          "n_per_chunk": 3
+        }
+      },
+      "grid": {
+        "Governing Law": {
+          "all": {
+            "presence_f1": 1.0,
+            "span_f1": 0.9799,
+            "tau": -2.553359881043434,
+            "tau_span": 14.0,
+            "n_per_chunk": 1
+          }
+        },
+        "Expiration Date": {
+          "all": {
+            "presence_f1": 0.9531,
+            "span_f1": 0.8201,
+            "tau": -0.20353186130523682,
+            "tau_span": 14.0,
+            "n_per_chunk": 1
+          }
+        },
+        "Anti-Assignment": {
+          "all": {
+            "presence_f1": 0.9915,
+            "span_f1": 0.7676,
+            "tau": 6.2900389432907104,
+            "tau_span": 12.0,
+            "n_per_chunk": 3
+          }
+        }
+      }
+    },
+    "Full": {
+      "k": {
+        "Governing Law": 80,
+        "Expiration Date": 80,
+        "Anti-Assignment": 160
+      },
+      "params": {
+        "Governing Law": {
+          "tau": -2.553359881043434,
+          "tau_span": 14.0,
+          "n_per_chunk": 1
+        },
+        "Expiration Date": {
+          "tau": -0.20353186130523682,
+          "tau_span": 6.0,
+          "n_per_chunk": 1
+        },
+        "Anti-Assignment": {
+          "tau": 6.2900389432907104,
+          "tau_span": 12.0,
+          "n_per_chunk": 3
+        }
+      },
+      "grid": {
+        "Governing Law": {
+          "1": {
+            "presence_f1": 0.9542,
+            "span_f1": 0.4545,
+            "tau": -24.83333396911621,
+            "tau_span": -99.0,
+            "n_per_chunk": 1
+          },
+          "3": {
+            "presence_f1": 0.9669,
+            "span_f1": 0.7237,
+            "tau": -22.73665452003479,
+            "tau_span": 14.0,
+            "n_per_chunk": 1
+          },
+          "5": {
+            "presence_f1": 0.9733,
+            "span_f1": 0.7815,
+            "tau": -21.39974069595337,
+            "tau_span": 14.0,
+            "n_per_chunk": 1
+          },
+          "10": {
+            "presence_f1": 0.9664,
+            "span_f1": 0.8742,
+            "tau": -19.928711891174316,
+            "tau_span": 14.0,
+            "n_per_chunk": 1
+          },
+          "20": {
+            "presence_f1": 0.979,
+            "span_f1": 0.9517,
+            "tau": -10.364151373505592,
+            "tau_span": 14.0,
+            "n_per_chunk": 1
+          },
+          "40": {
+            "presence_f1": 1.0,
+            "span_f1": 0.973,
+            "tau": -9.89620478451252,
+            "tau_span": 14.0,
+            "n_per_chunk": 1
+          },
+          "80": {
+            "presence_f1": 1.0,
+            "span_f1": 0.9799,
+            "tau": -2.553359881043434,
+            "tau_span": 14.0,
+            "n_per_chunk": 1
+          },
+          "160": {
+            "presence_f1": 1.0,
+            "span_f1": 0.9799,
+            "tau": -2.553359881043434,
+            "tau_span": 14.0,
+            "n_per_chunk": 1
+          }
+        },
+        "Expiration Date": {
+          "1": {
+            "presence_f1": 0.8652,
+            "span_f1": 0.3576,
+            "tau": -25.20149827003479,
+            "tau_span": -99.0,
+            "n_per_chunk": 1
+          },
+          "3": {
+            "presence_f1": 0.8971,
+            "span_f1": 0.5306,
+            "tau": -20.909343004226685,
+            "tau_span": 4.0,
+            "n_per_chunk": 1
+          },
+          "5": {
+            "presence_f1": 0.9062,
+            "span_f1": 0.6383,
+            "tau": -17.011882185935974,
+            "tau_span": 4.0,
+            "n_per_chunk": 1
+          },
+          "10": {
+            "presence_f1": 0.9043,
+            "span_f1": 0.7634,
+            "tau": -1.0055344104766846,
+            "tau_span": 4.0,
+            "n_per_chunk": 1
+          },
+          "20": {
+            "presence_f1": 0.9587,
+            "span_f1": 0.8175,
+            "tau": -0.9929200410842896,
+            "tau_span": 6.0,
+            "n_per_chunk": 1
+          },
+          "40": {
+            "presence_f1": 0.9516,
+            "span_f1": 0.831,
+            "tau": -0.5388187170028687,
+            "tau_span": 6.0,
+            "n_per_chunk": 1
+          },
+          "80": {
+            "presence_f1": 0.9531,
+            "span_f1": 0.8456,
+            "tau": -0.20353186130523682,
+            "tau_span": 6.0,
+            "n_per_chunk": 1
+          },
+          "160": {
+            "presence_f1": 0.9531,
+            "span_f1": 0.8201,
+            "tau": -0.20353186130523682,
+            "tau_span": 14.0,
+            "n_per_chunk": 1
+          }
+        },
+        "Anti-Assignment": {
+          "1": {
+            "presence_f1": 0.8833,
+            "span_f1": 0.4795,
+            "tau": -18.65144908428192,
+            "tau_span": -4.0,
+            "n_per_chunk": 3
+          },
+          "3": {
+            "presence_f1": 0.9464,
+            "span_f1": 0.6588,
+            "tau": -1.1745604276657104,
+            "tau_span": 6.0,
+            "n_per_chunk": 3
+          },
+          "5": {
+            "presence_f1": 0.9649,
+            "span_f1": 0.6966,
+            "tau": 4.277852177619934,
+            "tau_span": 6.0,
+            "n_per_chunk": 3
+          },
+          "10": {
+            "presence_f1": 0.9915,
+            "span_f1": 0.7458,
+            "tau": 4.605265200138092,
+            "tau_span": 12.0,
+            "n_per_chunk": 3
+          },
+          "20": {
+            "presence_f1": 0.9915,
+            "span_f1": 0.7556,
+            "tau": 6.2900389432907104,
+            "tau_span": 12.0,
+            "n_per_chunk": 3
+          },
+          "40": {
+            "presence_f1": 0.9915,
+            "span_f1": 0.7665,
+            "tau": 6.2900389432907104,
+            "tau_span": 14.0,
+            "n_per_chunk": 3
+          },
+          "80": {
+            "presence_f1": 0.9915,
+            "span_f1": 0.7665,
+            "tau": 6.2900389432907104,
+            "tau_span": 14.0,
+            "n_per_chunk": 3
+          },
+          "160": {
+            "presence_f1": 0.9915,
+            "span_f1": 0.7676,
+            "tau": 6.2900389432907104,
+            "tau_span": 12.0,
+            "n_per_chunk": 3
+          }
+        }
+      }
+    }
+  },
+  "abstain_budget": 0.1,
+  "decoding": {
+    "n_best_per_chunk_cached": 5,
+    "max_answer_tokens": 160,
+    "merge_overlap_fraction_of_shorter": 0.5
+  },
+  "cands_file": "data/processed/cands_val_ens3.jsonl"
+}

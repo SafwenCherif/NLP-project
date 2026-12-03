@@ -1,0 +1,86 @@
+{
+  "status": "FROZEN on validation; test not yet run",
+  "system": "BM25 top-k chunk retrieval per category, then extractive reader on each chunk, global span merge, present / absent / uncertain decision",
+  "categories": [
+    "Governing Law",
+    "Expiration Date",
+    "Anti-Assignment"
+  ],
+  "reader": {
+    "hub_id": "microsoft/deberta-v3-base",
+    "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+    "checkpoint": "checkpoints/base_seed42_e3/epoch3.pt",
+    "checkpoint_sha256": "4bcb57a8fe8191be6d14d3d24e769cf6515c57d945799dd7b7bf36750176bbd3",
+    "chosen_by": "max B3 macro presence F1 on validation, then macro span F1",
+    "freeze_word_embeddings": true,
+    "max_seq_len": 384,
+    "precision": "fp16 autocast, fp32 master weights"
+  },
+  "training": {
+    "epochs": 3,
+    "batch": 2,
+    "accum": 8,
+    "lr": 3e-05,
+    "wd": 0.01,
+    "warmup": 0.1,
+    "neg_ratio": 3,
+    "seed": 42
+  },
+  "training_gpu": {
+    "name": "NVIDIA GeForce RTX 2050",
+    "total_mib": 3771,
+    "peak_allocated_mib": 2613,
+    "peak_reserved_mib": 2664,
+    "seconds": 1047
+  },
+  "chunking": 256,
+  "chunk_overlap": 64,
+  "retrieval": {
+    "method": "BM25 (k1=1.5, b=0.75), IDF from train chunks, query = exact CUAD question",
+    "k_per_category": {
+      "Governing Law": 80,
+      "Expiration Date": 80,
+      "Anti-Assignment": 160
+    }
+  },
+  "decoding": {
+    "n_best_per_chunk_cached": 5,
+    "max_answer_tokens": 160,
+    "merge_overlap_fraction_of_shorter": 0.5,
+    "tau_present_per_category": {
+      "Governing Law": -2.87109375,
+      "Expiration Date": 2.341796875,
+      "Anti-Assignment": 9.0966796875
+    },
+    "tau_span_per_category": {
+      "Governing Law": 14.0,
+      "Expiration Date": 8.0,
+      "Anti-Assignment": 14.0
+    },
+    "spans_per_chunk_per_category": {
+      "Governing Law": 1,
+      "Expiration Date": 1,
+      "Anti-Assignment": 3
+    },
+    "score": "span margin = (start logit + end logit) - null (CLS) score of the same chunk"
+  },
+  "uncertain_band": {
+    "half_width_logits": 4.0,
+    "rule": "largest band with macro abstention <= 0.1 (review budget)",
+    "present_if": "best margin >= tau + band",
+    "absent_if": "best margin <= tau - band",
+    "else": "uncertain"
+  },
+  "split_file_sha256": "bbf287935c3d1aff9eecf7b125e9951b4b89f7f381519181ed3afe5cf9cb2780",
+  "tuned_on": "validation only (81 contracts); test never read",
+  "validation_cv5_estimate_of_the_tuning_procedure": {
+    "macro_presence_f1": 0.962,
+    "macro_span_f1": 0.8291,
+    "per_category_presence_f1": {
+      "Governing Law": 1.0,
+      "Expiration Date": 0.9206,
+      "Anti-Assignment": 0.9655
+    }
+  },
+  "config_sha256": "5e290a1cdc3db0366089b1e55a82ce7ff1d5b86e6a5039f8213c9bfff4f93821"
+}

@@ -1,0 +1,503 @@
+{
+  "generated_by": "scripts/inspect_cuad_session0.py",
+  "files": {
+    "hf_CUAD_v1.json": {
+      "file": "data/raw/huggingface/CUAD_v1/CUAD_v1.json",
+      "sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+      "bytes": 40128638,
+      "version": "aok_v1.0",
+      "n_documents": 510,
+      "n_unique_titles": 510,
+      "paragraphs_per_doc": {
+        "1": 510
+      },
+      "n_qa_records": 20910,
+      "n_distinct_qa_ids": 20910,
+      "duplicate_qa_ids": 0,
+      "n_answerable_records": 6702,
+      "n_answerable_records_without_answers": 0,
+      "n_impossible_records": 14208,
+      "n_impossible_with_answers": 0,
+      "n_records_with_multiple_answers": 2605,
+      "max_answers_in_one_record": 55,
+      "n_categories_parsed": 41,
+      "n_title_category_groups": 6702,
+      "n_groups_with_multiple_gold_spans": 2605,
+      "gold_span_count_histogram_per_group": {
+        "1": 4097,
+        "2": 1049,
+        "3": 476,
+        "4": 475,
+        "5": 257,
+        "6": 96,
+        "7": 93,
+        "8": 40,
+        "9": 26,
+        "10": 31,
+        "11": 17,
+        "12": 12,
+        "13": 8,
+        "14": 4,
+        "15": 4,
+        "16": 5,
+        "17": 2,
+        "18": 2,
+        "19": 3,
+        "20": 1,
+        "22": 1,
+        "23": 1,
+        "46": 1,
+        "55": 1
+      },
+      "n_offset_checked_spans": 13823,
+      "n_offset_mismatches": 0,
+      "offset_mismatch_examples": [],
+      "context_chars_min_median_max": [
+        645,
+        33425,
+        338211
+      ]
+    },
+    "gh_CUADv1.json": {
+      "file": "data/raw/github_splits/CUADv1.json",
+      "sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+      "bytes": 40128638,
+      "version": "aok_v1.0",
+      "n_documents": 510,
+      "n_unique_titles": 510,
+      "paragraphs_per_doc": {
+        "1": 510
+      },
+      "n_qa_records": 20910,
+      "n_distinct_qa_ids": 20910,
+      "duplicate_qa_ids": 0,
+      "n_answerable_records": 6702,
+      "n_answerable_records_without_answers": 0,
+      "n_impossible_records": 14208,
+      "n_impossible_with_answers": 0,
+      "n_records_with_multiple_answers": 2605,
+      "max_answers_in_one_record": 55,
+      "n_categories_parsed": 41,
+      "n_title_category_groups": 6702,
+      "n_groups_with_multiple_gold_spans": 2605,
+      "gold_span_count_histogram_per_group": {
+        "1": 4097,
+        "2": 1049,
+        "3": 476,
+        "4": 475,
+        "5": 257,
+        "6": 96,
+        "7": 93,
+        "8": 40,
+        "9": 26,
+        "10": 31,
+        "11": 17,
+        "12": 12,
+        "13": 8,
+        "14": 4,
+        "15": 4,
+        "16": 5,
+        "17": 2,
+        "18": 2,
+        "19": 3,
+        "20": 1,
+        "22": 1,
+        "23": 1,
+        "46": 1,
+        "55": 1
+      },
+      "n_offset_checked_spans": 13823,
+      "n_offset_mismatches": 0,
+      "offset_mismatch_examples": [],
+      "context_chars_min_median_max": [
+        645,
+        33425,
+        338211
+      ]
+    },
+    "gh_train_separate_questions.json": {
+      "file": "data/raw/github_splits/train_separate_questions.json",
+      "sha256": "7de21d2bb741ac939e2a839ef9640634a5e0f9f40ea2b82c6833baf7db33dab4",
+      "bytes": 35065844,
+      "version": "aok_v1.0",
+      "n_documents": 408,
+      "n_unique_titles": 408,
+      "paragraphs_per_doc": {
+        "1": 408
+      },
+      "n_qa_records": 22450,
+      "n_distinct_qa_ids": 22450,
+      "duplicate_qa_ids": 0,
+      "n_answerable_records": 11180,
+      "n_answerable_records_without_answers": 0,
+      "n_impossible_records": 11270,
+      "n_impossible_with_answers": 0,
+      "n_records_with_multiple_answers": 0,
+      "max_answers_in_one_record": 1,
+      "n_categories_parsed": 41,
+      "n_title_category_groups": 5458,
+      "n_groups_with_multiple_gold_spans": 2123,
+      "gold_span_count_histogram_per_group": {
+        "1": 3335,
+        "2": 877,
+        "3": 387,
+        "4": 383,
+        "5": 205,
+        "6": 73,
+        "7": 74,
+        "8": 32,
+        "9": 18,
+        "10": 22,
+        "11": 14,
+        "12": 11,
+        "13": 7,
+        "14": 4,
+        "15": 4,
+        "16": 4,
+        "18": 1,
+        "19": 2,
+        "20": 1,
+        "22": 1,
+        "23": 1,
+        "46": 1,
+        "55": 1
+      },
+      "n_offset_checked_spans": 11180,
+      "n_offset_mismatches": 0,
+      "offset_mismatch_examples": [],
+      "context_chars_min_median_max": [
+        1081,
+        36019,
+        338211
+      ]
+    },
+    "gh_test.json": {
+      "file": "data/raw/github_splits/test.json",
+      "sha256": "007b6a40b0c65247f881627375c3d2e9b6aeeb5dfa89957494feed0765a1a073",
+      "bytes": 7378232,
+      "version": "aok_v1.0",
+      "n_documents": 102,
+      "n_unique_titles": 102,
+      "paragraphs_per_doc": {
+        "1": 102
+      },
+      "n_qa_records": 4182,
+      "n_distinct_qa_ids": 4182,
+      "duplicate_qa_ids": 0,
+      "n_answerable_records": 1244,
+      "n_answerable_records_without_answers": 0,
+      "n_impossible_records": 2938,
+      "n_impossible_with_answers": 0,
+      "n_records_with_multiple_answers": 482,
+      "max_answers_in_one_record": 19,
+      "n_categories_parsed": 41,
+      "n_title_category_groups": 1244,
+      "n_groups_with_multiple_gold_spans": 482,
+      "gold_span_count_histogram_per_group": {
+        "1": 762,
+        "2": 172,
+        "3": 89,
+        "4": 92,
+        "5": 52,
+        "6": 23,
+        "7": 19,
+        "8": 8,
+        "9": 8,
+        "10": 9,
+        "11": 3,
+        "12": 1,
+        "13": 1,
+        "16": 1,
+        "17": 2,
+        "18": 1,
+        "19": 1
+      },
+      "n_offset_checked_spans": 2643,
+      "n_offset_mismatches": 0,
+      "offset_mismatch_examples": [],
+      "context_chars_min_median_max": [
+        645,
+        25922,
+        300768
+      ]
+    }
+  },
+  "title_overlap": {
+    "train_vs_test_title_overlap": 0,
+    "combined_vs_train_overlap": 408,
+    "combined_vs_test_overlap": 102,
+    "combined_titles": 510,
+    "hf_combined_equals_github_combined_titles": true,
+    "hf_and_github_combined_sha256_equal": true
+  },
+  "category_support_v0_and_candidates": {
+    "Affiliate License-Licensee": {
+      "train_positive_contracts": 47,
+      "test_positive_contracts": 12
+    },
+    "Affiliate License-Licensor": {
+      "train_positive_contracts": 17,
+      "test_positive_contracts": 6
+    },
+    "Agreement Date": {
+      "train_positive_contracts": 377,
+      "test_positive_contracts": 93
+    },
+    "Anti-Assignment": {
+      "train_positive_contracts": 302,
+      "test_positive_contracts": 72
+    },
+    "Audit Rights": {
+      "train_positive_contracts": 176,
+      "test_positive_contracts": 38
+    },
+    "Cap On Liability": {
+      "train_positive_contracts": 231,
+      "test_positive_contracts": 44
+    },
+    "Change Of Control": {
+      "train_positive_contracts": 95,
+      "test_positive_contracts": 26
+    },
+    "Competitive Restriction Exception": {
+      "train_positive_contracts": 60,
+      "test_positive_contracts": 16
+    },
+    "Covenant Not To Sue": {
+      "train_positive_contracts": 76,
+      "test_positive_contracts": 24
+    },
+    "Document Name": {
+      "train_positive_contracts": 408,
+      "test_positive_contracts": 102
+    },
+    "Effective Date": {
+      "train_positive_contracts": 320,
+      "test_positive_contracts": 70
+    },
+    "Exclusivity": {
+      "train_positive_contracts": 147,
+      "test_positive_contracts": 33
+    },
+    "Expiration Date": {
+      "train_positive_contracts": 335,
+      "test_positive_contracts": 78
+    },
+    "Governing Law": {
+      "train_positive_contracts": 354,
+      "test_positive_contracts": 83
+    },
+    "Insurance": {
+      "train_positive_contracts": 134,
+      "test_positive_contracts": 32
+    },
+    "Ip Ownership Assignment": {
+      "train_positive_contracts": 101,
+      "test_positive_contracts": 23
+    },
+    "Irrevocable Or Perpetual License": {
+      "train_positive_contracts": 57,
+      "test_positive_contracts": 13
+    },
+    "Joint Ip Ownership": {
+      "train_positive_contracts": 39,
+      "test_positive_contracts": 7
+    },
+    "License Grant": {
+      "train_positive_contracts": 205,
+      "test_positive_contracts": 50
+    },
+    "Liquidated Damages": {
+      "train_positive_contracts": 47,
+      "test_positive_contracts": 14
+    },
+    "Minimum Commitment": {
+      "train_positive_contracts": 133,
+      "test_positive_contracts": 32
+    },
+    "Most Favored Nation": {
+      "train_positive_contracts": 25,
+      "test_positive_contracts": 3
+    },
+    "No-Solicit Of Customers": {
+      "train_positive_contracts": 27,
+      "test_positive_contracts": 7
+    },
+    "No-Solicit Of Employees": {
+      "train_positive_contracts": 49,
+      "test_positive_contracts": 10
+    },
+    "Non-Compete": {
+      "train_positive_contracts": 96,
+      "test_positive_contracts": 23
+    },
+    "Non-Disparagement": {
+      "train_positive_contracts": 31,
+      "test_positive_contracts": 7
+    },
+    "Non-Transferable License": {
+      "train_positive_contracts": 116,
+      "test_positive_contracts": 22
+    },
+    "Notice Period To Terminate Renewal": {
+      "train_positive_contracts": 95,
+      "test_positive_contracts": 16
+    },
+    "Parties": {
+      "train_positive_contracts": 407,
+      "test_positive_contracts": 102
+    },
+    "Post-Termination Services": {
+      "train_positive_contracts": 153,
+      "test_positive_contracts": 29
+    },
+    "Price Restrictions": {
+      "train_positive_contracts": 15,
+      "test_positive_contracts": 0
+    },
+    "Renewal Term": {
+      "train_positive_contracts": 150,
+      "test_positive_contracts": 26
+    },
+    "Revenue/Profit Sharing": {
+      "train_positive_contracts": 131,
+      "test_positive_contracts": 35
+    },
+    "Rofr/Rofo/Rofn": {
+      "train_positive_contracts": 68,
+      "test_positive_contracts": 17
+    },
+    "Source Code Escrow": {
+      "train_positive_contracts": 12,
+      "test_positive_contracts": 1
+    },
+    "Termination For Convenience": {
+      "train_positive_contracts": 154,
+      "test_positive_contracts": 29
+    },
+    "Third Party Beneficiary": {
+      "train_positive_contracts": 26,
+      "test_positive_contracts": 6
+    },
+    "Uncapped Liability": {
+      "train_positive_contracts": 98,
+      "test_positive_contracts": 13
+    },
+    "Unlimited/All-You-Can-Eat-License": {
+      "train_positive_contracts": 14,
+      "test_positive_contracts": 3
+    },
+    "Volume Restriction": {
+      "train_positive_contracts": 65,
+      "test_positive_contracts": 17
+    },
+    "Warranty Duration": {
+      "train_positive_contracts": 65,
+      "test_positive_contracts": 10
+    }
+  },
+  "v0_categories": [
+    "Governing Law",
+    "Expiration Date",
+    "Anti-Assignment"
+  ],
+  "near_duplicates_test_vs_train_8gram_jaccard": {
+    "threshold": 0.5,
+    "n_test_contracts_checked": 102,
+    "n_test_contracts_with_train_neighbour_ge_threshold": 1,
+    "top5": [
+      {
+        "test_title": "IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement",
+        "max_jaccard_train": 0.7109,
+        "nearest_train_title": "IdeanomicsInc_20160330_10-K_EX-10.26_9512211_EX-10.26_Content License Agreement"
+      },
+      {
+        "test_title": "GALERATHERAPEUTICS,INC_02_14_2020-EX-99.A-JOINT FILING AGREEMENT",
+        "max_jaccard_train": 0.3756,
+        "nearest_train_title": "TALLGRASSENERGY,LP_02_20_2020-EX-99.26-JOINT FILING AGREEMENT"
+      },
+      {
+        "test_title": "PaperexchangeComInc_20000322_S-1A_EX-10.4_5202103_EX-10.4_Co-Branding Agreement",
+        "max_jaccard_train": 0.2492,
+        "nearest_train_title": "NeoformaInc_19991202_S-1A_EX-10.26_5224521_EX-10.26_Co-Branding Agreement"
+      },
+      {
+        "test_title": "WOMENSGOLFUNLIMITEDINC_03_29_2000-EX-10.13-ENDORSEMENT AGREEMENT",
+        "max_jaccard_train": 0.2072,
+        "nearest_train_title": "WOMENSGOLFUNLIMITEDINC_03_29_2000-EX-10.13-ENDORSEMENT AGREEMENT - Intellectual Property Rights                 Confidentiality and Non-Use Obligations Agreement"
+      },
+      {
+        "test_title": "AFSALABANCORPINC_08_01_1996-EX-1.1-AGENCY AGREEMENT",
+        "max_jaccard_train": 0.1838,
+        "nearest_train_title": "ALAMOGORDOFINANCIALCORP_12_16_1999-EX-1-AGENCY AGREEMENT"
+      }
+    ]
+  },
+  "exact_normalised_context_duplicate_groups_in_combined": [
+    [
+      "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT(1)",
+      "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT"
+    ]
+  ],
+  "txt_vs_json_combined_context": {
+    "n_txt_files": 200,
+    "n_txt_titles_matching_json_title": 200,
+    "n_txt_unmatched_to_json": 0,
+    "n_exact_equal_to_json_context": 200,
+    "n_equal_after_whitespace_normalisation": 200,
+    "similarity_first20k_chars_min_median_max": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "n_pdf_files_on_disk_full_contract_pdf": 510
+  },
+  "pdf_vs_json_combined_context": {
+    "n_pdf_files_on_disk": 510,
+    "n_pdf_stems_matching_json_title": 506,
+    "n_json_titles_without_pdf": 4,
+    "n_pdf_text_equal_to_json_context_after_whitespace_norm": 7,
+    "n_pdf_text_equal_after_whitespace_and_quote_dash_fold": 13,
+    "ctx_8gram_coverage_in_pdf_text_min_median_max": [
+      0.1295,
+      0.9864,
+      1.0
+    ],
+    "n_pdftotext_failures": 0,
+    "pdftotext_failure_examples": []
+  },
+  "serialization_consistency_combined_vs_split_files": {
+    "train": {
+      "groups_in_split_file": 5458,
+      "groups_in_combined_for_same_titles": 5458,
+      "groups_with_identical_span_sets": 5458,
+      "spans_in_split_file": 11180,
+      "spans_in_combined_for_same_titles": 11180
+    },
+    "test": {
+      "groups_in_split_file": 1244,
+      "groups_in_combined_for_same_titles": 1244,
+      "groups_with_identical_span_sets": 1244,
+      "spans_in_split_file": 2643,
+      "spans_in_combined_for_same_titles": 2643
+    }
+  },
+  "master_clauses_csv": {
+    "file": "data/raw/huggingface/CUAD_v1/master_clauses.csv",
+    "n_rows_including_header": 511,
+    "header_first_12": [
+      "Filename",
+      "Document Name",
+      "Document Name-Answer",
+      "Parties",
+      "Parties-Answer",
+      "Agreement Date",
+      "Agreement Date-Answer",
+      "Effective Date",
+      "Effective Date-Answer",
+      "Expiration Date",
+      "Expiration Date-Answer",
+      "Renewal Term"
+    ]
+  }
+}

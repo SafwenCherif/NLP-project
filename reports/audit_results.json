@@ -1,0 +1,1436 @@
+{
+  "generated_utc": "2026-12-02T21:49:07+00:00",
+  "model_tokenizer": {
+    "model": "microsoft/deberta-v3-small",
+    "revision": "a36c739020e01763fe789b4b85e2df55d6180012"
+  },
+  "A1_files": {
+    "hub_combined": {
+      "file": "data/raw/huggingface/CUAD_v1/CUAD_v1.json",
+      "bytes": 40128638,
+      "sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+      "sha256_matches_pin": true,
+      "version": "aok_v1.0",
+      "documents": 510
+    },
+    "gh_combined": {
+      "file": "data/raw/github_splits/CUADv1.json",
+      "bytes": 40128638,
+      "sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+      "sha256_matches_pin": true,
+      "version": "aok_v1.0",
+      "documents": 510
+    },
+    "train_separate": {
+      "file": "data/raw/github_splits/train_separate_questions.json",
+      "bytes": 35065844,
+      "sha256": "7de21d2bb741ac939e2a839ef9640634a5e0f9f40ea2b82c6833baf7db33dab4",
+      "sha256_matches_pin": true,
+      "version": "aok_v1.0",
+      "documents": 408
+    },
+    "test": {
+      "file": "data/raw/github_splits/test.json",
+      "bytes": 7378232,
+      "sha256": "007b6a40b0c65247f881627375c3d2e9b6aeeb5dfa89957494feed0765a1a073",
+      "sha256_matches_pin": true,
+      "version": "aok_v1.0",
+      "documents": 102
+    }
+  },
+  "A2_offsets": {
+    "hub_combined": {
+      "counts": {
+        "records": 20910,
+        "answerable_records": 6702,
+        "spans": 13823,
+        "records_with_multiple_spans": 2605,
+        "impossible_records": 14208,
+        "titles": 510,
+        "multi_paragraph_docs": 0,
+        "offset_mismatches": 0
+      },
+      "mismatch_examples": []
+    },
+    "gh_combined": {
+      "counts": {
+        "records": 20910,
+        "answerable_records": 6702,
+        "spans": 13823,
+        "records_with_multiple_spans": 2605,
+        "impossible_records": 14208,
+        "titles": 510,
+        "multi_paragraph_docs": 0,
+        "offset_mismatches": 0
+      },
+      "mismatch_examples": []
+    },
+    "train_separate": {
+      "counts": {
+        "records": 22450,
+        "answerable_records": 11180,
+        "spans": 11180,
+        "impossible_records": 11270,
+        "titles": 408,
+        "multi_paragraph_docs": 0,
+        "offset_mismatches": 0
+      },
+      "mismatch_examples": []
+    },
+    "test": {
+      "counts": {
+        "records": 4182,
+        "answerable_records": 1244,
+        "spans": 2643,
+        "records_with_multiple_spans": 482,
+        "impossible_records": 2938,
+        "titles": 102,
+        "multi_paragraph_docs": 0,
+        "offset_mismatches": 0
+      },
+      "mismatch_examples": []
+    }
+  },
+  "A3_serialisation": {
+    "train_vs_combined": {
+      "groups_split": 16728,
+      "groups_combined_same_titles": 16728,
+      "identical": 16728,
+      "spans_split": 11180,
+      "spans_combined_same_titles": 11180,
+      "differing_examples": []
+    },
+    "test_vs_combined": {
+      "groups_split": 4182,
+      "groups_combined_same_titles": 4182,
+      "identical": 4182,
+      "spans_split": 2643,
+      "spans_combined_same_titles": 2643,
+      "differing_examples": []
+    },
+    "combined_gh_equals_hub": true
+  },
+  "A4_title_overlap": {
+    "train_vs_test": 0,
+    "combined_vs_train": 408,
+    "combined_vs_test": 102
+  },
+  "A5_near_duplicates": {
+    "cross_split_top": [
+      [
+        "IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement",
+        "IdeanomicsInc_20160330_10-K_EX-10.26_9512211_EX-10.26_Content License Agreement",
+        0.7109
+      ],
+      [
+        "GALERATHERAPEUTICS,INC_02_14_2020-EX-99.A-JOINT FILING AGREEMENT",
+        "TALLGRASSENERGY,LP_02_20_2020-EX-99.26-JOINT FILING AGREEMENT",
+        0.3756
+      ],
+      [
+        "PaperexchangeComInc_20000322_S-1A_EX-10.4_5202103_EX-10.4_Co-Branding Agreement",
+        "NeoformaInc_19991202_S-1A_EX-10.26_5224521_EX-10.26_Co-Branding Agreement",
+        0.2492
+      ],
+      [
+        "WOMENSGOLFUNLIMITEDINC_03_29_2000-EX-10.13-ENDORSEMENT AGREEMENT",
+        "WOMENSGOLFUNLIMITEDINC_03_29_2000-EX-10.13-ENDORSEMENT AGREEMENT - Intellectual Property Rights                 Confidentiality and Non-Use Obligations Agreement",
+        0.2072
+      ]
+    ],
+    "cross_split_flagged_ge_0_5": [
+      [
+        "IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement",
+        "IdeanomicsInc_20160330_10-K_EX-10.26_9512211_EX-10.26_Content License Agreement",
+        0.7109
+      ]
+    ],
+    "within_train_flagged_ge_0_5": [
+      [
+        "ChinaRealEstateInformationCorp_20090929_F-1_EX-10.32_4771615_EX-10.32_Content License Agreement",
+        "LejuHoldingsLtd_20140121_DRS (on F-1)_EX-10.26_8473102_EX-10.26_Content License Agreement1",
+        0.8895
+      ],
+      [
+        "ARMSTRONGFLOORING,INC_01_07_2019-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT",
+        "ArmstrongFlooringInc_20190107_8-K_EX-10.2_11471795_EX-10.2_Intellectual Property Agreement",
+        0.8147
+      ],
+      [
+        "NETGEAR,INC_04_21_2003-EX-10.16-AMENDMENT TO THE DISTRIBUTOR AGREEMENT BETWEEN INGRAM MICRO AND NETGEAR",
+        "NETGEAR,INC_04_21_2003-EX-10.16- AMENDMENT #2 TO THE DISTRIBUTION AGREEMENT",
+        0.6082
+      ],
+      [
+        "SIBANNAC,INC_12_04_2017-EX-2.1-Strategic Alliance Agreement",
+        "INTELLIGENTHIGHWAYSOLUTIONS,INC_01_18_2018-EX-10.1-Strategic Alliance Agreement",
+        0.5957
+      ],
+      [
+        "SEPARATEACCOUNTIIOFAGL_05_02_2011-EX-99.(J)(4)-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT",
+        "VARIABLESEPARATEACCOUNT_04_30_2014-EX-13.C-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT",
+        0.5145
+      ]
+    ],
+    "paragraph_overlap_test_vs_train": {
+      "titles_a_with_shared_long_paragraph": 7,
+      "examples": {
+        "N2KINC_10_16_1997-EX-10.16-SPONSORSHIP AGREEMENT": [
+          "GSVINC_05_15_1998-EX-10-SPONSORSHIP AGREEMENT",
+          "InvendaCorp_20000828_S-1A_EX-10.2_2588206_EX-10.2_Co-Branding Agreement",
+          "NETGROCERINC_07_31_1998-EX-10.15-SPONSORSHIP AGREEMENT",
+          "VITAMINSHOPPECOMINC_09_13_1999-EX-10.26-SPONSORSHIP AGREEMENT"
+        ],
+        "SPOKHOLDINGS,INC_06_19_2020-EX-10.1-COOPERATION AGREEMENT": [
+          "ELFBEAUTY,INC_07_02_2020-EX-10.1-COOPERATION AGREEMENT"
+        ],
+        "AFSALABANCORPINC_08_01_1996-EX-1.1-AGENCY AGREEMENT": [
+          "ATHENSBANCSHARESCORP_11_02_2009-EX-1.2-AGENCY AGREEMENT , 2009"
+        ],
+        "WOMENSGOLFUNLIMITEDINC_03_29_2000-EX-10.13-ENDORSEMENT AGREEMENT": [
+          "WOMENSGOLFUNLIMITEDINC_03_29_2000-EX-10.13-ENDORSEMENT AGREEMENT - Intellectual Property Rights                 Confidentiality and Non-Use Obligations Agreement"
+        ],
+        "ScansourceInc_20190509_10-Q_EX-10.2_11661422_EX-10.2_Distributor Agreement": [
+          "ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement1"
+        ]
+      }
+    }
+  },
+  "A6_exact_duplicates": {
+    "train": [
+      [
+        "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT",
+        "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT(1)"
+      ]
+    ],
+    "test": [],
+    "combined": [
+      [
+        "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT",
+        "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT(1)"
+      ]
+    ],
+    "merge_log": [
+      {
+        "kept": "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT",
+        "dropped": [
+          "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT(1)"
+        ],
+        "disagreements": [
+          {
+            "category": "Anti-Assignment",
+            "spans_per_title": {
+              "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT": 0,
+              "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT(1)": 1
+            },
+            "union_size": 1
+          },
+          {
+            "category": "Exclusivity",
+            "spans_per_title": {
+              "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT": 0,
+              "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT(1)": 1
+            },
+            "union_size": 1
+          }
+        ]
+      }
+    ]
+  },
+  "split": {
+    "seed": 42,
+    "counts": {
+      "train": 326,
+      "val": 81,
+      "test": 102
+    },
+    "clusters": 402,
+    "multi_title_clusters": 5,
+    "val_v0_positive_contracts": {
+      "Governing Law": 73,
+      "Expiration Date": 61,
+      "Anti-Assignment": 58
+    },
+    "seeds_tried": 1
+  },
+  "support_train_only": {
+    "Affiliate License-Licensee": {
+      "positive_contracts": 40,
+      "multi_span_contracts": 15,
+      "spans": 74,
+      "impossible_rate": 0.8773
+    },
+    "Affiliate License-Licensor": {
+      "positive_contracts": 14,
+      "multi_span_contracts": 9,
+      "spans": 44,
+      "impossible_rate": 0.9571
+    },
+    "Agreement Date": {
+      "positive_contracts": 298,
+      "multi_span_contracts": 6,
+      "spans": 304,
+      "impossible_rate": 0.0859
+    },
+    "Anti-Assignment": {
+      "positive_contracts": 244,
+      "multi_span_contracts": 107,
+      "spans": 420,
+      "impossible_rate": 0.2515
+    },
+    "Audit Rights": {
+      "positive_contracts": 134,
+      "multi_span_contracts": 85,
+      "spans": 404,
+      "impossible_rate": 0.589
+    },
+    "Cap On Liability": {
+      "positive_contracts": 181,
+      "multi_span_contracts": 106,
+      "spans": 441,
+      "impossible_rate": 0.4448
+    },
+    "Change Of Control": {
+      "positive_contracts": 78,
+      "multi_span_contracts": 48,
+      "spans": 159,
+      "impossible_rate": 0.7607
+    },
+    "Competitive Restriction Exception": {
+      "positive_contracts": 49,
+      "multi_span_contracts": 17,
+      "spans": 78,
+      "impossible_rate": 0.8497
+    },
+    "Covenant Not To Sue": {
+      "positive_contracts": 62,
+      "multi_span_contracts": 27,
+      "spans": 108,
+      "impossible_rate": 0.8098
+    },
+    "Document Name": {
+      "positive_contracts": 326,
+      "multi_span_contracts": 10,
+      "spans": 336,
+      "impossible_rate": 0.0
+    },
+    "Effective Date": {
+      "positive_contracts": 253,
+      "multi_span_contracts": 37,
+      "spans": 293,
+      "impossible_rate": 0.2239
+    },
+    "Exclusivity": {
+      "positive_contracts": 121,
+      "multi_span_contracts": 66,
+      "spans": 260,
+      "impossible_rate": 0.6288
+    },
+    "Expiration Date": {
+      "positive_contracts": 273,
+      "multi_span_contracts": 31,
+      "spans": 312,
+      "impossible_rate": 0.1626
+    },
+    "Governing Law": {
+      "positive_contracts": 280,
+      "multi_span_contracts": 19,
+      "spans": 299,
+      "impossible_rate": 0.1411
+    },
+    "Insurance": {
+      "positive_contracts": 102,
+      "multi_span_contracts": 75,
+      "spans": 332,
+      "impossible_rate": 0.6871
+    },
+    "Ip Ownership Assignment": {
+      "positive_contracts": 73,
+      "multi_span_contracts": 47,
+      "spans": 182,
+      "impossible_rate": 0.7761
+    },
+    "Irrevocable Or Perpetual License": {
+      "positive_contracts": 43,
+      "multi_span_contracts": 24,
+      "spans": 116,
+      "impossible_rate": 0.8681
+    },
+    "Joint Ip Ownership": {
+      "positive_contracts": 28,
+      "multi_span_contracts": 11,
+      "spans": 62,
+      "impossible_rate": 0.9141
+    },
+    "License Grant": {
+      "positive_contracts": 161,
+      "multi_span_contracts": 105,
+      "spans": 494,
+      "impossible_rate": 0.5061
+    },
+    "Liquidated Damages": {
+      "positive_contracts": 37,
+      "multi_span_contracts": 18,
+      "spans": 79,
+      "impossible_rate": 0.8865
+    },
+    "Minimum Commitment": {
+      "positive_contracts": 106,
+      "multi_span_contracts": 63,
+      "spans": 276,
+      "impossible_rate": 0.6748
+    },
+    "Most Favored Nation": {
+      "positive_contracts": 21,
+      "multi_span_contracts": 7,
+      "spans": 31,
+      "impossible_rate": 0.9356
+    },
+    "No-Solicit Of Customers": {
+      "positive_contracts": 20,
+      "multi_span_contracts": 9,
+      "spans": 31,
+      "impossible_rate": 0.9387
+    },
+    "No-Solicit Of Employees": {
+      "positive_contracts": 39,
+      "multi_span_contracts": 13,
+      "spans": 56,
+      "impossible_rate": 0.8804
+    },
+    "Non-Compete": {
+      "positive_contracts": 80,
+      "multi_span_contracts": 39,
+      "spans": 160,
+      "impossible_rate": 0.7546
+    },
+    "Non-Disparagement": {
+      "positive_contracts": 26,
+      "multi_span_contracts": 14,
+      "spans": 43,
+      "impossible_rate": 0.9202
+    },
+    "Non-Transferable License": {
+      "positive_contracts": 95,
+      "multi_span_contracts": 48,
+      "spans": 215,
+      "impossible_rate": 0.7086
+    },
+    "Notice Period To Terminate Renewal": {
+      "positive_contracts": 76,
+      "multi_span_contracts": 6,
+      "spans": 83,
+      "impossible_rate": 0.7669
+    },
+    "Parties": {
+      "positive_contracts": 326,
+      "multi_span_contracts": 326,
+      "spans": 1614,
+      "impossible_rate": 0.0
+    },
+    "Post-Termination Services": {
+      "positive_contracts": 117,
+      "multi_span_contracts": 57,
+      "spans": 265,
+      "impossible_rate": 0.6411
+    },
+    "Price Restrictions": {
+      "positive_contracts": 10,
+      "multi_span_contracts": 4,
+      "spans": 20,
+      "impossible_rate": 0.9693
+    },
+    "Renewal Term": {
+      "positive_contracts": 124,
+      "multi_span_contracts": 20,
+      "spans": 151,
+      "impossible_rate": 0.6196
+    },
+    "Revenue/Profit Sharing": {
+      "positive_contracts": 95,
+      "multi_span_contracts": 57,
+      "spans": 235,
+      "impossible_rate": 0.7086
+    },
+    "Rofr/Rofo/Rofn": {
+      "positive_contracts": 54,
+      "multi_span_contracts": 40,
+      "spans": 234,
+      "impossible_rate": 0.8344
+    },
+    "Source Code Escrow": {
+      "positive_contracts": 10,
+      "multi_span_contracts": 8,
+      "spans": 44,
+      "impossible_rate": 0.9693
+    },
+    "Termination For Convenience": {
+      "positive_contracts": 123,
+      "multi_span_contracts": 33,
+      "spans": 163,
+      "impossible_rate": 0.6227
+    },
+    "Third Party Beneficiary": {
+      "positive_contracts": 21,
+      "multi_span_contracts": 2,
+      "spans": 23,
+      "impossible_rate": 0.9356
+    },
+    "Uncapped Liability": {
+      "positive_contracts": 75,
+      "multi_span_contracts": 26,
+      "spans": 119,
+      "impossible_rate": 0.7699
+    },
+    "Unlimited/All-You-Can-Eat-License": {
+      "positive_contracts": 11,
+      "multi_span_contracts": 4,
+      "spans": 22,
+      "impossible_rate": 0.9663
+    },
+    "Volume Restriction": {
+      "positive_contracts": 52,
+      "multi_span_contracts": 22,
+      "spans": 98,
+      "impossible_rate": 0.8405
+    },
+    "Warranty Duration": {
+      "positive_contracts": 50,
+      "multi_span_contracts": 25,
+      "spans": 119,
+      "impossible_rate": 0.8466
+    }
+  },
+  "support_val": {
+    "Affiliate License-Licensee": {
+      "positive_contracts": 7,
+      "multi_span_contracts": 5,
+      "spans": 14,
+      "impossible_rate": 0.9136
+    },
+    "Affiliate License-Licensor": {
+      "positive_contracts": 3,
+      "multi_span_contracts": 2,
+      "spans": 5,
+      "impossible_rate": 0.963
+    },
+    "Agreement Date": {
+      "positive_contracts": 78,
+      "multi_span_contracts": 0,
+      "spans": 78,
+      "impossible_rate": 0.037
+    },
+    "Anti-Assignment": {
+      "positive_contracts": 58,
+      "multi_span_contracts": 23,
+      "spans": 97,
+      "impossible_rate": 0.284
+    },
+    "Audit Rights": {
+      "positive_contracts": 42,
+      "multi_span_contracts": 27,
+      "spans": 134,
+      "impossible_rate": 0.4815
+    },
+    "Cap On Liability": {
+      "positive_contracts": 50,
+      "multi_span_contracts": 27,
+      "spans": 113,
+      "impossible_rate": 0.3827
+    },
+    "Change Of Control": {
+      "positive_contracts": 17,
+      "multi_span_contracts": 9,
+      "spans": 32,
+      "impossible_rate": 0.7901
+    },
+    "Competitive Restriction Exception": {
+      "positive_contracts": 11,
+      "multi_span_contracts": 5,
+      "spans": 20,
+      "impossible_rate": 0.8642
+    },
+    "Covenant Not To Sue": {
+      "positive_contracts": 14,
+      "multi_span_contracts": 5,
+      "spans": 21,
+      "impossible_rate": 0.8272
+    },
+    "Document Name": {
+      "positive_contracts": 81,
+      "multi_span_contracts": 1,
+      "spans": 82,
+      "impossible_rate": 0.0
+    },
+    "Effective Date": {
+      "positive_contracts": 66,
+      "multi_span_contracts": 3,
+      "spans": 69,
+      "impossible_rate": 0.1852
+    },
+    "Exclusivity": {
+      "positive_contracts": 26,
+      "multi_span_contracts": 17,
+      "spans": 72,
+      "impossible_rate": 0.679
+    },
+    "Expiration Date": {
+      "positive_contracts": 61,
+      "multi_span_contracts": 9,
+      "spans": 71,
+      "impossible_rate": 0.2469
+    },
+    "Governing Law": {
+      "positive_contracts": 73,
+      "multi_span_contracts": 1,
+      "spans": 74,
+      "impossible_rate": 0.0988
+    },
+    "Insurance": {
+      "positive_contracts": 32,
+      "multi_span_contracts": 19,
+      "spans": 111,
+      "impossible_rate": 0.6049
+    },
+    "Ip Ownership Assignment": {
+      "positive_contracts": 27,
+      "multi_span_contracts": 16,
+      "spans": 72,
+      "impossible_rate": 0.6667
+    },
+    "Irrevocable Or Perpetual License": {
+      "positive_contracts": 14,
+      "multi_span_contracts": 8,
+      "spans": 26,
+      "impossible_rate": 0.8272
+    },
+    "Joint Ip Ownership": {
+      "positive_contracts": 11,
+      "multi_span_contracts": 6,
+      "spans": 39,
+      "impossible_rate": 0.8642
+    },
+    "License Grant": {
+      "positive_contracts": 44,
+      "multi_span_contracts": 29,
+      "spans": 148,
+      "impossible_rate": 0.4568
+    },
+    "Liquidated Damages": {
+      "positive_contracts": 10,
+      "multi_span_contracts": 4,
+      "spans": 19,
+      "impossible_rate": 0.8765
+    },
+    "Minimum Commitment": {
+      "positive_contracts": 27,
+      "multi_span_contracts": 15,
+      "spans": 60,
+      "impossible_rate": 0.6667
+    },
+    "Most Favored Nation": {
+      "positive_contracts": 4,
+      "multi_span_contracts": 0,
+      "spans": 4,
+      "impossible_rate": 0.9506
+    },
+    "No-Solicit Of Customers": {
+      "positive_contracts": 7,
+      "multi_span_contracts": 4,
+      "spans": 12,
+      "impossible_rate": 0.9136
+    },
+    "No-Solicit Of Employees": {
+      "positive_contracts": 9,
+      "multi_span_contracts": 6,
+      "spans": 16,
+      "impossible_rate": 0.8889
+    },
+    "Non-Compete": {
+      "positive_contracts": 16,
+      "multi_span_contracts": 10,
+      "spans": 40,
+      "impossible_rate": 0.8025
+    },
+    "Non-Disparagement": {
+      "positive_contracts": 5,
+      "multi_span_contracts": 4,
+      "spans": 10,
+      "impossible_rate": 0.9383
+    },
+    "Non-Transferable License": {
+      "positive_contracts": 21,
+      "multi_span_contracts": 12,
+      "spans": 40,
+      "impossible_rate": 0.7407
+    },
+    "Notice Period To Terminate Renewal": {
+      "positive_contracts": 19,
+      "multi_span_contracts": 2,
+      "spans": 21,
+      "impossible_rate": 0.7654
+    },
+    "Parties": {
+      "positive_contracts": 80,
+      "multi_span_contracts": 80,
+      "spans": 393,
+      "impossible_rate": 0.0123
+    },
+    "Post-Termination Services": {
+      "positive_contracts": 36,
+      "multi_span_contracts": 19,
+      "spans": 103,
+      "impossible_rate": 0.5556
+    },
+    "Price Restrictions": {
+      "positive_contracts": 5,
+      "multi_span_contracts": 1,
+      "spans": 7,
+      "impossible_rate": 0.9383
+    },
+    "Renewal Term": {
+      "positive_contracts": 26,
+      "multi_span_contracts": 2,
+      "spans": 28,
+      "impossible_rate": 0.679
+    },
+    "Revenue/Profit Sharing": {
+      "positive_contracts": 36,
+      "multi_span_contracts": 19,
+      "spans": 96,
+      "impossible_rate": 0.5556
+    },
+    "Rofr/Rofo/Rofn": {
+      "positive_contracts": 14,
+      "multi_span_contracts": 10,
+      "spans": 65,
+      "impossible_rate": 0.8272
+    },
+    "Source Code Escrow": {
+      "positive_contracts": 2,
+      "multi_span_contracts": 2,
+      "spans": 17,
+      "impossible_rate": 0.9753
+    },
+    "Termination For Convenience": {
+      "positive_contracts": 30,
+      "multi_span_contracts": 8,
+      "spans": 41,
+      "impossible_rate": 0.6296
+    },
+    "Third Party Beneficiary": {
+      "positive_contracts": 5,
+      "multi_span_contracts": 0,
+      "spans": 5,
+      "impossible_rate": 0.9383
+    },
+    "Uncapped Liability": {
+      "positive_contracts": 23,
+      "multi_span_contracts": 8,
+      "spans": 32,
+      "impossible_rate": 0.716
+    },
+    "Unlimited/All-You-Can-Eat-License": {
+      "positive_contracts": 3,
+      "multi_span_contracts": 1,
+      "spans": 4,
+      "impossible_rate": 0.963
+    },
+    "Volume Restriction": {
+      "positive_contracts": 13,
+      "multi_span_contracts": 7,
+      "spans": 38,
+      "impossible_rate": 0.8395
+    },
+    "Warranty Duration": {
+      "positive_contracts": 15,
+      "multi_span_contracts": 9,
+      "spans": 38,
+      "impossible_rate": 0.8148
+    }
+  },
+  "support_test": {
+    "Affiliate License-Licensee": {
+      "positive_contracts": 12,
+      "multi_span_contracts": 6,
+      "spans": 27,
+      "impossible_rate": 0.8824
+    },
+    "Affiliate License-Licensor": {
+      "positive_contracts": 6,
+      "multi_span_contracts": 4,
+      "spans": 20,
+      "impossible_rate": 0.9412
+    },
+    "Agreement Date": {
+      "positive_contracts": 93,
+      "multi_span_contracts": 0,
+      "spans": 93,
+      "impossible_rate": 0.0882
+    },
+    "Anti-Assignment": {
+      "positive_contracts": 72,
+      "multi_span_contracts": 28,
+      "spans": 137,
+      "impossible_rate": 0.2941
+    },
+    "Audit Rights": {
+      "positive_contracts": 38,
+      "multi_span_contracts": 24,
+      "spans": 105,
+      "impossible_rate": 0.6275
+    },
+    "Cap On Liability": {
+      "positive_contracts": 44,
+      "multi_span_contracts": 28,
+      "spans": 118,
+      "impossible_rate": 0.5686
+    },
+    "Change Of Control": {
+      "positive_contracts": 26,
+      "multi_span_contracts": 15,
+      "spans": 62,
+      "impossible_rate": 0.7451
+    },
+    "Competitive Restriction Exception": {
+      "positive_contracts": 16,
+      "multi_span_contracts": 8,
+      "spans": 27,
+      "impossible_rate": 0.8431
+    },
+    "Covenant Not To Sue": {
+      "positive_contracts": 24,
+      "multi_span_contracts": 10,
+      "spans": 44,
+      "impossible_rate": 0.7647
+    },
+    "Document Name": {
+      "positive_contracts": 102,
+      "multi_span_contracts": 0,
+      "spans": 102,
+      "impossible_rate": 0.0
+    },
+    "Effective Date": {
+      "positive_contracts": 70,
+      "multi_span_contracts": 14,
+      "spans": 84,
+      "impossible_rate": 0.3137
+    },
+    "Exclusivity": {
+      "positive_contracts": 33,
+      "multi_span_contracts": 21,
+      "spans": 78,
+      "impossible_rate": 0.6765
+    },
+    "Expiration Date": {
+      "positive_contracts": 78,
+      "multi_span_contracts": 5,
+      "spans": 83,
+      "impossible_rate": 0.2353
+    },
+    "Governing Law": {
+      "positive_contracts": 83,
+      "multi_span_contracts": 5,
+      "spans": 90,
+      "impossible_rate": 0.1863
+    },
+    "Insurance": {
+      "positive_contracts": 32,
+      "multi_span_contracts": 21,
+      "spans": 117,
+      "impossible_rate": 0.6863
+    },
+    "Ip Ownership Assignment": {
+      "positive_contracts": 23,
+      "multi_span_contracts": 15,
+      "spans": 61,
+      "impossible_rate": 0.7745
+    },
+    "Irrevocable Or Perpetual License": {
+      "positive_contracts": 13,
+      "multi_span_contracts": 4,
+      "spans": 23,
+      "impossible_rate": 0.8725
+    },
+    "Joint Ip Ownership": {
+      "positive_contracts": 7,
+      "multi_span_contracts": 4,
+      "spans": 14,
+      "impossible_rate": 0.9314
+    },
+    "License Grant": {
+      "positive_contracts": 50,
+      "multi_span_contracts": 30,
+      "spans": 135,
+      "impossible_rate": 0.5098
+    },
+    "Liquidated Damages": {
+      "positive_contracts": 14,
+      "multi_span_contracts": 5,
+      "spans": 23,
+      "impossible_rate": 0.8627
+    },
+    "Minimum Commitment": {
+      "positive_contracts": 32,
+      "multi_span_contracts": 20,
+      "spans": 88,
+      "impossible_rate": 0.6863
+    },
+    "Most Favored Nation": {
+      "positive_contracts": 3,
+      "multi_span_contracts": 0,
+      "spans": 3,
+      "impossible_rate": 0.9706
+    },
+    "No-Solicit Of Customers": {
+      "positive_contracts": 7,
+      "multi_span_contracts": 4,
+      "spans": 15,
+      "impossible_rate": 0.9314
+    },
+    "No-Solicit Of Employees": {
+      "positive_contracts": 10,
+      "multi_span_contracts": 4,
+      "spans": 18,
+      "impossible_rate": 0.902
+    },
+    "Non-Compete": {
+      "positive_contracts": 23,
+      "multi_span_contracts": 12,
+      "spans": 59,
+      "impossible_rate": 0.7745
+    },
+    "Non-Disparagement": {
+      "positive_contracts": 7,
+      "multi_span_contracts": 4,
+      "spans": 12,
+      "impossible_rate": 0.9314
+    },
+    "Non-Transferable License": {
+      "positive_contracts": 22,
+      "multi_span_contracts": 8,
+      "spans": 43,
+      "impossible_rate": 0.7843
+    },
+    "Notice Period To Terminate Renewal": {
+      "positive_contracts": 16,
+      "multi_span_contracts": 2,
+      "spans": 18,
+      "impossible_rate": 0.8431
+    },
+    "Parties": {
+      "positive_contracts": 102,
+      "multi_span_contracts": 101,
+      "spans": 543,
+      "impossible_rate": 0.0
+    },
+    "Post-Termination Services": {
+      "positive_contracts": 29,
+      "multi_span_contracts": 15,
+      "spans": 82,
+      "impossible_rate": 0.7157
+    },
+    "Price Restrictions": {
+      "positive_contracts": 0,
+      "multi_span_contracts": 0,
+      "spans": 0,
+      "impossible_rate": 1.0
+    },
+    "Renewal Term": {
+      "positive_contracts": 26,
+      "multi_span_contracts": 3,
+      "spans": 31,
+      "impossible_rate": 0.7451
+    },
+    "Revenue/Profit Sharing": {
+      "positive_contracts": 35,
+      "multi_span_contracts": 22,
+      "spans": 87,
+      "impossible_rate": 0.6569
+    },
+    "Rofr/Rofo/Rofn": {
+      "positive_contracts": 17,
+      "multi_span_contracts": 12,
+      "spans": 68,
+      "impossible_rate": 0.8333
+    },
+    "Source Code Escrow": {
+      "positive_contracts": 1,
+      "multi_span_contracts": 1,
+      "spans": 5,
+      "impossible_rate": 0.9902
+    },
+    "Termination For Convenience": {
+      "positive_contracts": 29,
+      "multi_span_contracts": 9,
+      "spans": 41,
+      "impossible_rate": 0.7157
+    },
+    "Third Party Beneficiary": {
+      "positive_contracts": 6,
+      "multi_span_contracts": 2,
+      "spans": 11,
+      "impossible_rate": 0.9412
+    },
+    "Uncapped Liability": {
+      "positive_contracts": 13,
+      "multi_span_contracts": 2,
+      "spans": 16,
+      "impossible_rate": 0.8725
+    },
+    "Unlimited/All-You-Can-Eat-License": {
+      "positive_contracts": 3,
+      "multi_span_contracts": 1,
+      "spans": 6,
+      "impossible_rate": 0.9706
+    },
+    "Volume Restriction": {
+      "positive_contracts": 17,
+      "multi_span_contracts": 10,
+      "spans": 35,
+      "impossible_rate": 0.8333
+    },
+    "Warranty Duration": {
+      "positive_contracts": 10,
+      "multi_span_contracts": 3,
+      "spans": 19,
+      "impossible_rate": 0.902
+    }
+  },
+  "support_combined": {
+    "Affiliate License-Licensee": {
+      "positive_contracts": 59,
+      "multi_span_contracts": 26,
+      "spans": 115,
+      "impossible_rate": 0.8843
+    },
+    "Affiliate License-Licensor": {
+      "positive_contracts": 23,
+      "multi_span_contracts": 15,
+      "spans": 69,
+      "impossible_rate": 0.9549
+    },
+    "Agreement Date": {
+      "positive_contracts": 470,
+      "multi_span_contracts": 6,
+      "spans": 476,
+      "impossible_rate": 0.0784
+    },
+    "Anti-Assignment": {
+      "positive_contracts": 374,
+      "multi_span_contracts": 158,
+      "spans": 654,
+      "impossible_rate": 0.2667
+    },
+    "Audit Rights": {
+      "positive_contracts": 214,
+      "multi_span_contracts": 136,
+      "spans": 643,
+      "impossible_rate": 0.5804
+    },
+    "Cap On Liability": {
+      "positive_contracts": 275,
+      "multi_span_contracts": 161,
+      "spans": 672,
+      "impossible_rate": 0.4608
+    },
+    "Change Of Control": {
+      "positive_contracts": 121,
+      "multi_span_contracts": 72,
+      "spans": 253,
+      "impossible_rate": 0.7627
+    },
+    "Competitive Restriction Exception": {
+      "positive_contracts": 76,
+      "multi_span_contracts": 30,
+      "spans": 125,
+      "impossible_rate": 0.851
+    },
+    "Covenant Not To Sue": {
+      "positive_contracts": 100,
+      "multi_span_contracts": 42,
+      "spans": 173,
+      "impossible_rate": 0.8039
+    },
+    "Document Name": {
+      "positive_contracts": 510,
+      "multi_span_contracts": 11,
+      "spans": 521,
+      "impossible_rate": 0.0
+    },
+    "Effective Date": {
+      "positive_contracts": 390,
+      "multi_span_contracts": 54,
+      "spans": 447,
+      "impossible_rate": 0.2353
+    },
+    "Exclusivity": {
+      "positive_contracts": 180,
+      "multi_span_contracts": 104,
+      "spans": 410,
+      "impossible_rate": 0.6471
+    },
+    "Expiration Date": {
+      "positive_contracts": 413,
+      "multi_span_contracts": 45,
+      "spans": 467,
+      "impossible_rate": 0.1902
+    },
+    "Governing Law": {
+      "positive_contracts": 437,
+      "multi_span_contracts": 25,
+      "spans": 464,
+      "impossible_rate": 0.1431
+    },
+    "Insurance": {
+      "positive_contracts": 166,
+      "multi_span_contracts": 115,
+      "spans": 560,
+      "impossible_rate": 0.6745
+    },
+    "Ip Ownership Assignment": {
+      "positive_contracts": 124,
+      "multi_span_contracts": 79,
+      "spans": 318,
+      "impossible_rate": 0.7569
+    },
+    "Irrevocable Or Perpetual License": {
+      "positive_contracts": 70,
+      "multi_span_contracts": 36,
+      "spans": 165,
+      "impossible_rate": 0.8627
+    },
+    "Joint Ip Ownership": {
+      "positive_contracts": 46,
+      "multi_span_contracts": 21,
+      "spans": 115,
+      "impossible_rate": 0.9098
+    },
+    "License Grant": {
+      "positive_contracts": 255,
+      "multi_span_contracts": 164,
+      "spans": 777,
+      "impossible_rate": 0.5
+    },
+    "Liquidated Damages": {
+      "positive_contracts": 61,
+      "multi_span_contracts": 27,
+      "spans": 121,
+      "impossible_rate": 0.8804
+    },
+    "Minimum Commitment": {
+      "positive_contracts": 165,
+      "multi_span_contracts": 98,
+      "spans": 424,
+      "impossible_rate": 0.6765
+    },
+    "Most Favored Nation": {
+      "positive_contracts": 28,
+      "multi_span_contracts": 7,
+      "spans": 38,
+      "impossible_rate": 0.9451
+    },
+    "No-Solicit Of Customers": {
+      "positive_contracts": 34,
+      "multi_span_contracts": 17,
+      "spans": 58,
+      "impossible_rate": 0.9333
+    },
+    "No-Solicit Of Employees": {
+      "positive_contracts": 59,
+      "multi_span_contracts": 23,
+      "spans": 91,
+      "impossible_rate": 0.8843
+    },
+    "Non-Compete": {
+      "positive_contracts": 119,
+      "multi_span_contracts": 61,
+      "spans": 259,
+      "impossible_rate": 0.7667
+    },
+    "Non-Disparagement": {
+      "positive_contracts": 38,
+      "multi_span_contracts": 22,
+      "spans": 65,
+      "impossible_rate": 0.9255
+    },
+    "Non-Transferable License": {
+      "positive_contracts": 138,
+      "multi_span_contracts": 68,
+      "spans": 298,
+      "impossible_rate": 0.7294
+    },
+    "Notice Period To Terminate Renewal": {
+      "positive_contracts": 111,
+      "multi_span_contracts": 10,
+      "spans": 122,
+      "impossible_rate": 0.7824
+    },
+    "Parties": {
+      "positive_contracts": 509,
+      "multi_span_contracts": 508,
+      "spans": 2554,
+      "impossible_rate": 0.002
+    },
+    "Post-Termination Services": {
+      "positive_contracts": 182,
+      "multi_span_contracts": 91,
+      "spans": 450,
+      "impossible_rate": 0.6431
+    },
+    "Price Restrictions": {
+      "positive_contracts": 15,
+      "multi_span_contracts": 5,
+      "spans": 27,
+      "impossible_rate": 0.9706
+    },
+    "Renewal Term": {
+      "positive_contracts": 176,
+      "multi_span_contracts": 25,
+      "spans": 210,
+      "impossible_rate": 0.6549
+    },
+    "Revenue/Profit Sharing": {
+      "positive_contracts": 166,
+      "multi_span_contracts": 98,
+      "spans": 418,
+      "impossible_rate": 0.6745
+    },
+    "Rofr/Rofo/Rofn": {
+      "positive_contracts": 85,
+      "multi_span_contracts": 62,
+      "spans": 367,
+      "impossible_rate": 0.8333
+    },
+    "Source Code Escrow": {
+      "positive_contracts": 13,
+      "multi_span_contracts": 11,
+      "spans": 66,
+      "impossible_rate": 0.9745
+    },
+    "Termination For Convenience": {
+      "positive_contracts": 183,
+      "multi_span_contracts": 50,
+      "spans": 246,
+      "impossible_rate": 0.6412
+    },
+    "Third Party Beneficiary": {
+      "positive_contracts": 32,
+      "multi_span_contracts": 4,
+      "spans": 39,
+      "impossible_rate": 0.9373
+    },
+    "Uncapped Liability": {
+      "positive_contracts": 111,
+      "multi_span_contracts": 36,
+      "spans": 167,
+      "impossible_rate": 0.7824
+    },
+    "Unlimited/All-You-Can-Eat-License": {
+      "positive_contracts": 17,
+      "multi_span_contracts": 6,
+      "spans": 32,
+      "impossible_rate": 0.9667
+    },
+    "Volume Restriction": {
+      "positive_contracts": 82,
+      "multi_span_contracts": 39,
+      "spans": 171,
+      "impossible_rate": 0.8392
+    },
+    "Warranty Duration": {
+      "positive_contracts": 75,
+      "multi_span_contracts": 37,
+      "spans": 176,
+      "impossible_rate": 0.8529
+    }
+  },
+  "characters": {
+    "min": 645,
+    "median": 33143,
+    "max": 338211
+  },
+  "tokens": {
+    "tokenizer": {
+      "model": "microsoft/deberta-v3-small",
+      "revision": "a36c739020e01763fe789b4b85e2df55d6180012"
+    },
+    "contracts": 510,
+    "contract_tokens_min_median_max": [
+      162,
+      6447,
+      77251
+    ],
+    "contracts_over_length": {
+      "256": 0.9941,
+      "320": 0.9863,
+      "384": 0.9784,
+      "512": 0.9667
+    },
+    "approx_windows_total_at_320_overlap_64": 20985,
+    "gold_spans": 13809,
+    "gold_span_tokens_median_p95_max": [
+      38,
+      152,
+      1158
+    ],
+    "gold_spans_over": {
+      "256": 168,
+      "320": 91,
+      "384": 40,
+      "512": 8
+    }
+  },
+  "A10_pdf_txt": {
+    "txt_files": 200,
+    "txt_titles_matching_json": 200,
+    "txt_exact_equal_to_json": 200,
+    "pdf": {
+      "pdf_files": 510,
+      "pdf_stems_matching_json": 506,
+      "json_titles_without_pdf": [
+        "ELECTRAMECCANICA VEHICLES CORP. - Manufacturing Agreement",
+        "HarpoonTherapeuticsInc_20200312_10-K_EX-10.18_12051356_EX-10.18_Development Agreement",
+        "NETGEAR,INC_04_21_2003-EX-10.16-AMENDMENT TO THE DISTRIBUTOR AGREEMENT BETWEEN INGRAM MICRO AND NETGEAR",
+        "Principal Life Insurance Company - Broker Dealer Marketing and Servicing Agreement"
+      ],
+      "pdf_equal_after_whitespace": 7,
+      "pdf_equal_after_typography_fold": 13,
+      "ctx_8gram_coverage_min_median_max": [
+        0.1295,
+        0.9864,
+        1.0
+      ],
+      "pdftotext_failures": [],
+      "n_pdftotext_failures": 0
+    }
+  },
+  "file_counts": {
+    "contract_pdfs": 510,
+    "contract_txts": 200,
+    "label_group_xlsx": 28,
+    "master_clauses_csv_rows_incl_header": 511
+  },
+  "checks": {
+    "A1": {
+      "status": "PASS",
+      "detail": "4 files parse, version aok_v1.0, SHA-256 matches pin"
+    },
+    "A2": {
+      "status": "PASS",
+      "detail": "offset mismatches: 0 of 27646 spans across the three distinct JSON files (the GitHub combined copy is byte-identical and was checked as well)"
+    },
+    "A3": {
+      "status": "PASS",
+      "detail": "train 16728/16728 and test 4182/4182 (title, category) groups identical to combined, including no-answer groups"
+    },
+    "A4": {
+      "status": "PASS",
+      "detail": "train∩test titles = 0; validation∩test = 0"
+    },
+    "A5": {
+      "status": "DECIDED D1 (kept, documented)",
+      "detail": "cross-split pairs >= 0.5: 1; see section 9 of PLAN.md. Top: ('IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement', 'IdeanomicsInc_20160330_10-K_EX-10.26_9512211_EX-10.26_Content License Agreement', 0.7109)"
+    },
+    "A6": {
+      "status": "DECIDED D2 (merged)",
+      "detail": "train exact-duplicate clusters: 1 (merged into 1 contract); test: 0; combined: 1"
+    },
+    "A7": {
+      "status": "PASS",
+      "detail": "contract PDFs on disk: 510"
+    },
+    "A8": {
+      "status": "PASS",
+      "detail": "contract TXTs on disk: 200"
+    },
+    "A9": {
+      "status": "PASS",
+      "detail": "TXT exactly equal to JSON context: 200/200"
+    },
+    "A10": {
+      "status": "INFO (not a gate)",
+      "detail": "PDF stems matched 506; equal after whitespace 7, after typography fold 13; 8-gram coverage min/median/max [0.1295, 0.9864, 1.0]"
+    },
+    "A11": {
+      "status": "PASS",
+      "detail": "V0 test positive contracts: Governing Law 83, Expiration Date 78, Anti-Assignment 72"
+    },
+    "A12": {
+      "status": "PASS",
+      "detail": "V0 train: Governing Law 280, Expiration Date 273, Anti-Assignment 244; val: Governing Law 73, Expiration Date 61, Anti-Assignment 58"
+    },
+    "A13": {
+      "status": "PASS (reported)",
+      "detail": "multi-span rates in section 6 of the report"
+    },
+    "A14": {
+      "status": "PASS (reported)",
+      "detail": "impossible rates in section 6 of the report"
+    },
+    "A15": {
+      "status": "PASS (reported)",
+      "detail": "context chars min/median/max 645/33143/338211"
+    },
+    "A16": {
+      "status": "PASS (measured)",
+      "detail": "contracts over 320/384/512 tokens: 0.9863/0.9784/0.9667 (fraction)"
+    },
+    "A17": {
+      "status": "DECIDED D4(a) (count + exclude from extractive training)",
+      "detail": "gold spans over 384 wordpieces: 40 of 13809; over 320: 91"
+    },
+    "A18": {
+      "status": "PASS",
+      "detail": "label XLSX 28, PDF 510, TXT 200"
+    }
+  },
+  "gate1": "PASS",
+  "canonical_rows": {
+    "train_val": 16687,
+    "test": 4182,
+    "combined": 20910
+  },
+  "v1_proposed_support": {
+    "Cap On Liability": {
+      "positive_contracts": 181,
+      "multi_span_contracts": 106,
+      "spans": 441,
+      "impossible_rate": 0.4448,
+      "test": 44,
+      "val": 50
+    },
+    "Termination For Convenience": {
+      "positive_contracts": 123,
+      "multi_span_contracts": 33,
+      "spans": 163,
+      "impossible_rate": 0.6227,
+      "test": 29,
+      "val": 30
+    },
+    "Renewal Term": {
+      "positive_contracts": 124,
+      "multi_span_contracts": 20,
+      "spans": 151,
+      "impossible_rate": 0.6196,
+      "test": 26,
+      "val": 26
+    },
+    "Audit Rights": {
+      "positive_contracts": 134,
+      "multi_span_contracts": 85,
+      "spans": 404,
+      "impossible_rate": 0.589,
+      "test": 38,
+      "val": 42
+    },
+    "License Grant": {
+      "positive_contracts": 161,
+      "multi_span_contracts": 105,
+      "spans": 494,
+      "impossible_rate": 0.5061,
+      "test": 50,
+      "val": 44
+    }
+  }
+}

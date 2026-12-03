@@ -1,0 +1,92 @@
+"""Gate 7: local review app (decision-support prototype, not legal advice).
+
+  .venv/bin/python -I scripts/run_app.py            # then open http://127.0.0.1:8765
+Binds to 127.0.0.1 only. No contract text is written to disk or to the log.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from contractlens.app.pipeline import MAX_CHARS, Analyzer  # noqa: E402
+from contractlens.export.records import apply_review, to_csv  # noqa: E402
+from contractlens.io.loaders import V0  # noqa: E402
+
+PAGE_FILE = ROOT / "src/contractlens/app/static/index.html"
+ANALYZER: Analyzer | None = None
+LOCK = None
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, fmt, *a):  # never log bodies; method, path and status only
+        sys.stderr.write(f"{self.command} {self.path} {a[1] if len(a) > 1 else ''}\n")
+
+    def _send(self, code, body: bytes, ctype="application/json", extra=None):
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        if self.path == "/":
+            self._send(200, PAGE_FILE.read_bytes(), "text/html; charset=utf-8")  # re-read so page edits show on reload
+        elif self.path == "/api/info":
+            self._send(200, json.dumps({"categories": V0, "max_chars": MAX_CHARS,
+                                        "config_sha256": ANALYZER.cfg_hash}).encode())
+        else:
+            self._send(404, b'{"error":"not found"}')
+
+    def do_POST(self):
+        try:
+            n = int(self.headers.get("Content-Length", 0))
+            if n > 8_000_000:
+                raise ValueError("request too large")
+            body = json.loads(self.rfile.read(n))
+            if self.path == "/api/analyze":
+                with LOCK:
+                    rec = ANALYZER.analyze(body["text"], body.get("categories"), body.get("label") or "pasted text")
+                self._send(200, json.dumps(rec).encode())
+            elif self.path == "/api/export":
+                rec = apply_review(body["record"], body["review"], body["text"])
+                rec.pop("warnings", None)
+                if body.get("format") == "csv":
+                    self._send(200, to_csv(rec).encode(), "text/csv; charset=utf-8",
+                               {"Content-Disposition": 'attachment; filename="contractlens_review.csv"'})
+                else:
+                    self._send(200, json.dumps(rec, indent=2).encode(), "application/json",
+                               {"Content-Disposition": 'attachment; filename="contractlens_review.json"'})
+            else:
+                self._send(404, b'{"error":"not found"}')
+        except (ValueError, KeyError, json.JSONDecodeError) as e:
+            self._send(400, json.dumps({"error": str(e)}).encode())
+        except Exception as e:  # noqa: BLE001
+            self._send(500, json.dumps({"error": f"{type(e).__name__}: {e}"}).encode())
+
+
+def main():
+    global ANALYZER, LOCK
+    import threading
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--cpu", action="store_true")
+    ap.add_argument("--config", default=None, help="frozen config (default: configs/final_config_v2.json)")
+    a = ap.parse_args()
+    LOCK = threading.Lock()
+    print("loading model (checks the config and checkpoint hashes)...", flush=True)
+    ANALYZER = Analyzer(device="cpu" if a.cpu else None, config_path=a.config)
+    print(f"ready on http://127.0.0.1:{a.port}  (device {ANALYZER.dev})", flush=True)
+    ThreadingHTTPServer(("127.0.0.1", a.port), Handler).serve_forever()
+
+
+if __name__ == "__main__":
+    main()

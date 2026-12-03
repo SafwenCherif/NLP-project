@@ -1,0 +1,26 @@
+{
+  "note": "fitted on validation only; display-only; in-sample metrics are optimistic",
+  "per_category": {
+    "Governing Law": {
+      "tau": -2.553359881043434,
+      "slope_a": 1.76,
+      "logloss": 0.0,
+      "brier": 0.0,
+      "ece_5bins": 0.0
+    },
+    "Expiration Date": {
+      "tau": -0.20353186130523682,
+      "slope_a": 0.2,
+      "logloss": 0.2541,
+      "brier": 0.0708,
+      "ece_5bins": 0.0391
+    },
+    "Anti-Assignment": {
+      "tau": 6.2900389432907104,
+      "slope_a": 0.66,
+      "logloss": 0.0489,
+      "brier": 0.0124,
+      "ece_5bins": 0.016
+    }
+  }
+}

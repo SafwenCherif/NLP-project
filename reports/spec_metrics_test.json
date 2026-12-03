@@ -1,0 +1,177 @@
+{
+  "split": "test",
+  "system": "v2 frozen (configs/final_config_v2.json)",
+  "n_contracts": 102,
+  "bm25_recall_at_k": {
+    "Governing Law": {
+      "positive_contracts": 83,
+      "1": {
+        "recall_full": 0.6265,
+        "recall_overlap": 0.6386
+      },
+      "3": {
+        "recall_full": 0.759,
+        "recall_overlap": 0.7831
+      },
+      "5": {
+        "recall_full": 0.8916,
+        "recall_overlap": 0.9518
+      },
+      "10": {
+        "recall_full": 0.9277,
+        "recall_overlap": 0.9518
+      },
+      "20": {
+        "recall_full": 0.9518,
+        "recall_overlap": 0.9639
+      },
+      "40": {
+        "recall_full": 0.9639,
+        "recall_overlap": 0.9759
+      },
+      "80": {
+        "recall_full": 1.0,
+        "recall_overlap": 1.0
+      },
+      "160": {
+        "recall_full": 1.0,
+        "recall_overlap": 1.0
+      }
+    },
+    "Expiration Date": {
+      "positive_contracts": 78,
+      "1": {
+        "recall_full": 0.4103,
+        "recall_overlap": 0.4615
+      },
+      "3": {
+        "recall_full": 0.6667,
+        "recall_overlap": 0.7051
+      },
+      "5": {
+        "recall_full": 0.7821,
+        "recall_overlap": 0.7949
+      },
+      "10": {
+        "recall_full": 0.8974,
+        "recall_overlap": 0.8974
+      },
+      "20": {
+        "recall_full": 0.9615,
+        "recall_overlap": 0.9744
+      },
+      "40": {
+        "recall_full": 0.9615,
+        "recall_overlap": 0.9744
+      },
+      "80": {
+        "recall_full": 0.9872,
+        "recall_overlap": 0.9872
+      },
+      "160": {
+        "recall_full": 1.0,
+        "recall_overlap": 1.0
+      }
+    },
+    "Anti-Assignment": {
+      "positive_contracts": 72,
+      "1": {
+        "recall_full": 0.5278,
+        "recall_overlap": 0.5833
+      },
+      "3": {
+        "recall_full": 0.7917,
+        "recall_overlap": 0.8194
+      },
+      "5": {
+        "recall_full": 0.8472,
+        "recall_overlap": 0.875
+      },
+      "10": {
+        "recall_full": 0.9028,
+        "recall_overlap": 0.9306
+      },
+      "20": {
+        "recall_full": 0.9583,
+        "recall_overlap": 0.9861
+      },
+      "40": {
+        "recall_full": 0.9722,
+        "recall_overlap": 1.0
+      },
+      "80": {
+        "recall_full": 0.9722,
+        "recall_overlap": 1.0
+      },
+      "160": {
+        "recall_full": 0.9722,
+        "recall_overlap": 1.0
+      }
+    }
+  },
+  "bm25_recall_at_frozen_k": {
+    "Governing Law": 1.0,
+    "Expiration Date": 0.9872,
+    "Anti-Assignment": 0.9722
+  },
+  "output_integrity": {
+    "records": 102,
+    "valid_record_rate": 1.0,
+    "validation_errors": [],
+    "evidence_substring_rate": 1.0,
+    "duplicate_span_rate": 0.0,
+    "abstention_rate": 0.0588,
+    "findings": 306
+  },
+  "risk_coverage": {
+    "pooled": {
+      "n": 306,
+      "overall_error_rate": 0.0392,
+      "risk_at_coverage": {
+        "1.0": 0.0392,
+        "0.9": 0.0182,
+        "0.8": 0.0204,
+        "0.7": 0.0187,
+        "0.5": 0.0131
+      },
+      "AURC": 0.0198
+    },
+    "Governing Law": {
+      "n": 102,
+      "overall_error_rate": 0.0196,
+      "risk_at_coverage": {
+        "1.0": 0.0196,
+        "0.9": 0.0,
+        "0.8": 0.0,
+        "0.7": 0.0,
+        "0.5": 0.0
+      },
+      "AURC": 0.001
+    },
+    "Expiration Date": {
+      "n": 102,
+      "overall_error_rate": 0.0588,
+      "risk_at_coverage": {
+        "1.0": 0.0588,
+        "0.9": 0.0217,
+        "0.8": 0.0122,
+        "0.7": 0.0141,
+        "0.5": 0.0196
+      },
+      "AURC": 0.0283
+    },
+    "Anti-Assignment": {
+      "n": 102,
+      "overall_error_rate": 0.0392,
+      "risk_at_coverage": {
+        "1.0": 0.0392,
+        "0.9": 0.0109,
+        "0.8": 0.0122,
+        "0.7": 0.0141,
+        "0.5": 0.0196
+      },
+      "AURC": 0.0229
+    },
+    "note": "error = hard presence decision (best margin >= tau) differs from gold; confidence = |margin - tau|; a flat AURC equal to the overall error would mean confidence carries no information"
+  }
+}

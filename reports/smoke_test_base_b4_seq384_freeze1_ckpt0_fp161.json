@@ -1,0 +1,49 @@
+{
+  "config": "base_b4_seq384_freeze1_ckpt0_fp161",
+  "hub_id": "microsoft/deberta-v3-base",
+  "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "gpu_total_mib": 3771,
+  "batch": 4,
+  "seq_len_padded": 384,
+  "steps_requested": 3,
+  "lr": 3e-05,
+  "freeze_word_embeddings": true,
+  "gradient_checkpointing": false,
+  "fp16_autocast": true,
+  "seed": 42,
+  "torch": "2.15.0+cu132",
+  "transformers": "5.25.1",
+  "status": "ok",
+  "loaded_param_dtype": "torch.float32",
+  "params_total": 183833090,
+  "params_word_embeddings": 98380800,
+  "params_trainable": 85452290,
+  "weights_fp32_mib": 701,
+  "alignment_on_train_V0_examples": {
+    "positive_spans": 1010,
+    "aligned_exact": 5,
+    "aligned_loose": 1001,
+    "misaligned": 4,
+    "chunks_dropped_all_misaligned": 3,
+    "gold_not_in_any_chunk": 21
+  },
+  "examples_in_batches": {
+    "positive": 6,
+    "no_answer": 6
+  },
+  "losses": [
+    6.38671875,
+    6.31103515625,
+    6.5068359375
+  ],
+  "all_losses_finite": true,
+  "step_seconds": [
+    0.81,
+    0.359,
+    0.358
+  ],
+  "peak_allocated_mib": 2748,
+  "peak_reserved_mib": 2788,
+  "headroom_vs_4096_mib": 983
+}

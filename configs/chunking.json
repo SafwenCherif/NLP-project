@@ -1,0 +1,166 @@
+{
+  "chosen_window": 256,
+  "overlap": 64,
+  "candidates_tested": [
+    256
+  ],
+  "candidates_excluded_by_budget": [
+    320,
+    384
+  ],
+  "max_question_tokens": 102,
+  "reader_max_seq_len": 384,
+  "reader_chunk_budget": 279,
+  "selection_rule": "maximise fully-contained gold-span rate on VALIDATION; ties -> shorter window",
+  "invariant_failures": {
+    "text_slices": 0,
+    "coverage_gaps": 0
+  },
+  "results": {
+    "256": {
+      "window": 256,
+      "overlap": 64,
+      "n_chunks": 32383,
+      "chunks_per_contract_min_median_max": [
+        1,
+        39,
+        473
+      ],
+      "coverage": {
+        "train": {
+          "spans": 8799,
+          "fully": 8346,
+          "overlap_only": 453,
+          "none": 0,
+          "fully_rate": 0.9485
+        },
+        "all": {
+          "spans": 13809,
+          "fully": 13054,
+          "overlap_only": 755,
+          "none": 0,
+          "fully_rate": 0.9453
+        },
+        "val": {
+          "spans": 2367,
+          "fully": 2212,
+          "overlap_only": 155,
+          "none": 0,
+          "fully_rate": 0.9345
+        },
+        "test": {
+          "spans": 2643,
+          "fully": 2496,
+          "overlap_only": 147,
+          "none": 0,
+          "fully_rate": 0.9444
+        }
+      },
+      "v0_fully_rate": {
+        "train": 0.9796,
+        "val": 0.9835,
+        "test": 0.9839
+      },
+      "within_reader_budget": true
+    },
+    "320": {
+      "window": 320,
+      "overlap": 64,
+      "n_chunks": 24236,
+      "chunks_per_contract_min_median_max": [
+        1,
+        29,
+        347
+      ],
+      "coverage": {
+        "train": {
+          "spans": 8799,
+          "fully": 8494,
+          "overlap_only": 305,
+          "none": 0,
+          "fully_rate": 0.9653
+        },
+        "all": {
+          "spans": 13809,
+          "fully": 13288,
+          "overlap_only": 521,
+          "none": 0,
+          "fully_rate": 0.9623
+        },
+        "val": {
+          "spans": 2367,
+          "fully": 2248,
+          "overlap_only": 119,
+          "none": 0,
+          "fully_rate": 0.9497
+        },
+        "test": {
+          "spans": 2643,
+          "fully": 2546,
+          "overlap_only": 97,
+          "none": 0,
+          "fully_rate": 0.9633
+        }
+      },
+      "v0_fully_rate": {
+        "train": 0.9903,
+        "val": 0.9752,
+        "test": 0.9903
+      },
+      "within_reader_budget": false
+    },
+    "384": {
+      "window": 384,
+      "overlap": 64,
+      "n_chunks": 19270,
+      "chunks_per_contract_min_median_max": [
+        1,
+        23,
+        280
+      ],
+      "coverage": {
+        "train": {
+          "spans": 8799,
+          "fully": 8549,
+          "overlap_only": 250,
+          "none": 0,
+          "fully_rate": 0.9716
+        },
+        "all": {
+          "spans": 13809,
+          "fully": 13408,
+          "overlap_only": 401,
+          "none": 0,
+          "fully_rate": 0.971
+        },
+        "val": {
+          "spans": 2367,
+          "fully": 2299,
+          "overlap_only": 68,
+          "none": 0,
+          "fully_rate": 0.9713
+        },
+        "test": {
+          "spans": 2643,
+          "fully": 2560,
+          "overlap_only": 83,
+          "none": 0,
+          "fully_rate": 0.9686
+        }
+      },
+      "v0_fully_rate": {
+        "train": 0.9884,
+        "val": 0.9793,
+        "test": 0.9903
+      },
+      "within_reader_budget": false
+    }
+  },
+  "tokenizer": {
+    "hub_id": "microsoft/deberta-v3-small",
+    "revision": "a36c739020e01763fe789b4b85e2df55d6180012",
+    "revision_source": "huggingface_hub model_info, checked 2026-12-02",
+    "licence": "MIT (verify on the model card at the pinned revision before the report)",
+    "tokenizer_loaded_and_tested": true
+  }
+}

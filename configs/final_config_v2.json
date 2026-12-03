@@ -1,0 +1,113 @@
+{
+  "status": "v2 FROZEN on validation (post-hoc hardening after the first test run; see progress/3_progress_gate8_hardening.md)",
+  "supersedes": {
+    "config": "configs/final_config.json",
+    "config_sha256": "5e290a1cdc3db0366089b1e55a82ce7ff1d5b86e6a5039f8213c9bfff4f93821"
+  },
+  "system": "BM25 top-k chunk retrieval per category, then extractive reader on each chunk, global span merge, present / absent / uncertain decision (logit-averaging ensemble of 3 seeds)",
+  "categories": [
+    "Governing Law",
+    "Expiration Date",
+    "Anti-Assignment"
+  ],
+  "reader": {
+    "hub_id": "microsoft/deberta-v3-base",
+    "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+    "checkpoints": [
+      {
+        "path": "checkpoints/base_seed42_e3/epoch3.pt",
+        "sha256": "4bcb57a8fe8191be6d14d3d24e769cf6515c57d945799dd7b7bf36750176bbd3",
+        "seed": 42
+      },
+      {
+        "path": "checkpoints/base_seed43_e3/epoch3.pt",
+        "sha256": "de57efbb389d428635dc49c28fb12dad78bf1e79bf3d43c3cfd7b13b492672a1",
+        "seed": 43
+      },
+      {
+        "path": "checkpoints/base_seed44_e3/epoch3.pt",
+        "sha256": "66dd4de44028f90383971dbb3ac2b73b43da92cfb2f867fcdc73cccfa0ae76a1",
+        "seed": 44
+      }
+    ],
+    "ensemble": "average of start and end logits over the checkpoints",
+    "freeze_word_embeddings": true,
+    "max_seq_len": 384,
+    "precision": "fp16 autocast, fp32 master weights"
+  },
+  "training": {
+    "epochs": 3,
+    "batch": 2,
+    "accum": 8,
+    "lr": 3e-05,
+    "wd": 0.01,
+    "warmup": 0.1,
+    "neg_ratio": 3,
+    "seed": 42,
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "training_gpu": {
+    "name": "NVIDIA GeForce RTX 2050",
+    "peak_allocated_mib_per_run": 2613,
+    "seconds_per_run": [
+      1047,
+      1047,
+      1046
+    ]
+  },
+  "chunking": 256,
+  "chunk_overlap": 64,
+  "retrieval": {
+    "method": "BM25 (k1=1.5, b=0.75), IDF from train chunks, query = exact CUAD question",
+    "k_per_category": {
+      "Governing Law": 80,
+      "Expiration Date": 80,
+      "Anti-Assignment": 160
+    }
+  },
+  "decoding": {
+    "n_best_per_chunk_cached": 5,
+    "max_answer_tokens": 160,
+    "merge_overlap_fraction_of_shorter": 0.5,
+    "tau_present_per_category": {
+      "Governing Law": -2.553359881043434,
+      "Expiration Date": -0.20353186130523682,
+      "Anti-Assignment": 6.2900389432907104
+    },
+    "tau_span_per_category": {
+      "Governing Law": 14.0,
+      "Expiration Date": 6.0,
+      "Anti-Assignment": 12.0
+    },
+    "spans_per_chunk_per_category": {
+      "Governing Law": 1,
+      "Expiration Date": 1,
+      "Anti-Assignment": 3
+    },
+    "score": "span margin = (start logit + end logit) - null (CLS) score of the same chunk"
+  },
+  "uncertain_band": {
+    "half_width_logits": 6.0,
+    "rule": "largest band with macro abstention <= 0.1 (review budget)",
+    "present_if": "best margin >= tau + band",
+    "absent_if": "best margin <= tau - band",
+    "else": "uncertain"
+  },
+  "calibration_file": "configs/calibration_v2.json",
+  "split_file_sha256": "bbf287935c3d1aff9eecf7b125e9951b4b89f7f381519181ed3afe5cf9cb2780",
+  "tuned_on": "validation only (81 contracts)",
+  "validation_cv5_estimate_of_the_tuning_procedure": {
+    "macro_presence_f1": 0.968,
+    "macro_span_f1": 0.8401,
+    "per_category_presence_f1": {
+      "Governing Law": 0.9931,
+      "Expiration Date": 0.928,
+      "Anti-Assignment": 0.9828
+    }
+  },
+  "config_sha256": "33540f1f2ded01c3f3dffcad0d20f2fdfa1c7f7f28238ea0a70bb540e48453ce"
+}

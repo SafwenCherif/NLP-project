@@ -6,6 +6,8 @@ Binds to 127.0.0.1 only. No contract text is written to disk or to the log.
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
 import json
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -16,6 +18,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from contractlens.app.pipeline import MAX_CHARS, Analyzer  # noqa: E402
 from contractlens.export.records import apply_review, to_csv  # noqa: E402
+from contractlens.ingest.pdf import PdfError, extract_pdf_text, pages_for  # noqa: E402
 from contractlens.io.loaders import V0  # noqa: E402
 
 PAGE_FILE = ROOT / "src/contractlens/app/static/index.html"
@@ -49,16 +52,36 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         try:
             n = int(self.headers.get("Content-Length", 0))
-            if n > 8_000_000:
+            if n > (42_000_000 if self.path == "/api/analyze_pdf" else 8_000_000):   # base64 of a 30 MB PDF
                 raise ValueError("request too large")
             body = json.loads(self.rfile.read(n))
             if self.path == "/api/analyze":
                 with LOCK:
                     rec = ANALYZER.analyze(body["text"], body.get("categories"), body.get("label") or "pasted text")
                 self._send(200, json.dumps(rec).encode())
+            elif self.path == "/api/analyze_pdf":
+                try:
+                    data = base64.b64decode(body["pdf_base64"], validate=True)
+                except (binascii.Error, TypeError) as e:
+                    raise ValueError("the PDF upload is not valid base64") from e
+                pdf = extract_pdf_text(data)
+                if not pdf.text.strip():
+                    raise PdfError(pdf.warnings[0] if pdf.warnings else "no text could be extracted")
+                with LOCK:
+                    rec = ANALYZER.analyze(pdf.text, body.get("categories"), body.get("label") or "uploaded PDF")
+                rec["warnings"] = pdf.warnings + rec.get("warnings", [])
+                rec["metadata"]["source"] = {"type": "pdf", "pages": pdf.n_pages, "page_starts": pdf.page_starts,
+                                             "extractor": "pdftotext -layout (poppler)", "quality": pdf.stats}
+                for f in rec["findings"]:
+                    f["evidence_pages"] = pages_for(f["evidence_spans"], pdf.page_starts)
+                self._send(200, json.dumps({"record": rec, "text": pdf.text}).encode())
             elif self.path == "/api/export":
                 rec = apply_review(body["record"], body["review"], body["text"])
                 rec.pop("warnings", None)
+                src = rec.get("metadata", {}).get("source")
+                if src and src.get("type") == "pdf":          # reviewer edits may have moved the evidence
+                    for f in rec["findings"]:
+                        f["evidence_pages"] = pages_for(f["evidence_spans"], src["page_starts"])
                 if body.get("format") == "csv":
                     self._send(200, to_csv(rec).encode(), "text/csv; charset=utf-8",
                                {"Content-Disposition": 'attachment; filename="contractlens_review.csv"'})

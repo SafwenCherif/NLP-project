@@ -1,5 +1,7 @@
 # ContractLens — evidence-grounded clause finding for contract review
 
+![ContractLens review app](app.jpg)
+
 **Decision-support prototype, not legal advice.** ContractLens reads the text of an English commercial contract and, for eight clause types (Governing Law, Expiration Date, Anti-Assignment, Cap On Liability, Termination For Convenience, Renewal Term, Audit Rights, License Grant), reports **present / absent / uncertain** with **exact evidence spans** (character offsets into the contract), a confidence value and a review flag. A human reviewer accepts, corrects or rejects each finding and exports JSON or CSV. It never accepts or rejects a contract. Everything runs locally; contract text is kept in memory only.
 
 Module: NLP, 2026–2027. Data: CUAD v1 (Hendrycks, Burns, Chen, Ball; arXiv:2103.06268; CC BY 4.0). AI assistance (Claude Code) was used while writing the code; it is disclosed in the project report as the course requires.
